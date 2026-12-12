@@ -2,7 +2,7 @@
 
 December 11, 2026, Chicago. **Open.** The default branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). Start with the [ranked queue](WORKQUEUE.md), [Lean reduction](ESC/AttackTree.lean) and [literature](research/Literature.md).
 
-## Exact open question
+## A bounded reformulation
 
 [Statement](ESC/Statement.lean) defines the rational conjecture. [Equivalence](ESC/Equivalence.lean) proves its equivalence to the strict version for $n>2$. [Mordell](ESC/Mordell.lean) gives a necessary and sufficient test for failure of every positive offset $4x-p\le12$. Call this predicate `ThirdResidual p`.
 
@@ -31,3 +31,7 @@ This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directio
 ## Resuming
 
 Fetch the newest main and preserve local work. Compare the queue with new primary sources and commits. Take a concrete test of a missing implication. Keep the intended target visible, record counterexamples and review each proposed argument independently. Run `scripts/check.sh` before pushing. Run `scripts/check.sh --replay` after changing the central reduction. Update this file and the queue with the checked scope.
+
+## Current primary target
+
+[Remaining](research/Remaining.md) derives the implication `ESC.Missing`. For a residual prime where both short Type II tests fail, find a squarefree quadratic nonresidue $d$ and positive $a,s$ with $2ad<p$, $15\le s<p$, $s\mid4a^2d+1$ and $4ad\mid s+p$. This statement is equivalent to the full conjecture. Prescribing the least nonresidue can lose every Type I witness at 2689, but that prime has a Type II witness.

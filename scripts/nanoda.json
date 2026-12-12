@@ -1,6 +1,6 @@
 {
   "use_stdin": true,
-  "pp_declars": ["ESC.conjecture_iff_coverage"],
+  "pp_declars": ["ESC.conjecture_iff_coverage", "ESC.conjecture_iff_remaining", "ESC.conjecture_iff_missing"],
   "pp_to_stdout": true,
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "unpermitted_axiom_hard_error": true,

@@ -14,6 +14,11 @@ example : ESC.Problem242 ↔
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
 #print axioms ESC.conjecture_iff_coverage
+#print axioms ESC.conjecture_iff_remaining
+#print axioms ESC.conjecture_iff_missing
+#print axioms ESC.tightI_iff_squarefreeHit
+#print axioms ESC.least_fails_2689
+#print axioms ESC.quick_or_tight
 #print axioms ESC.problem242_iff_coverage
 #print axioms ESC.disproof_iff_residual_failure
 #print axioms ESC.simultaneous_barriers

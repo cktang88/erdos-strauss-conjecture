@@ -29,7 +29,7 @@ theorem typeII_avoid_one {n u a s : ℕ}
 /-- If s = −1 modulo 4d then the Jacobi symbol (d/s) equals one.
 Use periodicity in the denominator and the representative t = 4d−1,
 where 4d is visibly a square modulo t. -/
-private theorem jacobi_of_neg_one {d s : ℕ} (hd : 0 < d) (hdv : 4*d ∣ s+1) :
+theorem jacobi_of_neg_one {d s : ℕ} (hd : 0 < d) (hdv : 4*d ∣ s+1) :
     jacobiSym d s = 1 := by
   let t := 4*d-1
   have ht : t+1 = 4*d := by unfold t; omega
