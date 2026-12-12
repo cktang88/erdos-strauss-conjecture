@@ -21,7 +21,12 @@ $$
 
 ## Current attack
 
-[Division with remainder](research/Remainder.md) gives two sufficient conditions starting from $M$. In a finite test they covered all 42 misses of a search based on exact divisors of $M$ among the 11,250 primes below $10^8$ surviving the first four offsets. The remaining difficulty is to force a suitable divisor at an arbitrary prime. [The first eligible product](research/FirstPair.md) can fail even when the initial congruences look identical.
+The [inverse test](research/Inverse.md) gives a second exact formulation. At each prime in the six Mordell classes, the goal is to prove either Type II success or the existence of some $0<2g<p$ for which the least positive residues $r=-p\bmod4g$ and $t=r^{-1}\bmod4g$ give $c=(rt-1)/(4g)$ satisfying
+
+* $c\mid g$, or
+* $a\mid g$ with $11a\le g$ and $a=c+kr$ or $a=c+kt$ for some $k\ge1$.
+
+[Lean proves the equivalence](ESC/InverseMordell.lean). The [unit quotient](research/One.md) recovers a classical sufficient family. We still need to show that the two complete tests cannot fail together. [Four solvable primes](research/Blind.md) invalidate the earlier restricted search by exact divisors and two remainders.
 
 ## Proof map
 
@@ -41,6 +46,8 @@ Use the pinned Lean 4.36.0 toolchain, Mathlib revision in `lake-manifest.json` a
 lake exe cache get
 scripts/check.sh
 scripts/check.sh --replay
+python3 scripts/decide_prime.py --check 1201 729242089
+python3 scripts/inverse_probe.py --check --table --bound 100000000
 python3 scripts/probe.py
 python3 scripts/rank_probe.py 166184929 102298249
 python3 scripts/rotation.py
@@ -49,4 +56,4 @@ python3 scripts/factor_pairs.py 100000000
 python3 scripts/remainder_probe.py 100000000
 ```
 
-[`Audit.lean`](Audit.lean) independently checks the rational statements and rejects local axioms and theorem dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The optional replay exports selected key theorems with their dependencies and checks them using Lean's kernel and Nanoda. The numerical probes are experiments. See [the verification record](STATE.md) for scope.
+[`Audit.lean`](Audit.lean) independently checks the rational statements and rejects local axioms and theorem dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The optional replay exports selected key theorems with their dependencies and checks them using Lean's kernel and Nanoda. The [Python prime search](research/reviews/Decide.md) and numerical probes are outside Lean. See [the verification record](STATE.md) for scope.

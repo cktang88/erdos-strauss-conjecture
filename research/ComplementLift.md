@@ -46,7 +46,7 @@ One may also compute all inverses through $G$ in $O(G)$ arithmetic operations. S
 $$
 I[g]= -\lfloor p/g\rfloor\,I[p\bmod g]\pmod p.
 $$
-The remainder is positive and smaller than $g$. Multiplying the division identity by the inverse of the remainder proves the recurrence. Compute $h$ as the least positive residue of $I[g](3p+1)/4$ modulo $p$, since $(3p+1)/4$ inverts 4. Then $t=(4gh-1)/p$ is integral with $0<t<4g$ and $pt\equiv-1\pmod{4g}$. Compute $r=(-p)\bmod 4g$, $c=(rt-1)/(4g)$, and update $H$ by incrementing at successive perfect squares.
+The remainder is positive and smaller than $g$. Multiplying the division identity by the inverse of the remainder proves the recurrence. Compute $h$ as the least positive residue of $I[g]\,(3p+1)/4$ modulo $p$, since $(3p+1)/4$ inverts 4. Then $t=(4gh-1)/p$ is integral with $0<t<4g$ and $pt\equiv-1\pmod{4g}$. Compute $r=(-p)\bmod 4g$, $c=(rt-1)/(4g)$, and update $H$ by incrementing at successive perfect squares.
 
 At $G=\lfloor p/2\rfloor$, taking $\varepsilon=1/4$ gives **$O(p)$ arithmetic operations and $O(p)$ words of storage** for deciding `Inverse.Hit`. This counts multiplication, division with remainder and array access on $O(\log p)$-bit integers as constant cost. Intermediates can reach order $p^2$. Bit complexity, storage in bits and practical memory limits require separate accounting. The computation excludes primality and the residual and Type II tests. Equivalence to solvability uses the assumptions of `Inverse.exact_test`. A linear bound in the numerical input remains exponential in its bit length and gives no lower bound on the number of hits.
 

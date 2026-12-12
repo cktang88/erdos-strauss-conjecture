@@ -1,20 +1,26 @@
 # Project state
 
-**Open as of December 11, 2026, 10:58 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 11, 2026, 11:29 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
 
-[Four counterexamples](research/Blind.md) now rule out the exact-divisor plus two-remainder proposal. These are solvable primes. [Direct factorization](research/reviews/Blind.md) verifies the failure of the restricted search. [Subtracting the neighboring forms](research/Neighbors.md) supplies a third rule. The priority has moved to unrestricted solutions.
+There is now a [Lean equivalence](ESC/InverseMordell.lean) with two tests on primes in the six Mordell classes modulo 840. For each such $p=4M+1$, we need to prove that either the short Type II search passes or for some $0<2g<p$ the least positive inverse pair
+
+$$
+r=-p\bmod 4g,\qquad t=r^{-1}\bmod4g,\qquad c=(rt-1)/(4g)
+$$
+
+satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t\}$ and $11a\le g$. **The open step is to force at least one event at an arbitrary prime.** The pair exists for every eligible $g$. Its existence says nothing about divisibility. The [derivation](research/Inverse.md) gives explicit denominators.
 
 ## Strategy check
 
-We started with a sharper bound and no mechanism forcing existence. The six investigations ruled out several ways of converting an existing solution into a new one. In particular, [scaling multiples](research/Strategy.md) repeats old congruences and [transport](research/Transport.md) needs a starting witness. Further work on either route requires a new source of witnesses.
+We tried to force a solution using exact divisors of $M$ and its neighboring multiples. [Four solvable primes](research/Blind.md) disprove universal coverage by the exact-divisor and two-remainder search, starting at 729242089. Separate [direct factorizations](research/reviews/Blind.md) confirmed all four misses. The [neighboring-multiple rule](research/Neighbors.md) and the inverse test both recover them. The former alone fails at 944329. Further enlargement of this finite menu is low priority.
 
-The [two remainder constructions](research/Remainder.md) now start from the input alone. They recovered the 42 misses of a restricted search on the finite sample below $10^8$. The open step is proving a hit at an arbitrary prime. A [review](research/reviews/Remainder.md) shows that the rules omit some valid pairs and can generate others more than once. The next test is to look for an input missed by both rules and the exact-divisor test, while separately seeking a consequence of *complete* Type II failure that would force an admissible factor. The [queue](WORKQUEUE.md) gives stopping conditions and competing approaches.
+The inverse test keeps every possibility needed for existence and makes the cost of testing a prime explicit. Neither this equivalence nor the [index descent](research/Index.md) supplies a first hit. The main task has moved to **joint failure at a single prime**, especially constraints on divisors of $p+u$ shared by Type II and the [unit-quotient family](research/One.md). In parallel, test if the [forced prime factors](research/GlobalII.md) can force an opposite divisor ratio. [12721](research/Supply.md) already excludes using only those factors over the specified short range. See the [queue](WORKQUEUE.md) for tests that would change these priorities.
 
 ## Current proof target
 
-The shortest statement to work on is [`ESC.Pointwise`](ESC/PairBound.lean). For a prime $p=4M+1$ surviving the four initial offset exclusions, with no Type II solution and with the divisor-count restrictions in [Focus](ESC/Focus.lean), find positive $u,a,s$ satisfying
+An alternative equivalent target is [`ESC.Pointwise`](ESC/PairBound.lean). For a prime $p=4M+1$ surviving the four initial offset exclusions, with no Type II solution and with the divisor-count restrictions in [Focus](ESC/Focus.lean), find positive $u,a,s$ satisfying
 
 $$
 \gcd(u,a)=1,\quad 22ua<p,\quad ua\nmid M,\quad
@@ -31,6 +37,10 @@ $$
 | [Mordell](ESC/Mordell.lean), [Eleven](ESC/Eleven.lean), [Fifteen](ESC/Fifteen.lean) | Exact tests through offset 16. Outside the all-square case at 11 there are exactly two exceptional prime factors. At a Mordell prime, any success at 15 gives both types. |
 | [Completion](ESC/Completion.lean), [Search](ESC/Search.lean), [AttackTree](ESC/AttackTree.lean) | Pointwise finite decision and exact divisor criteria. For $p=4M+1$ the progression search has at most $3M(\lfloor\log_2 M\rfloor+2)$ slots. |
 | [Transfer](ESC/Transfer.lean) and [TwoShift](ESC/TwoShift.lean) | Two tests with $3i^2\le M$ detect all Type II solutions at residual primes. An equivalent third-row formulation trades two cutoffs against a factorization of $4pw+1$. |
+| [Inverse](ESC/Inverse.lean), [InverseMordell](ESC/InverseMordell.lean), [ComplementLift](ESC/ComplementLift.lean) | Exact alternative to Type II for all Mordell primes. A lifted divisor has a complementary test in a single residue class. |
+| [Index](ESC/Index.lean) and [One](ESC/One.lean) | Upper $t$-steps give lower direct hits. At $c=1$ three bounded searches characterize the family $p=urt-u-r$ of Elsholtz and Tao. |
+| [Coupled](ESC/Coupled.lean) and [GlobalII](ESC/GlobalII.lean) | A prescribed progression can ensure a hit in each run of 19 in a chosen interval. Negative prime factors of $p+4di^2$ are distinct for fixed $d$ in the proved range. Neither forces the desired congruences at every prime. |
+| [Composite](ESC/Composite.lean), [Repair](ESC/Repair.lean), [Neighbors](ESC/Neighbors.lean) | Exact criteria for two retained terms at specified composite inputs, limits on repairing solutions from multiples, and a sufficient condition from adjacent multiples. |
 | [Remaining](ESC/Remaining.lean), [Squarefree](ESC/Squarefree.lean), [Windows](ESC/Windows.lean), [Rank](ESC/Rank.lean) | The alternative target `Missing` asks for a squarefree nonresidue and two divisibilities. Four adjustable Type I searches are complete under $5p^3\le8SEB^2C$. Three searches suffice at fixed $d$. |
 | [Saturation](ESC/Saturation.lean), [Rotation](ESC/Rotation.lean), [Linear](ESC/Linear.lean) | Failure limits the number and growth of divisor residues. Type II failure prevents exchanging divisors across a Type I factorization and permits a coprime normalization. |
 | [Focus](ESC/Focus.lean), [Endpoints](ESC/Endpoints.lean), [PairBound](ESC/PairBound.lean) | The Type I test starts at 19. A bound $L$ for the first nonresidue gives $2Lua<p$, in particular $22ua<p$. [UnitSquare](ESC/UnitSquare.lean) gives $58ua<p$ on the unit-square branch modulo 892371480. |
@@ -42,6 +52,10 @@ $$
 
 ## Latest evidence and limits
 
+* [Full prime search](scripts/decide_prime.py) returns explicit triples. [Independent tests](research/reviews/Decide.md) checked rational equality in both orders on all 22,044 primes below 250,000. The $O(p)$ word-operation and $O(\log p)$ storage bounds are paper arguments. The running time is exponential in input length. The Python program itself is outside Lean.
+* [Inverse comparisons](research/reviews/Inverse.md) checked 83,720 lift progressions. Of the 11,250 four-offset survivors below $10^8$, 18 use a lift at their first hit. All also have direct hits at some $g\le10000$. The [unit-quotient analysis](research/One.md) uses Dickson's conjecture only for its obstruction to fixing a coordinate bound. No such assumption enters Lean.
+* [The four misses](research/Blind.md) arose among 449,107 four-offset survivors below $8\cdot10^9$. These are computational exclusions of restricted searches. Lean positively checks both [neighboring](ESC/Neighbors.lean) and [direct](ESC/Inverse.lean) witnesses there. [The cofactor calculation](research/Cofactor.md) shows why simply carrying one divisor to a larger index repeats a known test.
+
 * [First-product tests](research/FirstPair.md) distinguish 131041 and 241921 despite identical initial congruences and five offset failures. Both have Type II elsewhere. At 16267729, [direct enumeration](research/reviews/Complementary.md) rejects all 162 pairs with product dividing $M$. Lean checks a successful pair $(5,43)$ from $M=11\cdot369721+1$.
 * [Independent numerical checks](research/reviews/Remainder.md) on primes below $10^8$ give 11,250 survivors through offset 15. The exact-divisor search hits 11,208. Using lower multiples of $j$ adds 38, then upper multiples add 4. This is a test of the proposed search only. Neither this count nor the search's universal success is a Lean theorem.
 * In the [finite sample](research/Remaining.md), 2,681 primes below $10^7$ survive offsets 3, 7 and 11. Of these, [949 succeed at 15](research/Fifteen.md), leaving 1,732. All 2,681 pass the complete Type II test. Adding [the third row](research/TwoShift.md) lowers the first successful index at 2,240 inputs and lowers the sample maximum from 27 to 15. Factoring costs are excluded from this index comparison.
@@ -51,11 +65,11 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,127 theorem declarations across 46 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,459 theorem declarations across 56 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **74,189 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **74,535 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
-Each of the six assignments in the latest round received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
+Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 
 ## Resume
 

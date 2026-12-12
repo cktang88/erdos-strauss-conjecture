@@ -17,7 +17,7 @@ Both residues are 3 modulo 4, so $0<c<\min(r,t)$. The rows exist and are unique 
 
 ## Why the two events suffice
 
-If Type II fails, [`quick_or_tight`](../ESC/Remaining.lean) gives positive $a,d,s,e$ for any solution, with $d$ a quadratic nonresidue, $g=ad$, $2g<p$, $se=4ga+1$ and $4g\mid s+p$. These primes have $d\ge11$. Since $a\mid g$, the two factors cannot both reach $4g$. Reducing them modulo $4g$ gives exactly $r,t$. Increasing one by $4gk$ adds $k$ times the other to $c$. This accounts for both progressions. A positive lift has $a>2c$.
+If a solution exists and Type II fails, [`quick_or_tight`](../ESC/Remaining.lean) gives positive $a,d,s,e$ with $d$ a quadratic nonresidue, $g=ad$, $2g<p$, $se=4ga+1$ and $4g\mid s+p$. These primes have $d\ge11$. Since $a\mid g$, the two factors cannot both reach $4g$. Reducing them modulo $4g$ gives exactly $r,t$. Increasing one by $4gk$ adds $k$ times the other to $c$. This accounts for both progressions. A positive lift has $a>2c$.
 
 Conversely, take $a=c$ for a direct hit. Choose $(s,e)=(r,t+4gk)$ when $a=c+kr$ and $(s,e)=(r+4gk,t)$ when $a=c+kt$. Set
 
