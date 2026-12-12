@@ -6,3 +6,4 @@ public import ESC.CrossShift
 public import ESC.Examples
 public import ESC.Transfer
 public import ESC.Least
+public import ESC.Windows

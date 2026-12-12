@@ -17,6 +17,7 @@ December 11, 2026, Chicago. [State and precise open claim](STATE.md) · [Literat
 | Result | Consequence |
 |---|---|
 | [Equivalence](research/Distinct.md), [Mordell](research/Mordell.md), [completion](research/Completion.md) | Both conjecture formulations reduce exactly to a finite test per residual prime. Universal success is open. |
+| [Four Type I searches](research/Windows.md) | A weighted product bound gives a complete test with adjustable limits at a fixed prime. Proving a hit for every prime remains open. |
 | [Witnesses and depth](research/TypeII.md) | Arbitrarily large solvable primes escape simultaneous fixed bounds on the Type II modulus and the Type I coefficient. |
 | [Cross-shift review](research/reviews/CrossShift.md) | At 2521 no certificate reverses, even after changing its branch and divisor. Any new transfer must do more than swap the indices. |
 | [Claim review](research/reviews/Claims.md) | The linked fixed rectangle fails, and the full upstream Lean theorem assumes an extra axiom. Revisit if a new revision removes the assumption. |
