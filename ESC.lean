@@ -42,3 +42,8 @@ public import ESC.Union
 public import ESC.Change
 public import ESC.Continuant
 public import ESC.PointwiseScan
+public import ESC.Negative
+public import ESC.DistinctRows
+public import ESC.SecondPrime
+public import ESC.SmallK
+public import ESC.Leaves

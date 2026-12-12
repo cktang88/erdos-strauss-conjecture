@@ -16,6 +16,14 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Change.seven_iff ESC.Change.seven_hit ESC.Change.example_seven \
     ESC.Continuant.regular_iff ESC.Continuant.rotate_iff ESC.Continuant.no_rotation \
     ESC.Continuant.example_583801 ESC.PointwiseScan.scalar_order ESC.PointwiseScan.transfer_power \
+    ESC.Negative.exact ESC.Negative.of_quick ESC.Negative.of_tight \
+    ESC.DistinctRows.shared ESC.DistinctRows.separate ESC.DistinctRows.two_positions \
+    ESC.DistinctRows.gap ESC.DistinctRows.nonadjacent ESC.SecondPrime.supply \
+    ESC.SecondPrime.separated ESC.SecondPrime.injective ESC.SecondPrime.same_row \
+    ESC.SmallK.reciprocal_sign ESC.SmallK.exceptional ESC.SmallK.joint \
+    ESC.SmallK.joint_five ESC.SmallK.repair_eleven ESC.Leaves.exact \
+    ESC.Leaves.Root.bound ESC.Leaves.linked ESC.Leaves.route \
+    ESC.Leaves.conjecture_iff_remaining \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

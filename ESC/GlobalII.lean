@@ -19,7 +19,7 @@ variable {p d L i j q M z : ℕ}
 
 /-- Negative character forces an odd number of negative factors, in
 particular at least one. -/
-private theorem negative_prime {n : ℕ} (hn : 0 < n) (he : J(n | p) = -1) :
+theorem negative_prime {n : ℕ} (hn : 0 < n) (he : J(n | p) = -1) :
     ∃ q : ℕ, q.Prime ∧ q ∣ n ∧ J(q | p) = -1 := by
   have h := jacobiSym.list_prod_left (l := n.primeFactorsList.map Nat.cast) (n := p)
   rw [List.map_map, ← Nat.cast_list_prod, Nat.prod_primeFactorsList hn.ne'] at h
