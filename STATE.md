@@ -1,43 +1,46 @@
 # Project state
 
-December 11, 2026, Chicago. **Open.** The default branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). Start with the [ranked queue](WORKQUEUE.md), [Lean reduction](ESC/Squarefree.lean) and [literature](research/Literature.md).
+**Open as of December 11, 2026, 10:20 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
-## Current primary target
+## Current proof target
 
-[Remaining](research/Remaining.md) derives the implication `ESC.Missing`. For a residual prime where both short Type II tests fail, find a squarefree quadratic nonresidue $d$ and positive $a,s$ with $2ad<p$, $15\le s<p$, $s\mid4a^2d+1$ and $4ad\mid s+p$. This statement is equivalent to the full conjecture. Prescribing the least nonresidue can lose every Type I witness at 2689, but that prime has a Type II witness.
-
-[The finite probe](research/Remaining.md) finds 2,681 residual primes below $10^7$. All pass Type II, so none supplies the hypothesis of the open implication. The first successful index reaches 27. Even 14 failures in both rows do not suffice to prescribe the least nonresidue, as witnessed by $7257721$.
-
-At [166184929](research/Rank.md) the first **two** ranks fail, even after 22 indices miss in both original Type II rows. The third rank gives $(d,a,s)=(59,2,135)$. The numerical claim is independently reproduced. Lean checks the fixed-coefficient bounds. At residual primes without Type II, [Fifteen](research/Fifteen.md) excludes the shift 15 and [Linear](research/Linear.md) requires a coprime pair with disjoint divisor residues.
-
-## A bounded reformulation
-
-[Statement](ESC/Statement.lean) defines the rational conjecture. [Equivalence](ESC/Equivalence.lean) proves its equivalence to the strict version for $n>2$. [Mordell](ESC/Mordell.lean) gives a necessary and sufficient test for failure of every positive offset $4x-p\le12$. Call this predicate `ThirdResidual p`.
-
-For every prime $p$ satisfying that predicate, prove there are natural numbers $x,q,c$ such that
+The shortest statement to work on is [`ESC.Pointwise`](ESC/PairBound.lean). For a prime $p=4M+1$ surviving the four initial offset exclusions, with no Type II solution and with the divisor-count restrictions in [Focus](ESC/Focus.lean), find positive $u,a,s$ satisfying
 
 $$
-p+15\le4x,\quad 2x<p,\quad q\mid x,\quad q\text{ an odd prime},\quad
-\left(\frac qp\right)=-1,\quad c\mid x^2,
+\gcd(u,a)=1,\quad 22ua<p,\quad ua\nmid M,\quad
+19\le s<p,\quad s\mid ap+u,\quad 4ua\mid s+p.
 $$
 
-$$
-4x-p\mid c+x\qquad\text{or}\qquad4x-p\mid 4c+1.
-$$
+`conjecture_iff_pointwise` proves both implications. **No argument yet forces a hit at every such prime.** No prime satisfying all the hypotheses has been exhibited here. A different route would be to exclude all remaining primes by proving Type II always succeeds.
 
-This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directions** of equivalence with the conjecture. Both divisor alternatives enter the equivalence. The equivalent linear-divisor and square-divisor targets are `SieveCoverage` and `DualCoverage`. All three targets are open propositions. For disproof it is necessary and sufficient to give a residual prime where `primeSearch p = false`.
+## Top-down Lean map
 
-## What has been checked
+| File | What it establishes |
+|---|---|
+| [Statement](ESC/Statement.lean) and [Equivalence](ESC/Equivalence.lean) | The rational conjecture reduces to primes and is equivalent to the strict-denominator problem for $n>2$. |
+| [Mordell](ESC/Mordell.lean), [Eleven](ESC/Eleven.lean), [Fifteen](ESC/Fifteen.lean) | Exact tests through offset 16. Outside the all-square case at 11 there are exactly two exceptional prime factors. At a Mordell prime, any success at 15 gives both types. |
+| [Completion](ESC/Completion.lean), [Search](ESC/Search.lean), [AttackTree](ESC/AttackTree.lean) | Pointwise finite decision and exact divisor criteria. For $p=4M+1$ the progression search has at most $3M(\lfloor\log_2 M\rfloor+2)$ slots. |
+| [Transfer](ESC/Transfer.lean) and [TwoShift](ESC/TwoShift.lean) | Two tests with $3i^2\le M$ detect all Type II solutions at residual primes. An equivalent third-row formulation trades two cutoffs against a factorization of $4pw+1$. |
+| [Remaining](ESC/Remaining.lean), [Squarefree](ESC/Squarefree.lean), [Windows](ESC/Windows.lean), [Rank](ESC/Rank.lean) | The alternative target `Missing` asks for a squarefree nonresidue and two divisibilities. Four adjustable Type I searches are complete under $5p^3\le8SEB^2C$. Three searches suffice at fixed $d$. |
+| [Saturation](ESC/Saturation.lean), [Rotation](ESC/Rotation.lean), [Linear](ESC/Linear.lean) | Failure limits the number and growth of divisor residues. Type II failure prevents exchanging divisors across a Type I factorization and permits a coprime normalization. |
+| [Focus](ESC/Focus.lean), [Endpoints](ESC/Endpoints.lean), [PairBound](ESC/PairBound.lean) | The Type I test starts at 19. A bound $L$ for the first nonresidue gives $2Lua<p$, in particular $22ua<p$. [UnitSquare](ESC/UnitSquare.lean) gives $58ua<p$ on the unit-square branch modulo 892371480. |
+| [Disproof test](ESC/AttackTree.lean) | A residual prime with `primeSearch p = false` is necessary and sufficient for a disproof. [Endpoints](ESC/Endpoints.lean) gives the equivalent exhaustive pair-search formulation. |
 
-* [Eleven](ESC/Eleven.lean) gives an exact factorization when offset 11 fails outside the square classes. [Three checked primes](ESC/ElevenExamples.lean) exclude automatic transfer to 15 or 19.
-* [Completion](ESC/Completion.lean) gives a complete terminating procedure at one prime with at most $3k(\lfloor\log_2 k\rfloor+2)$ candidate slots for $p=4k+1$. Independent enumeration covered all 1,503 relevant prescribed denominators below 200.
-* [TypeII](ESC/TypeII.lean) proves a bounded two-branch sieve. [Character](ESC/Character.lean) constrains the prime factors of each completable denominator. [CrossShift](ESC/CrossShift.lean) rules out a proposed exchange of indices at 2521.
-* [Transfer](ESC/Transfer.lean) combines two different index choices. For a residual prime $p=4M+1$, testing both Type II rows up to $3i^2\le M$ is exact. The Type I search in this criterion still has $M$ indices.
-* [Windows](research/Windows.md) replaces that Type I sweep with four adjustable searches. If $5p^3\le8SEB^2C$, the combined criterion is exact. Equal limits take $O(p^{3/5})$ outer indices plus divisor enumeration.
-* [Barriers](ESC/Barriers.lean) constructs arbitrarily large solvable primes whose squares miss every offset up to an arbitrary fixed bound, while both inputs defeat a specified fixed search rectangle. It also escapes two sieve cutoffs. This gives no bound on the first successful offset for prime inputs.
-* The [source audit](research/reviews/Claims.md) confirms the upstream assumption and an actual solver failure at $165199609=12853^2$. [Examples](ESC/Examples.lean) checks an explicit strict solution.
-* All six initial workstreams have separate [internal reviews](research/reviews). These are adversarial checks by other agents. No external peer review is claimed.
+## Latest evidence and limits
 
-## Resuming
+* In the [finite sample](research/Remaining.md), 2,681 primes below $10^7$ survive offsets 3, 7 and 11. Of these, [949 succeed at 15](research/Fifteen.md), leaving 1,732. All 2,681 pass the complete Type II test. Adding [the third row](research/TwoShift.md) lowers the first successful index at 2,240 inputs and lowers the sample maximum from 27 to 15. Factoring costs are excluded from this index comparison.
+* At [102298249](research/reviews/Endpoints.md) all three Type II searches miss through index five. The coefficients 23, 37, 43 all fail and the fourth squarefree nonresidue 46 succeeds. Type II succeeds at six. At [944329](research/reviews/Focus.md) all the density and growth inequalities hold despite 64 successful offsets. These are computational tests, with separate reproductions.
+* [The latest source checks](research/ClaimsUpdate.md) found no correction to the assumption in the Auro Zera file. Its [fixed search](research/reviews/Claims.md) fails at $165199609=12853^2$. [Examples](ESC/Examples.lean) verifies a strict solution there. [The G7 review](research/reviews/UnitSquare.md) distinguishes the unit squares from the other 2,723 excluded residues.
+* [Barriers](ESC/Barriers.lean) constructs arbitrarily large solvable primes whose squares miss any given initial segment of offsets. Both inputs defeat the fixed search rectangle. This does not prove unbounded first offsets for prime inputs.
 
-Fetch the newest main and preserve local work. Compare the queue with new primary sources and commits. Take a concrete test of a missing implication. Keep the intended target visible, record counterexamples and review each proposed argument independently. Run `scripts/check.sh` before pushing. Run `scripts/check.sh --replay` after changing the central reduction. Update this file and the queue with the checked scope.
+## Verification record
+
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **838 theorem declarations across 34 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **38,469 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+
+Each of the six assignments in both research rounds received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
+
+## Resume
+
+Fetch the latest `main` and preserve local work. Compare new primary sources with the last scan before choosing tasks. For each proposed improvement identify the precise remaining implication and test its boundary cases. Keep separate reviews, run `scripts/check.sh` and use `scripts/check.sh --replay` after central changes. Update this state and the queue before pushing reviewed work.

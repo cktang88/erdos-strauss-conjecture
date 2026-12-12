@@ -13,3 +13,4 @@ public import ESC.Rank
 public import ESC.Fifteen
 public import ESC.Linear
 public import ESC.Saturation
+public import ESC.UnitSquare
