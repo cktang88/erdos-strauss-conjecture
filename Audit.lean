@@ -41,6 +41,11 @@ example : ESC.Problem242 ↔
 #print axioms ESC.FirstPair.first_iff
 #print axioms ESC.FirstPair.second_orientation
 #print axioms ESC.FirstPair.reverse_fixed
+#print axioms ESC.Remainder.factor
+#print axioms ESC.Remainder.upper_factor
+#print axioms ESC.Remainder.upper_solve
+#print axioms ESC.Remainder.solve
+#print axioms ESC.Remainder.example_16267729
 #print axioms ESC.FirstPair.first_product
 #print axioms ESC.FirstPair.progression_quick
 #print axioms ESC.FirstPair.swap_offset

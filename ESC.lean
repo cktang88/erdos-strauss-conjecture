@@ -25,3 +25,4 @@ public import ESC.FirstMiss
 public import ESC.FirstExchange
 public import ESC.Split
 public import ESC.Reverse
+public import ESC.Remainder

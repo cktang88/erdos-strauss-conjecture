@@ -1,10 +1,12 @@
 # Project state
 
-**Open as of December 11, 2026, 10:32 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 11, 2026, 10:58 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Strategy check
 
-The [last finite sample](research/Remaining.md) contains no prime that fails the complete Type II tests. It cannot validate an inference conditional on that failure. Stronger cutoffs and further equivalences alone will not prove existence. In this round the [queue](WORKQUEUE.md) redirects effort toward constructing a hit, checking cross-input and cross-pair transfers, and testing arguments about many offsets together. Retain a proposed method only with explicit starting data it can obtain from the hypotheses or a clearly identified obstruction worth overcoming.
+We started with a sharper bound and no mechanism forcing existence. The six investigations ruled out several ways of converting an existing solution into a new one. In particular, [scaling multiples](research/Strategy.md) repeats old congruences and [transport](research/Transport.md) needs a starting witness. Further work on either route requires a new source of witnesses.
+
+The [two remainder constructions](research/Remainder.md) now start from the input alone. They recovered the 42 misses of a restricted search on the finite sample below $10^8$. The open step is proving a hit at an arbitrary prime. A [review](research/reviews/Remainder.md) shows that the rules omit some valid pairs and can generate others more than once. The next test is to look for an input missed by both rules and the exact-divisor test, while separately seeking a consequence of *complete* Type II failure that would force an admissible factor. The [queue](WORKQUEUE.md) gives stopping conditions and competing approaches.
 
 ## Current proof target
 
@@ -28,10 +30,16 @@ $$
 | [Remaining](ESC/Remaining.lean), [Squarefree](ESC/Squarefree.lean), [Windows](ESC/Windows.lean), [Rank](ESC/Rank.lean) | The alternative target `Missing` asks for a squarefree nonresidue and two divisibilities. Four adjustable Type I searches are complete under $5p^3\le8SEB^2C$. Three searches suffice at fixed $d$. |
 | [Saturation](ESC/Saturation.lean), [Rotation](ESC/Rotation.lean), [Linear](ESC/Linear.lean) | Failure limits the number and growth of divisor residues. Type II failure prevents exchanging divisors across a Type I factorization and permits a coprime normalization. |
 | [Focus](ESC/Focus.lean), [Endpoints](ESC/Endpoints.lean), [PairBound](ESC/PairBound.lean) | The Type I test starts at 19. A bound $L$ for the first nonresidue gives $2Lua<p$, in particular $22ua<p$. [UnitSquare](ESC/UnitSquare.lean) gives $58ua<p$ on the unit-square branch modulo 892371480. |
+| [FirstPair](ESC/FirstPair.lean), [FirstMiss](ESC/FirstMiss.lean), [FirstExchange](ESC/FirstExchange.lean), [Reverse](ESC/Reverse.lean) | At a first missing product $q=4j-1$, complete Type II failure excludes $(q,1)$ and leaves a proper divisor test at $(1,q)$. The explicit factorial progression always enters Type II. |
+| [Split](ESC/Split.lean), [Remainder](ESC/Remainder.lean) | Exact split for $a(u+a)\mid M$. Two sufficient tests from dividing $M$ by $j$ recover solutions outside the exact-divisor search. |
+| [Transport](ESC/Transport.lean), [Multipliers](ESC/Multipliers.lean), [Lift](ESC/Lift.lean), [Amplify](ESC/Amplify.lean) | Cross-pair moves and their limits, prime-cube obstruction, rigidity between prime inputs and exact duplication of scalable events. |
+| [Blocks](ESC/Blocks.lean), [Adaptive](ESC/Adaptive.lean) | Character bound, removable factors and local residue exclusions. The analytic arguments in the [adaptive note](research/Adaptive.md) are outside Lean. |
 | [Disproof test](ESC/AttackTree.lean) | A residual prime with `primeSearch p = false` is necessary and sufficient for a disproof. [Endpoints](ESC/Endpoints.lean) gives the equivalent exhaustive pair-search formulation. |
 
 ## Latest evidence and limits
 
+* [First-product tests](research/FirstPair.md) distinguish 131041 and 241921 despite identical initial congruences and five offset failures. Both have Type II elsewhere. At 16267729, [direct enumeration](research/reviews/Complementary.md) rejects all 162 pairs with product dividing $M$. Lean checks a successful pair $(5,43)$ from $M=11\cdot369721+1$.
+* [Independent numerical checks](research/reviews/Remainder.md) on primes below $10^8$ give 11,250 survivors through offset 15. The exact-divisor search hits 11,208. Using lower multiples of $j$ adds 38, then upper multiples add 4. This is a test of the proposed search only. Neither this count nor the search's universal success is a Lean theorem.
 * In the [finite sample](research/Remaining.md), 2,681 primes below $10^7$ survive offsets 3, 7 and 11. Of these, [949 succeed at 15](research/Fifteen.md), leaving 1,732. All 2,681 pass the complete Type II test. Adding [the third row](research/TwoShift.md) lowers the first successful index at 2,240 inputs and lowers the sample maximum from 27 to 15. Factoring costs are excluded from this index comparison.
 * At [102298249](research/reviews/Endpoints.md) all three Type II searches miss through index five. The coefficients 23, 37, 43 all fail and the fourth squarefree nonresidue 46 succeeds. Type II succeeds at six. At [944329](research/reviews/Focus.md) all the density and growth inequalities hold despite 64 successful offsets. These are computational tests, with separate reproductions.
 * [The latest source checks](research/ClaimsUpdate.md) found no correction to the assumption in the Auro Zera file. Its [fixed search](research/reviews/Claims.md) fails at $165199609=12853^2$. [Examples](ESC/Examples.lean) verifies a strict solution there. [The G7 review](research/reviews/UnitSquare.md) distinguishes the unit squares from the other 2,723 excluded residues.
@@ -39,11 +47,11 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **838 theorem declarations across 34 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,127 theorem declarations across 46 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **38,469 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **74,189 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
-Each of the six assignments in both research rounds received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
+Each of the six assignments in the latest round received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 
 ## Resume
 

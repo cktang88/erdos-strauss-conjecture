@@ -1,33 +1,36 @@
 # Ranked work queue
 
-Updated December 11, 2026, 10:32 p.m. Chicago. [State](STATE.md) · [Pointwise target](research/Pointwise.md) · [Source checks](research/Literature.md) · [Reviews](research/reviews)
+Updated December 11, 2026, 10:58 p.m. Chicago. [State](STATE.md) · [Open implication](research/Pointwise.md) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
-The hourly scan feeds all six assignments. Rerank when a new result addresses an unresolved implication, changes a verified bound or supplies a real obstruction. Separate finite experiments, external claims and kernel-checked results.
+## Strategy assessment
 
-## Decision for this round
+**Before this round** the proof reduced the search to $22ua<p$ but supplied no witness at a prime failing Type II. We paused constant improvements and assigned six investigations of existence, transfer and obstruction. **After this round** the [division rules](research/Remainder.md) start from $p$ and produce witnesses on the previous misses. They still require a divisor in a particular residue class. The bound on the number of counterexamples has not changed here.
 
-The last round shortened the search but never proved existence at a prime that fails the Type II tests. A bound on a witness already in hand cannot fill that gap. Defer new constant optimizations, record searches and isolated small offsets. The active assignments target different ways of producing a witness or ruling out a counterexample.
+We were spending too much time on the consequences of *having* a solution. Further descent and transport work must explain where a starting point comes from. Run the first two tests below in parallel. Reserve work for a different proof strategy even if the current tests continue passing. A fresh theorem forcing a hit or providing a new obstruction gets priority over another finite record.
 
-| Assignment | Decisive test |
-|---|---|
-| Constructing a first pair | Produce a solution with $ua$ at the first arithmetically possible index on prime progressions where arbitrarily many smaller products are forbidden. Check whether the construction extends to an arbitrary surviving prime. |
-| Transport between pairs | Find a move that can start without a Type I witness or a descent with a guaranteed starting point. |
-| Multiplier descent | Can a divisor of a successful composite modulus force a Type II hit at a smaller modulus? Test replacement divisors as well. |
-| Adaptive nonresidues | Seek an argument for all prime inputs. Stress-test shifts depending on the first nonresidue against simultaneous failure of all three searches. Separate prime-tuple assumptions from unconditional results. |
-| Many offsets | Test whether a block of consecutive denominators forces enough usable prime factors to obtain a hit. Track character and multiplicity. |
-| Transfer from another input | Test lifting and minimal-counterexample arguments for two different primes. Check shared denominators and any necessary changes. |
-| Analytic amplification | Quantify the number of genuinely different witnesses after scaling. Check if the error can ever be smaller than the term giving existence. |
+## Next assignments
 
-## Previous priorities under review
-
-| Rank | Question | Next test and stopping condition |
+| Rank | Question | Decisive test and stopping condition |
 |---|---|---|
-| 1 | What forces the [short pair](ESC/PairBound.lean) when Type II fails? | For $ua\nmid M$, study divisors of $ap+u$ in class $-p$ modulo $4ua$. Use [exchange disjointness](research/Linear.md) across *different* coprime pairs. A same-pair exchange alone fails at 1201. Require a decreasing parameter or an actual hit. |
-| 2 | Can one force a Type II hit from simultaneous failure of the other rows? | Use the [three-row identity](research/TwoShift.md) and the strict cutoff. Analyze the factor pairs of $4pw+1$ outside both original searches. Check the condition $w\mid h^2$ for composite factors and the equality obstruction at $p=5$. |
-| 3 | How far does the [unit-square constraint](research/reviews/UnitSquare.md) go? | Split the 142,560 unit-square classes from the 2,723 other exclusions in G7. Derive lower bounds for $d$ in each remaining family and use the actual $ua$ range. The square conditions alone stop at 29, witnessed by 87481. Verify the precise upstream theorem and dependencies before importing any additional sieve. |
-| 4 | Can one transfer multiplicative structure between nearby offsets? | Combine the [exceptional factors at 11](research/Mordell.md) with the [subgroup at 15](research/Fifteen.md). Derive an exact criterion at 19. Check whether restrictions on the next two denominators force a shared factor or an exchange. Do not infer a hit at 19 from 11 alone. |
-| 5 | Can a rank restriction survive all three Type II searches? | [Rank four](research/reviews/Endpoints.md) is necessary after five simultaneous misses. Compare minimum rank against simultaneous depth, accounting for the third row. Seek a family defeating every fixed rank, or prove a rank bound with the full failure hypothesis. A longer finite record alone cannot justify a cutoff. |
-| 6 | Can a structural constraint improve on [support growth](research/Pointwise.md)? | At 944329 even all density and rotation tests pass. Track the position of occupied residue classes inside each multiplication orbit. Look for a condition that recognizes a success there and prove it under reducedness, including composite offsets. |
+| 1 | Do the [two division rules](ESC/Remainder.lean) plus exact divisors have a structural blind spot? | Try to defeat both signs at once. Target few successful offsets and many repeated pairs. The [first targeted test](research/Remainder.md) at $M=6L$ with prime $L$ left 16 exact-divisor misses, all recovered by the lower rule. Broaden the structure of $M$ and control the number of small remainders. Verify a miss by direct factorization. A single miss retires universal coverage by this menu. Increasing the bound by itself earns no priority. |
+| 2 | Can Type II failure force a divisor for the rules? | Use the [inverse condition](research/reviews/Remainder.md) to count distinct pairs, including common factors $g$. For each $j$, compare divisors of $ak+u$ and $ak-u$ from the two neighboring multiples against forbidden Type II classes. Require an inequality that excludes zero hits at **one fixed** $p$. Test $p=16267729$ and the four upper cases. Stop if the count only bounds a hypothetical witness or averages over $p$. |
+| 3 | Can a contradiction use the complete Type II hypothesis without restricting $j$? | For every $h>0$, failure forbids $p+4r$ divisible by $4h-1$ with $r\mid h^2$. Couple this with the complementary $4pw+1$ condition and both fixed tests. Seek a factor outside the divisors of $M$. At 16267729 both $h=18$ and the fixed $j=5$ work despite all exact-divisor misses. Reject an argument reducing a successful modulus to its prime factors. |
+| 4 | Can solutions be obtained from a smaller input using two changed terms? | Test the [composite sources](research/reviews/Lift.md) for 1201. The construction with $q=3M+1$ asks for a two-term expansion of $3/q$. Derive the exact obstruction and see if it gives an independent branch. Reject a construction equivalent to one already tested, or one that assumes a particular unknown source triple. |
+| 5 | Does divisor growth across *several* denominators force the right positions? | Analyze unselected large factors and their actual residues in [blocks](research/reviews/Blocks.md). A count of large factors can be inflated arbitrarily. Require a relation between different denominators that survives deleting factors congruent to 1. Test against 944329, where the old growth tests are inconclusive. |
+| 6 | Is there a genuinely different analytic route? | Search for a pointwise estimate or a transfer retaining both variable denominators, starting with the divisibility condition in [Strategy](research/Strategy.md). Check if the predicted main term beats the error after duplicates. Keep the [adaptive construction](research/Adaptive.md) as a stress test. Distinguish the fixed-number sieve argument from the Dickson assumption for a growing range. |
+
+## Results of the six investigations
+
+| Assignment | Outcome and decision |
+|---|---|
+| [Transport](research/reviews/Transport.md) | A move at 815809 succeeds across different pairs. At 12721 the local descent stalls above the minimum. Reopen only with starting data independent of a solution. |
+| [Multiplier descent](research/reviews/Multipliers.md) | A prime cube supports a hit while its only eligible proper divisor admits no replacement. Drop descent along modulus divisibility alone. |
+| [Lifting](research/reviews/Lift.md) | 1201 cannot be reached by retaining two terms from a smaller prime. Composite sources remain possible. |
+| [Blocks](research/reviews/Blocks.md) | Neutral prime factors can be arbitrarily numerous. Track their effect on the target residues. |
+| [Amplification](research/reviews/Amplify.md) | Directly transferable events at multiples repeat the same congruences. A single-term repair fails in the proved range. |
+| [Adaptive shifts](research/reviews/Adaptive.md) | A prescribed finite list can miss in the paper argument. Full simultaneous avoidance in that construction uses Dickson. Lean checks only the local obstructions. |
+
+The [first-product control](research/FirstPair.md) rules out deciding product 11 from the first eleven congruences and five offset failures. The factorial progression always yields Type II. At the least missing $q\equiv3\pmod4$, the orientation $(q,1)$ forces Type II. The other orientation requires a proper divisor. A single product is too restrictive as a stand-alone strategy.
 
 ## Checked results and retired shortcuts
 

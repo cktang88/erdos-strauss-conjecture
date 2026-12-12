@@ -19,6 +19,10 @@ $$
 
 [`ESC.conjecture_iff_pointwise`](ESC/PairBound.lean) proves this is equivalent to Erdős–Straus. On [unit squares modulo 892371480](ESC/UnitSquare.lean) the coefficient 22 can be replaced by 58. A hit yields an explicit triple by taking $d=(s+p)/(4ua)$ and $v=(ap+u)/s$, then $(x,y,z)=(dau,duv,pdav)$.
 
+## Current attack
+
+[Division with remainder](research/Remainder.md) gives two sufficient conditions starting from $M$. In a finite test they covered all 42 misses of a search based on exact divisors of $M$ among the 11,250 primes below $10^8$ surviving the first four offsets. The remaining difficulty is to force a suitable divisor at an arbitrary prime. [The first eligible product](research/FirstPair.md) can fail even when the initial congruences look identical.
+
 ## Proof map
 
 | Step | Checked statement |
@@ -40,6 +44,9 @@ scripts/check.sh --replay
 python3 scripts/probe.py
 python3 scripts/rank_probe.py 166184929 102298249
 python3 scripts/rotation.py
+python3 scripts/split_probe.py
+python3 scripts/factor_pairs.py 100000000
+python3 scripts/remainder_probe.py 100000000
 ```
 
 [`Audit.lean`](Audit.lean) independently checks the rational statements and rejects local axioms and theorem dependencies outside `propext`, `Classical.choice` and `Quot.sound`. The optional replay exports selected key theorems with their dependencies and checks them using Lean's kernel and Nanoda. The numerical probes are experiments. See [the verification record](STATE.md) for scope.
