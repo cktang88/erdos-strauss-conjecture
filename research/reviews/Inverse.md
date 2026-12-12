@@ -1,6 +1,6 @@
 # Independent check of the inverse criterion
 
-December 12, 2026 UTC. [Lean](../../ESC/Inverse.lean) and [script](../../scripts/inverse_probe.py) reviewed at SHA-256 prefixes `015c5fe7c9f6` and `4e7d9982d570`. A fresh Lean run with `#print axioms` on all ten public theorems reported only subsets of `propext`, `Classical.choice` and `Quot.sound`.
+December 12, 2026 UTC. [Lean](../../ESC/Inverse.lean) and [script](../../scripts/inverse_probe.py) initially reviewed at SHA-256 prefixes `015c5fe7c9f6` and `4e7d9982d570`. A fresh Lean run with `#print axioms` on all ten public theorems reported only subsets of `propext`, `Classical.choice` and `Quot.sound`.
 
 **The equivalence holds within the stated domain.** At a prime $p\equiv1\pmod4$ with $0<2g<p$, both least positive residues are determined since $p$ is invertible modulo $4g$. Specifically $r=-p\bmod 4g$, $t=-p^{-1}\bmod4g$, and $c=(rt-1)/(4g)$. Both residues are 3 modulo 4, so $c>0$ here. The positive construction works for more general inputs and does not require division by $c$.
 
@@ -10,4 +10,6 @@ I reproduced the sample independently of the Python search, using [blind.cpp](..
 
 The practical gain is that each $g$ supplies one quotient and two short residue classes. The complementary form bounds the work without factoring every $g$. The criterion still requires an existence argument as $g$ varies. For example, if $p\equiv1\pmod{4g}$ then $r=t=4g-1$ and $c=4g-2>g$, making every branch impossible at $g$. Dirichlet's theorem on primes in progressions therefore rules out a fixed cap for all such primes by taking the least common multiple of the moduli. This observation makes no claim of simultaneous Type II failure.
 
-I refreshed the [Dahan paper](https://arxiv.org/abs/2608.24035v2), arXiv search, GitHub Lean and notebook searches and [Pasky's archive](https://github.com/pasky/erdos-straus/tree/47629cb612e0859e19aa919e531e8149d5bf2e87). The reviewed equivalence rests on the repository's squarefree reduction and modular arithmetic.
+I refreshed the [Dahan paper](https://arxiv.org/abs/2608.24035v2), arXiv search, GitHub Lean and notebook searches and [Pasky's archive](https://github.com/pasky/erdos-straus/tree/47629cb612e0859e19aa919e531e8149d5bf2e87). The initial equivalence uses the squarefree reduction. The [strengthening to all Mordell primes](../../ESC/InverseMordell.lean) uses the same argument directly on the original factors. Indeed $4adu=s+p<2p$ and $u\ge1$ imply $2ad<p$, while the nonresidue sign already holds in `TightI`. I extracted `of_factors` in the updated Lean file (SHA-256 prefix `db62d072ca31`). I checked its axioms and those of the old and new equivalences. Each used only the three standard axioms listed above.
+
+I rechecked the final script at SHA-256 prefix `b6baaee0a464` with `--check --table --bound 100000000`. It matched explicit divisor enumeration on 83,720 lift progressions across six primes, including indices after the first hit. On all 11,250 sampled primes the two inverse implementations returned identical first-hit tuples, and the independent search agreed on the first modulus and whether it needed a lift.

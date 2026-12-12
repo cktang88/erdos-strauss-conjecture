@@ -33,3 +33,6 @@ public import ESC.Composite
 public import ESC.Repair
 public import ESC.Neighbors
 public import ESC.ComplementLift
+public import ESC.InverseMordell
+public import ESC.Index
+public import ESC.One

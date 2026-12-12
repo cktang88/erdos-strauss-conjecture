@@ -14,7 +14,7 @@ For `lift_example` at $p=9666001$, the lift has $g=169$, $a=13$, $s=799$, $e=11$
 
 ## Two obstructions after normalization
 
-These primes pass the four initial filters. Both have $\gcd(a,u)=1$. For each row **every zero-lift hit changes both actual factors**, even when only one is required to stay fixed. The same holds for the original reduced coordinates $r,t$, in their respective positions.
+These primes pass the four initial filters. Both have $\gcd(a,u)=1$. For each row **every zero-lift hit changes both actual factors in their respective positions**. The same holds for the reduced coordinates $r,t$. Position matters. At $p=1564921$ the hit $(G,R,T,C)=(2038,263,31,1)$ reuses the first factor 31 as the second.
 
 | $p$ | $g$ | $(r,t,c)$ | $a$ | $(s,e)$ | $u$ | Other zero-lift $(G,R,T,C)$ |
 |---:|---:|---:|---:|---:|---:|---:|

@@ -41,6 +41,13 @@ example : ESC.Problem242 ↔
 #print axioms ESC.FirstPair.first_iff
 #print axioms ESC.FirstPair.second_orientation
 #print axioms ESC.FirstPair.reverse_fixed
+#print axioms ESC.Inverse.conjecture_iff_mordell
+#print axioms ESC.Inverse.mordell_iff
+#print axioms ESC.Inverse.descend_upper
+#print axioms ESC.Inverse.ascend_direct
+#print axioms ESC.One.iff_family
+#print axioms ESC.One.iff_rows
+#print axioms ESC.One.UnitHit.sol
 #print axioms ESC.Inverse.hit_iff_complement
 #print axioms ESC.Inverse.complement_unique
 #print axioms ESC.GlobalII.rescue_negative

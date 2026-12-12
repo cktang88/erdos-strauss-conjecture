@@ -101,8 +101,9 @@ theorem quotient_lt (hf : Data p g r t c) : c < r ∧ c < t := by
     omega
 
 /-- With d a nonresidue, a nonzero lift can occur only when 22c<g. -/
-theorem of_squarefree (hm : Mordell p) (h : SquarefreeHit p) : Hit p := by
-  obtain ⟨d,a,s,hd,_,hJ,ha,hb,_,_,⟨e,he⟩,hs⟩ := h
+theorem of_factors {d : ℕ} (hm : Mordell p) (hd : 0 < d) (hJ : J(d | p) = -1)
+    (ha : 0 < a) (hb : 2*a*d < p) (hf : s ∣ 4*a^2*d+1) (hs : 4*a*d ∣ s+p) : Hit p := by
+  obtain ⟨e,he⟩ := hf
   have h11 : 11 ≤ d := by
     by_contra! hlt
     have := hm.small_symbol hd hlt
@@ -126,6 +127,10 @@ theorem of_squarefree (hm : Mordell p) (h : SquarefreeHit p) : Hit p := by
     · have := Nat.le_mul_of_pos_left t hk'
       omega
   exact .inr ⟨by omega,a,k,hk',hag,hlow,heq⟩
+
+theorem of_squarefree (hm : Mordell p) (h : SquarefreeHit p) : Hit p := by
+  obtain ⟨d,a,s,hd,_,hJ,ha,hb,_,_,hf,hs⟩ := h
+  exact of_factors hm hd hJ ha hb hf hs
 
 /-- At the unresolved inputs this two-progression test loses no solution. -/
 theorem exact_test (hp : p.Prime) (hr : ThirdResidual p) (hn : ¬ QuickII (p/4)) :

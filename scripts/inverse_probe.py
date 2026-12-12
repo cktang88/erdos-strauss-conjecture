@@ -7,9 +7,10 @@ from probe import early, primes_below
 from rank_probe import divisors, residual_prime
 
 
-def lift_divisors(g, c, z):
+def lift_divisors(g, c, z, root=None):
     """Enumerate a=c+k*z dividing g, k>0 and g/a>=11, without factoring g."""
-    root = isqrt(g)
+    if root is None:
+        root = isqrt(g)
     start = 11+(-4*g*g-11) % z
     for d in range(start, min(root, g//(c+z))+1, z):
         if g % d == 0:
@@ -41,13 +42,21 @@ def rows(p, cap, table):
 
 def first_hit(p, cap, allow_lift=True, table=False):
     """p must be a four-offset survivor. A miss refers only to this cap."""
-    for g, r, t, c in rows(p, cap, table):
+    return first_in_rows(p, rows(p, cap, table), allow_lift)
+
+
+def first_in_rows(p, data, allow_lift=True):
+    """Consume consecutive rows starting at g=1 (including streamed batches)."""
+    root = 0
+    for g, r, t, c in data:
+        if (root+1)**2 <= g:
+            root += 1
         m = 4*g
         if g % c == 0:
             result = (g, r, t, c, c, r, t)
         elif allow_lift and 22*c < g:
             for step in (r, t):
-                a = next(lift_divisors(g, c, step), None)
+                a = next(lift_divisors(g, c, step, root), None)
                 if a is not None:
                     lifted = m*((a-c)//step)
                     s, e = (r, t+lifted) if step == r else (r+lifted, t)
@@ -57,15 +66,21 @@ def first_hit(p, cap, allow_lift=True, table=False):
                 continue
         else:
             continue
-        _, _, _, _, a, s, e = result
-        d, u = g//a, (s+p)//m
-        assert s*e == m*a+1 and s+p == m*u and d*a == g
-        v = (a*p+u)//s
-        assert s*v == a*p+u
-        x, y, z = d*u*v, p*d*a*v, d*a*u
-        assert min(x, y, z) > 0 and 4*x*y*z == p*(x*y+x*z+y*z)
+        triple(p, result)
         return result
     return None
+
+
+def triple(p, result):
+    g, _, _, _, a, s, e = result
+    m = 4*g
+    d, u = g//a, (s+p)//m
+    assert s*e == m*a+1 and s+p == m*u and d*a == g
+    v = (a*p+u)//s
+    assert s*v == a*p+u
+    x, y, z = d*u*v, p*d*a*v, d*a*u
+    assert min(x, y, z) > 0 and 4*x*y*z == p*(x*y+x*z+y*z)
+    return x, y, z
 
 
 def crosscheck():
