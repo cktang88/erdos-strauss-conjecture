@@ -43,3 +43,11 @@ Conversely put $u=(s+p)/(4ad)$. The identity $a(s+p)+u=u(4a^2d+1)$ gives $s\mid 
 ## Test of a tempting simplification
 
 At $p=2689$, the least positive nonresidue is $13$. Fixing $d=13$ would imply $52au=s+2689<5378$, hence $au\le103$. The kernel checks the resulting bounded cases and excludes all of them. Nevertheless $(d,a,s)=(26,1,15)$ works, and a Type II witness exists at $i=4$. This refutes prescribing the least nonresidue at **every** residual prime. It leaves the more specific implication conditional on failure of `QuickII` untouched.
+
+## When Type II first succeeds late
+
+[The probe](../scripts/probe.py) uses the six Mordell classes and excludes all completions at 3, 7 and 11. Below $10^7$ all 2,681 primes left pass `QuickII`. Only 11 first pass beyond $i=12$. Ten of these eleven have a Type I witness with the least nonresidue. The exception is $p=7257721$, whose first Type II success is in the second row at $i=15$, $r=93025$. Neither test succeeds through $i=14$. With $d=37$ the least positive nonresidue, **no** admissible pair works. For the next nonresidue, $(d,a,s)=(41,131,25355)$ works, with $u=339$ and $e=111$.
+
+To cross-check the failed search, enumerate multiples $x$ of 37 in $p+15\le4x<2p$. For each, put $s=4x-p$ and try every divisor $a$ of $x/37$. This covers exactly the possibilities since $x=37au$. An independent run with SymPy tested 605,184 pairs without a hit. The [review](reviews/Squarefree.md) provides a separate reproduction of the residual count and the maximum first Type II index, 27 at $p=8803369$.
+
+These are finite computational tests. They exclude using $d$ of rank one even after two rows of 14 failed indices. The hypothesis that both tests fail throughout their **full** range is still untested at a prime in this sample.

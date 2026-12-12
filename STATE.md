@@ -1,6 +1,12 @@
 # Project state
 
-December 11, 2026, Chicago. **Open.** The default branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). Start with the [ranked queue](WORKQUEUE.md), [Lean reduction](ESC/AttackTree.lean) and [literature](research/Literature.md).
+December 11, 2026, Chicago. **Open.** The default branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). Start with the [ranked queue](WORKQUEUE.md), [Lean reduction](ESC/Squarefree.lean) and [literature](research/Literature.md).
+
+## Current primary target
+
+[Remaining](research/Remaining.md) derives the implication `ESC.Missing`. For a residual prime where both short Type II tests fail, find a squarefree quadratic nonresidue $d$ and positive $a,s$ with $2ad<p$, $15\le s<p$, $s\mid4a^2d+1$ and $4ad\mid s+p$. This statement is equivalent to the full conjecture. Prescribing the least nonresidue can lose every Type I witness at 2689, but that prime has a Type II witness.
+
+[The finite probe](research/Remaining.md) finds 2,681 residual primes below $10^7$. All pass Type II, so none supplies the hypothesis of the open implication. The first successful index reaches 27. Even 14 failures in both rows do not suffice to prescribe the least nonresidue, as witnessed by $7257721$.
 
 ## A bounded reformulation
 
@@ -17,7 +23,7 @@ $$
 4x-p\mid c+x\qquad\text{or}\qquad4x-p\mid 4c+1.
 $$
 
-This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directions** of equivalence with the conjecture. The last two alternatives are essential in the proof. The equivalent linear-divisor and square-divisor targets are `SieveCoverage` and `DualCoverage`. All three targets are open propositions. For disproof it is necessary and sufficient to give a residual prime where `primeSearch p = false`.
+This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directions** of equivalence with the conjecture. Both divisor alternatives enter the equivalence. The equivalent linear-divisor and square-divisor targets are `SieveCoverage` and `DualCoverage`. All three targets are open propositions. For disproof it is necessary and sufficient to give a residual prime where `primeSearch p = false`.
 
 ## What has been checked
 
@@ -31,7 +37,3 @@ This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directio
 ## Resuming
 
 Fetch the newest main and preserve local work. Compare the queue with new primary sources and commits. Take a concrete test of a missing implication. Keep the intended target visible, record counterexamples and review each proposed argument independently. Run `scripts/check.sh` before pushing. Run `scripts/check.sh --replay` after changing the central reduction. Update this file and the queue with the checked scope.
-
-## Current primary target
-
-[Remaining](research/Remaining.md) derives the implication `ESC.Missing`. For a residual prime where both short Type II tests fail, find a squarefree quadratic nonresidue $d$ and positive $a,s$ with $2ad<p$, $15\le s<p$, $s\mid4a^2d+1$ and $4ad\mid s+p$. This statement is equivalent to the full conjecture. Prescribing the least nonresidue can lose every Type I witness at 2689, but that prime has a Type II witness.
