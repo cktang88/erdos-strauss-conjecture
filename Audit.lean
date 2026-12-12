@@ -1,0 +1,40 @@
+import ESC
+import Lean
+
+/-! A standalone audit. This file adds no declarations to the library. -/
+open Lean
+
+-- Check the exact targets independently of the implementation.
+example : ESC.Conjecture ↔
+    ∀ n : ℕ, 2 ≤ n → ∃ x y z : ℕ, 0 < x ∧ 0 < y ∧ 0 < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
+
+example : ESC.Problem242 ↔
+    ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
+      (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
+
+#print axioms ESC.conjecture_iff_coverage
+#print axioms ESC.problem242_iff_coverage
+#print axioms ESC.disproof_iff_residual_failure
+#print axioms ESC.simultaneous_barriers
+#print axioms ESC.CrossShift.no_reverse_2521
+#print axioms ESC.Claims.missed_primes
+
+-- Iterate over the declarations of local modules, including private theorems.
+run_cmd do
+  let env ← getEnv
+  let allowed := [``propext, ``Classical.choice, ``Quot.sound]
+  let mut count : Nat := 0
+  let mut mods : Nat := 0
+  for modName in env.header.moduleNames, data in env.header.moduleData do
+    unless (`ESC).isPrefixOf modName do continue
+    mods := mods + 1
+    for decl in data.constNames do
+      let some ci := env.find? decl | throwError "Missing declaration {decl}"
+      if let .axiomInfo _ := ci then throwError "Local axiom {decl}"
+      if !ci.isTheorem then continue
+      count := count + 1
+      for ax in ← collectAxioms decl do
+        unless ax ∈ allowed do throwError "{decl} depends on {ax}"
+  if count == 0 then throwError "No theorems were checked"
+  logInfo m!"Audited {count} theorem declarations in {mods} ESC modules."

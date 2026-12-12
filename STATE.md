@@ -1,27 +1,32 @@
 # Project state
 
-December 11, 2026, Chicago. **The full conjecture remains open in this project.** The working branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). See [the ranked queue](WORKQUEUE.md) and [literature](research/Literature.md).
+December 11, 2026, Chicago. **Open.** The default branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). Start with the [ranked queue](WORKQUEUE.md), [Lean reduction](ESC/AttackTree.lean) and [literature](research/Literature.md).
 
-## Checked and integrated
+## Exact open question
 
-* [Statement](ESC/Statement.lean) connects the rational question to positive integer arithmetic and proves reduction to prime inputs.
-* [Equivalence](ESC/Equivalence.lean) and [Distinct](ESC/Distinct.lean) prove that the two global formulations are equivalent. The strict threshold matters at 2. [Independent internal review](research/reviews/Distinct.md) checked the statement and the distinctness proof.
-* The Lean toolchain and Mathlib version are pinned. No external proof repository is required.
+[Statement](ESC/Statement.lean) defines the rational conjecture. [Equivalence](ESC/Equivalence.lean) proves its equivalence to the strict version for $n>2$. [Mordell](ESC/Mordell.lean) gives a necessary and sufficient test for failure of every positive offset $4x-p\le12$. Call this predicate `ThirdResidual p`.
 
-## Current work
+For every prime $p$ satisfying that predicate, prove there are natural numbers $x,q,c$ such that
 
-The early residue filter and two bounded witness searches are integrated. Cross-shift and character results are in review. The next proof obligation is existence of a witness for **every** prime that survives the filters. Neither an average estimate nor success at a large finite cutoff gives that implication.
+$$
+p+15\le4x,\quad 2x<p,\quad q\mid x,\quad q\text{ an odd prime},\quad
+\left(\frac qp\right)=-1,\quad c\mid x^2,
+$$
+
+$$
+4x-p\mid c+x\qquad\text{or}\qquad4x-p\mid 4c+1.
+$$
+
+This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directions** of equivalence with the conjecture. The last two alternatives are essential in the proof. The equivalent linear-divisor and square-divisor targets are `SieveCoverage` and `DualCoverage`. All three targets are open propositions. For disproof it is necessary and sufficient to give a residual prime where `primeSearch p = false`.
+
+## What has been checked
+
+* [Completion](ESC/Completion.lean) gives a complete terminating procedure at one prime with at most $3k(\lfloor\log_2 k\rfloor+2)$ candidate slots for $p=4k+1$. Independent enumeration covered all 1,503 relevant prescribed denominators below 200.
+* [TypeII](ESC/TypeII.lean) proves a bounded two-branch sieve. [Character](ESC/Character.lean) constrains the prime factors of each completable denominator. [CrossShift](ESC/CrossShift.lean) rules out a proposed exchange of indices at 2521.
+* [Barriers](ESC/Barriers.lean) constructs arbitrarily large solvable primes whose squares miss every offset up to an arbitrary fixed bound, while both inputs defeat a specified fixed search rectangle. It also escapes two sieve cutoffs. This gives no bound on the first successful offset for prime inputs.
+* The [source audit](research/reviews/Claims.md) confirms the upstream assumption and an actual solver failure at $165199609=12853^2$. [Examples](ESC/Examples.lean) checks an explicit strict solution.
+* All six initial workstreams have separate [internal reviews](research/reviews). These are adversarial checks by other agents. No external peer review is claimed.
 
 ## Resuming
 
-Start from the newest main, preserving local edits. Compare the queue with recent commits and the linked primary sources. Claim a concrete test that could remove or narrow a proof obligation. Update the queue with the exact statement, outcome, scope and separate reviewer. Run the Lean build and axiom checks before pushing the reviewed result. Keep the conjecture marked open until there is a proof of the full target or a certified counterexample.
-
-## Exact test for disproof
-
-[Search.lean](ESC/Search.lean) proves that a prime congruent to 1 modulo 4 with `primeSearch p = false` is necessary and sufficient for a disproof. [Completion.lean](ESC/Completion.lean) proves the test complete at every such prime. Its three scans examine at most $3k(\lfloor\log_2 k\rfloor+2)$ slots for $p=4k+1$. [Independent tests](research/reviews/Completion.md) cover all 1,503 admissible prescribed denominators for those primes below 200. The test terminates for an individual prime. There are infinitely many primes to consider.
-
-## Reviewed branches
-
-* [Mordell](ESC/Mordell.lean) proves the exact filter `ThirdResidual` for failure of all positive offsets through 12. This includes the three possible offsets 3, 7 and 11 on hard primes.
-* [TypeII](ESC/TypeII.lean) supplies a complete two-branch sieve and a second finite search. [SieveDepth](ESC/SieveDepth.lean) proves two fixed cutoffs can fail together at arbitrarily large solvable primes.
-* [Claims](ESC/Claims.lean) rules out fixed search rectangles. The [source audit](research/reviews/Claims.md) independently reproduces an actual miss at $165199609=12853^2$ and confirms the unresolved assumption in the linked proof. The proposed algorithm fails. The equation has a solution there.
+Fetch the newest main and preserve local work. Compare the queue with new primary sources and commits. Take a concrete test of a missing implication. Keep the intended target visible, record counterexamples and review each proposed argument independently. Run `scripts/check.sh` before pushing. Run `scripts/check.sh --replay` after changing the central reduction. Update this file and the queue with the checked scope.
