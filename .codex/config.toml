@@ -1,0 +1,6 @@
+model = "gpt-6.3-astra"
+model_context_window = 400000
+model_reasoning_effort = "persistent"
+
+[features]
+context_management = true
