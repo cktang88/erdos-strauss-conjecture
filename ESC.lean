@@ -14,3 +14,9 @@ public import ESC.Fifteen
 public import ESC.Linear
 public import ESC.Saturation
 public import ESC.UnitSquare
+public import ESC.Transport
+public import ESC.Multipliers
+public import ESC.Lift
+public import ESC.Blocks
+public import ESC.Amplify
+public import ESC.Adaptive

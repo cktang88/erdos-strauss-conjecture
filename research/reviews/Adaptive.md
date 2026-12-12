@@ -1,0 +1,33 @@
+# Review of adaptive shifts
+
+December 12, 2026 UTC. Independent internal review of [the argument](../Adaptive.md) and [the local lemmas](../../ESC/Adaptive.lean). I found no gap in the following scopes.
+
+* The progression forces the stated least nonresidue, misses in the dual row through $q^\alpha$, and an explicit later hit.
+* For each **fixed** $K$, the sieve gives infinitely many primes on the selected progression missing both specified lists of $K$ candidate denominators. It gives no simultaneous avoidance of the intervening offsets.
+* The implication from Dickson's conjecture to simultaneous avoidance in all three rows is valid for this system. That primality assumption remains open.
+
+I checked the written arithmetic and the hypotheses of the two sieve inputs. Only the local lemmas were checked in Lean. None of the constructed primes witnesses complete Type II failure.
+
+## Local checks and progressions
+
+For each $q$ the first deletion involving $q\mid4h-1$ costs at most $(H/q+1)Y^{o(1)}$ choices. The second deletion counts $q$ in root classes. The roots are simple at every prime dividing the odd modulus since the coefficients and the variable are units and the exponent is 1 or 2. Hence the $2^{\omega(t)}$ bound also applies to nonsquarefree $t$. In the third deletion $e\mid4w+1$ is coprime to $4b(w)$. Summing $Y/b(w)+1$ over $w$ costs $O(Y\sqrt H+H)$ before divisor factors. Together with the $O(Y^{3/2})$ preliminary deletion these estimates leave pairs for every sufficiently large $Y$ since $\beta<2$. The two families exclude at most $2(H/q+1)<q$ lifts modulo $q^2$ eventually.
+
+At the prime 2 the division by 4 costs two powers. The imposed $2^j>16H+16$ still leaves $2^{j-2}>H$. At $R$ the two numerators reduce to $4h-5$ and $1-16w$, both nonzero with absolute value below $R$. The remaining exact valuations follow directly from the lifts. Thus removing the prescribed factors leaves units at **every** prime of $M$. Outside $M$ all leading coefficients are units since even the prime factors of $w$ occur in $M$. There are fewer affine forms than available residues. This proves admissibility, with distinct rational roots. One-variable simultaneous primality is beyond finite-complexity linear-forms results, as [Green and Tao, Example 2](https://arxiv.org/abs/math/0606088) explain. Compare [Casafranca, §5.1](https://github.com/AndyRCC/erdos-straus/blob/2781ded86788aad8fe3acec869699612ca6f476c/note/erdos_straus_note.md#L157) for a related conditional fixed-offset construction.
+
+For the third row, relabeling is legitimate. Modulo $w$, multiply $j+k\equiv4jk$ by $j$ and use $w\mid j^2$ to get $w\mid jk$, hence $k\equiv-j$ and $w\mid k^2$. If $4j-1\mid W$, it is coprime to $4w$ and the identity $4w(1+4j^2/w)=W+(4j-1)(4j+1)$ gives the forbidden dual hit at input 1. The other possible small factor is $qe$ with $e\mid W$, exactly the class excluded in rule 3. This reasoning does not restrict the two factor indices to the initial range.
+
+## Checking the unconditional sieve
+
+I compared the adaptation with [Bebeshin, §§3–4](https://doi.org/10.5281/zenodo.24618672) and checked [Koukoulopoulos, preliminary edition, pp. 185–190](https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf), especially Axioms 1–2 and Theorems 18.9 and 18.11(a).
+
+1. Fix $K$ before choosing $Y$. Eventually $4Kq<q^2$ and $4Kq<4H$. All prime factors below $4Kq$ except $q$ have positive symbol. Since $q\equiv3\pmod4$, the first list is exactly $q,5q,\ldots,(4K-3)q$. For the second list $q\mid x_i$ is equivalent to $t_i\equiv-c\pmod q$ and the $K$th such offset is at most $4Kq$. The two lists do not overlap. The preliminary deletion gives $t_i>\sqrt Y$ in both.
+2. For the lower sieve on progression primes, each $v\nmid M$ sees $f=2K$ distinct nonzero roots. Their shifts and pairwise differences have size below $v$. The density $f/(v-1)$ is bounded away from 1. The inverse product over primes in an interval satisfies Axiom 2 with dimension $f$ by Mertens, since replacing $(1-1/v)^{-f}$ costs factors $1+O_f(v^{-2})$. Omitting primes reduces this inverse product. Theorem 18.11(a) therefore permits a fixed sufficiently small $\delta(f)$ at level $X^{1/3}$. With $M$ fixed first, $MX^{1/3}$ eventually lies below the level in Theorem 18.9 for any fixed log saving. Combining its discrepancy estimate with the stated trivial weighted bound by Cauchy–Schwarz makes the remainder $o(X/(\varphi(M)\log^{f+1}X))$. Only the threshold for $X$ needs to absorb $M$.
+3. For uniform exponents, $D=UV$ gives the claimed opposite pair because $pU+x_i/V\equiv(x_i/V)(4D+1)$ modulo $t_i$. The cofactors may be used as blocks in this argument. Otherwise two prime occurrences have unequal exponents. Eliminating one via $mr l=B_i$ leaves a unit power equation of exponent $\pm1$ or $\pm2$ even when $r=l$. The residue of $B_i$ is fixed because $t_i\mid M$ and $A_i$ is coprime to $t_i$.
+4. For the upper sieve, $mr$ is coprime to $M$ eventually and free of factors up to $y<z$. The length $T=X/(Mmr)$ exceeds $X^{\delta/2}$ eventually. The $f+1$ roots for primes outside $M$ now include the zero class for $p$. The same dimension check applies with exponent $f+1$. At level $X^{\delta/4}$ the sum of progression rounding errors is $O_f(X^{\delta/4}\log^{f+1}X)$, negligible compared with $T/\log^{f+1}X$ uniformly in the contributing $m,r$. Thus the upper bound can be summed without a further uniformity hypothesis.
+5. Partial summation for the prime $r$ uses only finitely many fixed reduced classes after fixing $Y$. Also $\Omega(m)=O_f(1)$ and the reciprocal sum over rough $m$ is bounded by the Mertens product over $(z,3X]$. The remaining loss is at most $Y^{-1/2+o(1)}$ because $A_i=O_f(Y^2)$ and $t_i>\sqrt Y$. This tends to zero with fixed $f$. Interchanging the order of these limits or allowing arbitrary growth of $K$ would need new estimates.
+
+## Reproduction of local checks
+
+I used $Y=16$, $q=23$, $c=5$, $H=46$, $R=787$, the lift 5 modulo $23^3$, and the smallest prime powers above $16H+16$ at each other prime through $4H+4$. For $K=2$ the two lists are $(23,115)$ and $(87,179)$. I checked all three deletion tests, formed the CRT progression, and verified that the 92 cofactors are units modulo $M$. For each $h$ I enumerated products of a divisor of the prescribed factor with either 1 or $B_h$ and either 1 or $p$. No two products were opposite modulo $4h-1$. For every $w$ no divisor of the prescribed factor was $-1$ modulo $4b(w)$. This tests residue arithmetic only.
+
+I rechecked `ESC.Adaptive.avoid_one`, `no_opposite`, `no_offset` and `no_dual` with Lean 4.36.0. The printed axiom sets contained only `propext`, `Classical.choice` and `Quot.sound` or subsets thereof.

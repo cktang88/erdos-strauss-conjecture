@@ -8,7 +8,13 @@ python3 scripts/check_examples.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
-  lake env leanexport ESC -- ESC.sol_iff_g7_pair ESC.conjecture_iff_pointwise ESC.disproof_iff_exhaustion ESC.conjecture_iff_focus ESC.sol_iff_pairHit \
+  lake env leanexport ESC -- ESC.Transport.escape ESC.Transport.pair_gap \
+    ESC.Multipliers.forced_divisor ESC.Multipliers.prime_cube_obstruction \
+    ESC.Lift.unbounded_gap ESC.Lift.isolated_1201 \
+    ESC.Blocks.paired_block_bound ESC.Blocks.rich_blocks \
+    ESC.Amplify.card_scaled ESC.Amplify.no_single_merge \
+    ESC.Adaptive.no_dual ESC.Adaptive.no_offset \
+    ESC.sol_iff_g7_pair ESC.conjecture_iff_pointwise ESC.disproof_iff_exhaustion ESC.conjecture_iff_focus ESC.sol_iff_pairHit \
     ESC.quick_iff_threeRows ESC.rotation_bound ESC.period_bound_of_no_offset \
     ESC.fixedD_windows_iff ESC.lopez_factorial_interval ESC.Lopez.quickII ESC.lopez_cutoff_2521 \
     ESC.no_eleven_iff_factors ESC.exceptional_misses_five \
