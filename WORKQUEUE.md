@@ -2,6 +2,10 @@
 
 Updated December 11, 2026, 10:58 p.m. Chicago. [State](STATE.md) · [Open implication](research/Pointwise.md) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
+## Active change of direction
+
+The [first test](research/Blind.md) below has finished. The first simultaneous miss is 729242089. Retire the exact-divisor plus two-remainder search as a universal route. The [new test](research/Neighbors.md) recovers all four misses. Check this separately, and keep testing unrestricted Type I and Type II. The six researchers have exchanged work for independent review.
+
 ## Strategy assessment
 
 **Before this round** the proof reduced the search to $22ua<p$ but supplied no witness at a prime failing Type II. We paused constant improvements and assigned six investigations of existence, transfer and obstruction. **After this round** the [division rules](research/Remainder.md) start from $p$ and produce witnesses on the previous misses. They still require a divisor in a particular residue class. The bound on the number of counterexamples has not changed here.

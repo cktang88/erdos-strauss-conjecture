@@ -2,6 +2,10 @@
 
 **Open as of December 11, 2026, 10:58 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
+## Current result
+
+[Four counterexamples](research/Blind.md) now rule out the exact-divisor plus two-remainder proposal. These are solvable primes. [Direct factorization](research/reviews/Blind.md) verifies the failure of the restricted search. [Subtracting the neighboring forms](research/Neighbors.md) supplies a third rule. The priority has moved to unrestricted solutions.
+
 ## Strategy check
 
 We started with a sharper bound and no mechanism forcing existence. The six investigations ruled out several ways of converting an existing solution into a new one. In particular, [scaling multiples](research/Strategy.md) repeats old congruences and [transport](research/Transport.md) needs a starting witness. Further work on either route requires a new source of witnesses.

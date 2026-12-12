@@ -17,7 +17,7 @@ def Shared (q p : ℕ) : Prop :=
 private theorem residual {n x y z : ℕ} (e : Eqn n x y z) :
     4*x*y*z = n*y*z + n*x*(y+z) := by unfold Eqn at e; rw [e]; ring
 
-private theorem impossible {a b s y z : ℕ} (ha : a.Prime) (hb : 0 < b)
+theorem impossible {a b s y z : ℕ} (ha : a.Prime) (hb : 0 < b)
     (_hy : 0 < y) (hz : 0 < z) (hs : s+1 = 4*b) (hJ : J(a | s) = 1)
     (he : s*y*z = (a*b)*(y+z)) : False := by
   have pos := Nat.mul_pos ha.pos hb
