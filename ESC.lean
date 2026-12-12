@@ -1,2 +1,2 @@
 module
-public import ESC.Equivalence
+public import ESC.Search

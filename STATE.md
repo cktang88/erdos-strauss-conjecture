@@ -15,3 +15,7 @@ The three-offset residue filter, the two bounded witness searches, and the proof
 ## Resuming
 
 Start from the newest main, preserving local edits. Compare the queue with recent commits and the linked primary sources. Claim a concrete test that could remove or narrow a proof obligation. Update the queue with the exact statement, outcome, scope and separate reviewer. Run the Lean build and axiom checks before pushing the reviewed result. Keep the conjecture marked open until there is a proof of the full target or a certified counterexample.
+
+## Exact test for disproof
+
+[Search.lean](ESC/Search.lean) proves that a prime congruent to 1 modulo 4 with `primeSearch p = false` is necessary and sufficient for a disproof. [Completion.lean](ESC/Completion.lean) proves the test complete at every such prime. Its three scans examine at most $3k(\lfloor\log_2 k\rfloor+2)$ slots for $p=4k+1$. [Independent tests](research/reviews/Completion.md) cover all 1,503 admissible prescribed denominators for those primes below 200. The test terminates for an individual prime. There are infinitely many primes to consider.
