@@ -20,3 +20,7 @@ public import ESC.Lift
 public import ESC.Blocks
 public import ESC.Amplify
 public import ESC.Adaptive
+public import ESC.FirstPair
+public import ESC.FirstMiss
+public import ESC.FirstExchange
+public import ESC.Split

@@ -37,6 +37,15 @@ example : ESC.Problem242 ↔
 #print axioms ESC.Amplify.no_single_merge
 #print axioms ESC.Adaptive.no_dual
 #print axioms ESC.Adaptive.no_offset
+#print axioms ESC.FirstPair.first_product
+#print axioms ESC.FirstPair.progression_quick
+#print axioms ESC.FirstPair.swap_offset
+#print axioms ESC.FirstPair.miss_131041
+#print axioms ESC.FirstPair.hit_241921
+#print axioms ESC.Split.pair_iff
+#print axioms ESC.Split.necessary
+#print axioms ESC.Split.sufficient
+#print axioms ESC.Split.split_9601
 #print axioms ESC.sol_iff_g7_pair
 #print axioms ESC.Mordell.small_symbol
 #print axioms ESC.linear_pair_bound
