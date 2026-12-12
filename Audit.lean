@@ -13,6 +13,8 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+#print axioms ESC.no_eleven_iff_factors
+#print axioms ESC.exceptional_misses_five
 #print axioms ESC.conjecture_iff_windows
 #print axioms ESC.sol_iff_windows
 #print axioms ESC.conjecture_iff_coverage

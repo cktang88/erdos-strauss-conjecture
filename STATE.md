@@ -27,6 +27,7 @@ This is `ESC.Coverage`. [AttackTree](ESC/AttackTree.lean) proves **both directio
 
 ## What has been checked
 
+* [Eleven](ESC/Eleven.lean) gives an exact factorization when offset 11 fails outside the square classes. [Three checked primes](ESC/ElevenExamples.lean) exclude automatic transfer to 15 or 19.
 * [Completion](ESC/Completion.lean) gives a complete terminating procedure at one prime with at most $3k(\lfloor\log_2 k\rfloor+2)$ candidate slots for $p=4k+1$. Independent enumeration covered all 1,503 relevant prescribed denominators below 200.
 * [TypeII](ESC/TypeII.lean) proves a bounded two-branch sieve. [Character](ESC/Character.lean) constrains the prime factors of each completable denominator. [CrossShift](ESC/CrossShift.lean) rules out a proposed exchange of indices at 2521.
 * [Transfer](ESC/Transfer.lean) combines two different index choices. For a residual prime $p=4M+1$, testing both Type II rows up to $3i^2\le M$ is exact. The Type I search in this criterion still has $M$ indices.

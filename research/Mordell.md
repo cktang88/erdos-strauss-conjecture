@@ -40,3 +40,14 @@ Thus excluding any one of the four sets as intrinsically impossible would be inv
 * [Bebeshin, Section 3](https://doi.org/10.5281/zenodo.24603678) analyzes $(p+11)/4$ for selected residue classes and a restriction on the squarefree part of the divisor. [RakTikoo](https://github.com/RakTikoo/erdos-straus-certified-results) discusses the all-square class at the same offset. Our four-list test addresses unrestricted divisor pairs. No priority claim is made.
 
 The external code supplied context. The local proofs were written and checked here. The audit of `thirdResidual_iff_no_small_offset` and `sol_of_not_mordell` lists only `propext`, `Classical.choice` and `Quot.sound`.
+
+## Factor multiplicities at 11
+
+[Eleven.lean](../ESC/Eleven.lean) sharpens the four-list criterion. For $n>0$, $n\equiv1\pmod{12}$, let $b=n(n+11)/12$. The offset fails precisely in the following two cases.
+
+* All divisors of $b$ have residues in $\{1,3,4,5,9\}$ modulo 11.
+* $b=qrc$, with primes $q,r$ each congruent to 2 or 6 modulo 11 and every divisor of $c$ congruent to 1. The two primes may coincide.
+
+The first exceptional prime reduces the allowable divisor residues of the remaining quotient to one of two sets of size two. Since $b\equiv n^2\pmod{11}$ and failure excludes residue zero, a second exceptional prime is necessary. It leaves only residue 1. Conversely the factorization gives at most the four residues $1,q,r,qr$ modulo 11, which fit one of the allowed lists. See the [independent proof review and examples](reviews/Eleven.md).
+
+[ElevenExamples.lean](../ESC/ElevenExamples.lean) checks that the three unordered patterns $(2,2),(6,6),(2,6)$ occur at primes 1201, 94441 and 174241 respectively that all fail at 3, 7, 11, 15 and 19. The theorem checks primality and the 15 failures. The factorizations identifying the patterns and later solutions appear in the review. The proof uses factorizations of each prescribed denominator $x$ and tests divisors of $x^2$ by choosing an exponent from 0 to 2 for each prime occurrence in $x$. This avoids scanning long progressions at each example.

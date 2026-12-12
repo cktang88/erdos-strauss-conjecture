@@ -1,6 +1,6 @@
 # Four adjustable searches for Type I
 
-[Lean proof](../ESC/Windows.lean) · [Derivation of the parameters](Remaining.md) · [Type II tests](Transfer.md)
+[Lean proof](../ESC/Windows.lean) · [Independent review](reviews/Windows.md) · [Derivation of the parameters](Remaining.md) · [Type II tests](Transfer.md)
 
 For a prime $p=4M+1$ with $3\mid M$, choose any natural numbers $S,E,B,C$ satisfying
 
