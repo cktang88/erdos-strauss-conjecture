@@ -36,3 +36,9 @@ public import ESC.ComplementLift
 public import ESC.InverseMordell
 public import ESC.Index
 public import ESC.One
+public import ESC.Crossing
+public import ESC.Link
+public import ESC.Union
+public import ESC.Change
+public import ESC.Continuant
+public import ESC.PointwiseScan

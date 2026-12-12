@@ -13,6 +13,27 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+#print axioms ESC.Crossing.paired
+#print axioms ESC.Crossing.rigid
+#print axioms ESC.Crossing.progression
+#print axioms ESC.Link.join
+#print axioms ESC.Link.short_edge
+#print axioms ESC.Link.separated
+#print axioms ESC.Link.three
+#print axioms ESC.Link.example_944329
+#print axioms ESC.Link.example_171292489
+#print axioms ESC.Union.cross
+#print axioms ESC.Union.progression
+#print axioms ESC.Change.small
+#print axioms ESC.Change.seven_iff
+#print axioms ESC.Change.seven_hit
+#print axioms ESC.Change.example_seven
+#print axioms ESC.Continuant.regular_iff
+#print axioms ESC.Continuant.rotate_iff
+#print axioms ESC.Continuant.no_rotation
+#print axioms ESC.Continuant.example_583801
+#print axioms ESC.PointwiseScan.scalar_order
+#print axioms ESC.PointwiseScan.transfer_power
 #print axioms ESC.lopez_iff_comparable
 #print axioms ESC.Lopez.quickII
 #print axioms ESC.lopez_factorial_interval

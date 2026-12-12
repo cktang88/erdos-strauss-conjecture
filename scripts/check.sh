@@ -9,6 +9,13 @@ if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
   lake env leanexport ESC -- ESC.Inverse.hit_iff_complement ESC.Inverse.complement_unique ESC.GlobalII.rescue_negative \
+    ESC.Crossing.paired ESC.Crossing.rigid ESC.Crossing.progression \
+    ESC.Link.join ESC.Link.short_edge ESC.Link.separated \
+    ESC.Link.three ESC.Link.example_944329 ESC.Link.example_171292489 \
+    ESC.Union.cross ESC.Union.progression ESC.Change.small \
+    ESC.Change.seven_iff ESC.Change.seven_hit ESC.Change.example_seven \
+    ESC.Continuant.regular_iff ESC.Continuant.rotate_iff ESC.Continuant.no_rotation \
+    ESC.Continuant.example_583801 ESC.PointwiseScan.scalar_order ESC.PointwiseScan.transfer_power \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
