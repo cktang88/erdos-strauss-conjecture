@@ -37,6 +37,10 @@ example : ESC.Problem242 ↔
 #print axioms ESC.Amplify.no_single_merge
 #print axioms ESC.Adaptive.no_dual
 #print axioms ESC.Adaptive.no_offset
+#print axioms ESC.FirstPair.first_orientation
+#print axioms ESC.FirstPair.first_iff
+#print axioms ESC.FirstPair.second_orientation
+#print axioms ESC.FirstPair.reverse_fixed
 #print axioms ESC.FirstPair.first_product
 #print axioms ESC.FirstPair.progression_quick
 #print axioms ESC.FirstPair.swap_offset
