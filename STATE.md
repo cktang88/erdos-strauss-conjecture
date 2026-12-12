@@ -8,6 +8,8 @@ December 11, 2026, Chicago. **Open.** The default branch is [main](https://githu
 
 [The finite probe](research/Remaining.md) finds 2,681 residual primes below $10^7$. All pass Type II, so none supplies the hypothesis of the open implication. The first successful index reaches 27. Even 14 failures in both rows do not suffice to prescribe the least nonresidue, as witnessed by $7257721$.
 
+At [166184929](research/Rank.md) the first **two** ranks fail, even after 22 indices miss in both original Type II rows. The third rank gives $(d,a,s)=(59,2,135)$. The numerical claim is independently reproduced. Lean checks the fixed-coefficient bounds. At residual primes without Type II, [Fifteen](research/Fifteen.md) excludes the shift 15 and [Linear](research/Linear.md) requires a coprime pair with disjoint divisor residues.
+
 ## A bounded reformulation
 
 [Statement](ESC/Statement.lean) defines the rational conjecture. [Equivalence](ESC/Equivalence.lean) proves its equivalence to the strict version for $n>2$. [Mordell](ESC/Mordell.lean) gives a necessary and sufficient test for failure of every positive offset $4x-p\le12$. Call this predicate `ThirdResidual p`.

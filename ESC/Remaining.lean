@@ -101,7 +101,7 @@ theorem tighten_typeI {p u a s v d : ℕ} (hp : p.Prime) (hm : p % 4 = 1)
   exact ⟨u,a,s,v,d,e,hu,ha,hs,hd',hs',hv.symm,hd,he.symm,he',
     typeI_sign hm hd' h4 he',small_coordinate ha hd' hs' he' hd⟩
 
-private theorem quick_of_linear {M u a s v d : ℕ} (hp : (4*M+1).Prime)
+theorem quick_of_linear {M u a s v d : ℕ} (hp : (4*M+1).Prime)
     (hm : M % 3 = 0) (hu : 0 < u) (ha : 0 < a)
     (hv : a*(4*M+1)+u = s*v) (hd : s+1 = 4*u*a*d) : QuickII M := by
   have hd' : 0 < d := Nat.pos_of_mul_pos_left (show 0 < 4*u*a*d by omega)

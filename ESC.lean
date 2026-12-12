@@ -8,3 +8,8 @@ public import ESC.ElevenExamples
 public import ESC.Transfer
 public import ESC.Least
 public import ESC.Windows
+public import ESC.ClaimTest
+public import ESC.Rank
+public import ESC.Fifteen
+public import ESC.Linear
+public import ESC.Saturation
