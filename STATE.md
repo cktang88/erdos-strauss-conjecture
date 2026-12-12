@@ -1,0 +1,17 @@
+# Project state
+
+December 11, 2026, Chicago. **The full conjecture remains open in this project.** The working branch is [main](https://github.com/cktang88/erdos-strauss-conjecture). See [the ranked queue](WORKQUEUE.md) and [literature](research/Literature.md).
+
+## Checked and integrated
+
+* [Statement](ESC/Statement.lean) connects the rational question to positive integer arithmetic and proves reduction to prime inputs.
+* [Equivalence](ESC/Equivalence.lean) and [Distinct](ESC/Distinct.lean) prove that the two global formulations are equivalent. The strict threshold matters at 2. [Independent internal review](research/reviews/Distinct.md) checked the statement and the distinctness proof.
+* The Lean toolchain and Mathlib version are pinned. No external proof repository is required.
+
+## Current work
+
+The three-offset residue filter, the two bounded witness searches, and the proof-claim audits have compiled individually. Independent review and integration are underway. The next proof obligation is existence of a witness for **every** prime that survives the filters. Neither an average estimate nor success at a large finite cutoff gives that implication.
+
+## Resuming
+
+Start from the newest main, preserving local edits. Compare the queue with recent commits and the linked primary sources. Claim a concrete test that could remove or narrow a proof obligation. Update the queue with the exact statement, outcome, scope and separate reviewer. Run the Lean build and axiom checks before pushing the reviewed result. Keep the conjecture marked open until there is a proof of the full target or a certified counterexample.

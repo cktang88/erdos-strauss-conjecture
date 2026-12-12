@@ -4,7 +4,7 @@ The goal is to prove or disprove that for every integer $n\ge2$ there are positi
 
 $$\frac4n=\frac1x+\frac1y+\frac1z.$$
 
-**Open.** The [work queue](WORKQUEUE.md) tracks the current attempts. We also study the [Erdős 242 statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean), which asks for $x<y<z$ when $n>2$.
+**Open.** The [project state](STATE.md) and [work queue](WORKQUEUE.md) track the current attempts. We also study the [Erdős 242 statement](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/242.lean), which asks for $x<y<z$ when $n>2$.
 
 Build with Lean 4 and Mathlib pinned by `lean-toolchain` and `lake-manifest.json`.
 

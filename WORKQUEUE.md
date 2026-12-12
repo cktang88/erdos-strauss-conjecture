@@ -1,13 +1,15 @@
-# Erdős–Straus work queue
+# Ranked work queue
 
-Initial allocation, December 11, 2026 (Chicago). Each thread checks current sources and adjacent Lean projects before implementation. Rerank on evidence of a route to **all** residual primes.
+December 11, 2026, Chicago. [Current state](STATE.md) · [Sources](research/Literature.md). Priority goes to arguments that might handle every residual prime, then verified restrictions on those arguments. A bound on a special family does not imply a bound on all solutions.
 
-| Priority | Task | Test for progress | State |
+| Rank | Problem and immediate test | Current evidence | Status |
 |---|---|---|---|
-| 1 | Audit recent universal proof claims | Find a checked proof or pinpoint a failed implication | Active |
-| 2 | Cross-shift obstruction | Transfer information between failed shifts or disprove the transfer | Active |
-| 3 | Type II sieve witnesses | Construct a solution from a composite divisor certificate | Active |
-| 4 | Exact search | Prove a necessary and sufficient two-term completion test | Active |
-| 5 | Mordell sieve | Reduce the prime problem to six classes mod 840 | Active |
-| 6 | Distinctness | Bridge the standard equation to Erdős 242 | Active |
-| 7 | Integration and experiments | Prime reduction, rational bridge, notebook review, reproducible tests and kernel audit | Active |
+| 1 | Pointwise existence. Derive a forced divisor in one of the two admissible residues at a residual prime. | Two exact bounded searches compile locally. A global lower bound is missing. | Open |
+| 2 | Transfer across shifts. Test whether failure at one shift forces a hit at another. | Transpose identity and obstruction at 2521 under review. | Active |
+| 3 | Quadratic characters. Identify a necessary prime factor of the prescribed denominator and test the prime-square notebook bound. | Pyle, Liu, and the notebook use square inputs. Distinguish those from prime inputs. | Active |
+| 4 | Determine simultaneous limits of restricted Type I and II witnesses. | The depth and size parameters matter separately. | Active |
+| 5 | Assemble the top-down equivalence and exact negation in Lean. | Prime reduction and strictness integrated. Three early offsets and two complete searches compiled. | Active |
+| 6 | Adversarial review of six modules. Rebuild, check axioms and reproduce examples. | Statement and distinctness passed. Auro Zera failure reproduced at 165199609. | Active |
+| 7 | Evaluate new primary sources, code revisions and notebooks. | Compare revision dates and mathematical scope to [literature notes](research/Literature.md). | Recurring |
+
+Review each contribution with a different agent. If an approach fails, record the failed implication and a reproducible obstruction. Reopen only when the proposed change evades that obstruction. Preserve ranked items and state across research runs.

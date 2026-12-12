@@ -1,2 +1,2 @@
 module
-public import ESC.Statement
+public import ESC.Equivalence
