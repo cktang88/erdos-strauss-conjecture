@@ -19,6 +19,8 @@ example : ESC.Problem242 ↔
 #print axioms ESC.simultaneous_barriers
 #print axioms ESC.CrossShift.no_reverse_2521
 #print axioms ESC.Claims.missed_primes
+#print axioms ESC.Transfer.residual_shortII_iff
+#print axioms ESC.Transfer.sol_iff_hybrid
 
 -- Iterate over the declarations of local modules, including private theorems.
 run_cmd do
