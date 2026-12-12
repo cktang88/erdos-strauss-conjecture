@@ -8,7 +8,14 @@ python3 scripts/check_examples.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
-  lake env leanexport ESC -- ESC.Remainder.example_16267729 ESC.Remainder.solve ESC.Remainder.upper_solve \
+  lake env leanexport ESC -- ESC.Inverse.hit_iff_complement ESC.Inverse.complement_unique ESC.GlobalII.rescue_negative \
+    ESC.Inverse.exists_data ESC.Inverse.Data.unique ESC.Inverse.exact_test ESC.Inverse.solve ESC.Inverse.four_hits ESC.Inverse.lift_example \
+    ESC.GlobalII.simultaneous ESC.GlobalII.rescue \
+    ESC.Coupled.frequent_19 ESC.Coupled.binomial_hit \
+    ESC.Composite.shared_iff ESC.Composite.three_iff ESC.Composite.shared_16267729 \
+    ESC.Repair.double_iff_dual ESC.Repair.double_two_rows ESC.Repair.solve_sum \
+    ESC.Neighbors.full_iff ESC.Neighbors.recover ESC.Neighbors.unique_index ESC.Neighbors.examples \
+    ESC.Remainder.example_16267729 ESC.Remainder.solve ESC.Remainder.upper_solve \
     ESC.FirstPair.first_iff ESC.FirstPair.reverse_fixed \
     ESC.FirstPair.first_product ESC.FirstPair.progression_quick \
     ESC.FirstPair.swap_offset ESC.FirstPair.miss_131041 ESC.FirstPair.hit_241921 \

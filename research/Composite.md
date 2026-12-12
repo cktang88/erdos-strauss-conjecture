@@ -133,3 +133,66 @@ Lean developments and notebooks. Relevant comparisons are
 and [Tne-max's offset notebook](https://github.com/Tne-max/erdos-straus-solver/blob/8184c788e52f606e793a742729b0d5e74fca3420/erdos_hot_corridor_kaggle.ipynb).
 The question here is which decompositions preserve two terms across inputs.
 I did not find this exact restriction in the sources examined.
+
+## A prime requiring \(L=98\)
+
+The previous bound of seven in the finite sample fails at
+\(p=171292489\), a prime congruent to 529 modulo 840 that survives the
+four offsets. With \(M=42823122\), the first transfer occurs at
+\[
+ L=98,\quad h=107584,\quad e=1095,\quad K=46891318864,
+ \qquad (a,b)=(887,208).
+\]
+For \(0\le L\le98\), the divisibility in step 1 leaves 282 candidate
+pairs \((L,h)\). Only this one passes step 3. Checking all divisors of
+\(K^2\) instead gives the same result, with 1,778,526 divisors counted
+across the 282 lists. In this check a pair exists precisely when
+\(d\equiv-K\pmod e\) for some \(d\mid K^2\). Indeed split \(d=uv\)
+with \(u,v\mid K\) and cancel \(v\) to obtain the pair \((u,K/v)\).
+The converse uses \(d=aK/b\).
+
+The first successful unrestricted Type I window here is \(e=19\),
+\(K=813639323=7\cdot59\cdot1970071\), using the pair \((1970071,1)\).
+No divisor of \(K^2\) below \(K\) is congruent to \(K\) modulo 19, so
+that window cannot transfer for **any** \(L\). The first successful
+window allowing a transfer is \(e=31\) with \(L=20132\). Thus minimizing
+\(e\) and minimizing \(L\) give different answers. Whether some window
+always transfers at a prime having a Type I solution remains open.
+
+The following Python reproduces the finite claims with `PYTHONPATH=scripts`.
+
+```python
+from sympy import divisors, factorint, isprime
+from probe import early
+from factor_pairs import offset
+
+p = 171292489
+M = p//4
+assert isprime(p) and p % 840 == 529 and not early(p) and not offset(p, 4)
+
+def square_divisors(K):
+    ds = [1]
+    for q, k in factorint(K).items():
+        ds = [d*q**i for d in ds for i in range(2*k+1)]
+    return ds
+
+count = total = 0
+for L in range(99):
+    N = M-L
+    for h in divisors(N*N):
+        e, rem = divmod(4*h-1, 4*L+1)
+        if rem:
+            continue
+        K = h+N*e
+        ds = square_divisors(K)
+        count += 1
+        total += len(ds)
+        if any((d+K) % e == 0 for d in ds):
+            print(L, h, e, K)
+print(count, total)
+for e in range(3, 32, 4):
+    K = (p*e+1)//4
+    ds = square_divisors(K)
+    if any((d+K) % e == 0 for d in ds):
+        print(e, [M-(K-h)//e for h in ds if h < K and (K-h) % e == 0])
+```

@@ -25,3 +25,11 @@ For $M$ even, $p=4M+1$ prime and $q=3M+1$, put $D=4M$. Here $M\ge2$ and $q<D$. T
 * I enumerated positive $x$ with $q<4x$ and $4(p-q)x<pq$, retaining integral $X=pqx/(pq-4(p-q)x)$. For $A=4x-q$, $B=qx$, I searched $B/A<y\le2B/A$ for integral $z=By/(Ay-B)$ and checked the cleared equations. For all 5,335 pairs with $q=4N<p<500$ and $p$ prime the complete sets of $(x,X)$ agreed with the arithmetic test. For the 68 even-$M$ cases with $p<2000$, they agreed with the singleton or empty set predicted by rigidity and the divisor condition.
 * At $p=16267729$ I checked $M=4066932$, $8\mid M^2$, $8\nmid M$ and both equations at $(x,X,y,z)=(64092255650850,2050952306902100,4213300,117069550)$.
 * Independently sieving primes below $10^8$ in the six stated classes and forming products of two divisors of $M+j$ for $1\le j\le4$ gave 11,250 survivors. Forming products of divisors of $N$ for $h$ and checking opposite residues of divisors of $K$ reproduced exactly the eight $L=0$ misses and first positive shifts $2,7,1,2,1,6,2,6$ in table order. I also substituted every row's witness into both original equations using integer arithmetic. These numerical checks give no uniform bound on $L$.
+
+## Additional check at 171292489
+
+I checked the appended example in [the expanded note](../Composite.md) at SHA-256 prefix `805ea78cc2cb`. The input is prime, congruent to 529 modulo 840, and both completion tests fail at each of the four offsets. I formed the set of products of two divisors of $N$ for each $L$. The first 98 values $0\le L<98$ left 279 candidate pairs $(L,h)$, all failing. The three further candidates at $L=98$ yielded exactly one success. Summing $\prod_{q^b\parallel K}(2b+1)$ gave 1,778,526 divisors across the 282 lists. Substituting the successful witness gave $4N=171292096$ and
+
+$$ (x,X,y,z)=(18664746366604,8032130720707212496,52865072,225439033). $$
+
+I checked both cleared equations directly. Separately I tested the opposite pairs of divisors of $K$ and, for each successful window, products $h$ of two such divisors with $h<K$ and $h\equiv K\pmod e$. Among $e=3,7,\ldots,31$ only 19 and 31 had opposite pairs. At 19 no product qualified. At 31 the unique qualifying product was $624100$, giving $L=20132$. Thus the two minima differ even when both searches are successful.

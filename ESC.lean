@@ -26,3 +26,10 @@ public import ESC.FirstExchange
 public import ESC.Split
 public import ESC.Reverse
 public import ESC.Remainder
+public import ESC.Inverse
+public import ESC.GlobalII
+public import ESC.Coupled
+public import ESC.Composite
+public import ESC.Repair
+public import ESC.Neighbors
+public import ESC.ComplementLift
