@@ -1,6 +1,10 @@
 # Project state
 
-**Open as of December 11, 2026, 10:20 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 11, 2026, 10:32 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Precise remaining implication](research/Pointwise.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+
+## Strategy check
+
+The [last finite sample](research/Remaining.md) contains no prime that fails the complete Type II tests. It cannot validate an inference conditional on that failure. Stronger cutoffs and further equivalences alone will not prove existence. In this round the [queue](WORKQUEUE.md) redirects effort toward constructing a hit, checking cross-input and cross-pair transfers, and testing arguments about many offsets together. Retain a proposed method only with explicit starting data it can obtain from the hypotheses or a clearly identified obstruction worth overcoming.
 
 ## Current proof target
 
