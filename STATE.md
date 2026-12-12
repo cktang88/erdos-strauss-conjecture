@@ -1,10 +1,21 @@
 # Project state
 
-**Open as of December 11, 2026, 11:29 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 11, 2026, 11:48 p.m. Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
 
-There is now a [Lean equivalence](ESC/InverseMordell.lean) with two tests on primes in the six Mordell classes modulo 840. For each such $p=4M+1$, we need to prove that either the short Type II search passes or for some $0<2g<p$ the least positive inverse pair
+**Paused after the assigned work and reviews.** [The current reduction](research/Leaves.md) is checked in both directions. For a prime passing the four offset and divisor-count filters, with no Type II or unit-quotient solution, consider
+$$
+d\ge11,\quad (d/p)=-1,\quad a>1,\quad 2ad<p,\quad t\equiv3\pmod4,\quad
+t^2\le4da^2,\quad t\mid4da^2+1.
+$$
+If no triple in this range has $19\le t$ and $4da\mid p+t$, **prove some triple has $4da\mid pt+1$**. This is the open implication in [Leaves](ESC/Leaves.lean). The two offsets multiply to $4da^2+1$. Equality of the offsets would give a Type II solution. Selecting the shorter one gives $dt^2<p^2$. No proof forces one of the two divisibilities yet.
+
+The [small-offset theorems](research/SmallK.md) restrict the second branch below 19 to 11 in class $p\equiv1\pmod5$. Their combination with the global equivalence is described [on paper](research/Leaves.md). The [next priorities](WORKQUEUE.md) preserve the distinction between that integration and proving existence.
+
+## Earlier exact criterion
+
+There is also a [Lean equivalence](ESC/InverseMordell.lean) with two tests on primes in the six Mordell classes modulo 840. For each such $p=4M+1$, we need to prove that either the short Type II search passes or for some $0<2g<p$ the least positive inverse pair
 
 $$
 r=-p\bmod 4g,\qquad t=r^{-1}\bmod4g,\qquad c=(rt-1)/(4g)
@@ -16,9 +27,9 @@ satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t
 
 We tried to force a solution using exact divisors of $M$ and its neighboring multiples. [Four solvable primes](research/Blind.md) disprove universal coverage by the exact-divisor and two-remainder search, starting at 729242089. Separate [direct factorizations](research/reviews/Blind.md) confirmed all four misses. The [neighboring-multiple rule](research/Neighbors.md) and the inverse test both recover them. The former alone fails at 944329. Further enlargement of this finite menu is low priority.
 
-The inverse test keeps every possibility needed for existence and makes the cost of testing a prime explicit. Neither this equivalence nor the [index descent](research/Index.md) supplies a first hit. The main task has moved to **joint failure at a single prime**, especially constraints on divisors of $p+u$ shared by Type II and the [unit-quotient family](research/One.md). In parallel, test if the [forced prime factors](research/GlobalII.md) can force an opposite divisor ratio. [12721](research/Supply.md) already excludes using only those factors over the specified short range. See the [queue](WORKQUEUE.md) for tests that would change these priorities.
+The inverse test keeps every possibility needed for existence and makes the cost of testing a prime explicit. Neither this equivalence nor the [index descent](research/Index.md) supplies a first hit. The main task is to exclude **joint failure at a single prime**, especially by using constraints on divisors of both affine forms. In parallel, test if the [forced prime factors](research/GlobalII.md) can force an opposite divisor ratio. [12721](research/Supply.md) already excludes using only those factors over the specified short range. See the [queue](WORKQUEUE.md) for tests that would change these priorities.
 
-## Current proof target
+## Alternative proof target
 
 An alternative equivalent target is [`ESC.Pointwise`](ESC/PairBound.lean). For a prime $p=4M+1$ surviving the four initial offset exclusions, with no Type II solution and with the divisor-count restrictions in [Focus](ESC/Focus.lean), find positive $u,a,s$ satisfying
 
@@ -37,6 +48,10 @@ $$
 | [Mordell](ESC/Mordell.lean), [Eleven](ESC/Eleven.lean), [Fifteen](ESC/Fifteen.lean) | Exact tests through offset 16. Outside the all-square case at 11 there are exactly two exceptional prime factors. At a Mordell prime, any success at 15 gives both types. |
 | [Completion](ESC/Completion.lean), [Search](ESC/Search.lean), [AttackTree](ESC/AttackTree.lean) | Pointwise finite decision and exact divisor criteria. For $p=4M+1$ the progression search has at most $3M(\lfloor\log_2 M\rfloor+2)$ slots. |
 | [Transfer](ESC/Transfer.lean) and [TwoShift](ESC/TwoShift.lean) | Two tests with $3i^2\le M$ detect all Type II solutions at residual primes. An equivalent third-row formulation trades two cutoffs against a factorization of $4pw+1$. |
+| [Leaves](ESC/Leaves.lean), [Link](ESC/Link.lean), [DistinctRows](ESC/DistinctRows.lean) | Order the linked offsets, exclude equality and recover a solution from either shorter root test. |
+| [Negative](ESC/Negative.lean), [SecondPrime](ESC/SecondPrime.lean), [SmallK](ESC/SmallK.lean) | Exact opposite factors with a negative prime. Separate cofactor primes over a short interval. Restrict the first four reciprocal rows. |
+| [Crossing](ESC/Crossing.lean), [Union](ESC/Union.lean), [Change](ESC/Change.lean) | Conditional transfers using proper cofactors, a supplied prime at another index or a multiple of the initial modulus. |
+| [Continuant](ESC/Continuant.lean), [PointwiseScan](ESC/PointwiseScan.lean) | Fixed-length numerator identities and finite-field constraints on amplification. The asymptotic obstructions are outside Lean. |
 | [Inverse](ESC/Inverse.lean), [InverseMordell](ESC/InverseMordell.lean), [ComplementLift](ESC/ComplementLift.lean) | Exact alternative to Type II for all Mordell primes. A lifted divisor has a complementary test in a single residue class. |
 | [Index](ESC/Index.lean) and [One](ESC/One.lean) | Upper $t$-steps give lower direct hits. At $c=1$ three bounded searches characterize the family $p=urt-u-r$ of Elsholtz and Tao. |
 | [Coupled](ESC/Coupled.lean) and [GlobalII](ESC/GlobalII.lean) | A prescribed progression can ensure a hit in each run of 19 in a chosen interval. Negative prime factors of $p+4di^2$ are distinct for fixed $d$ in the proved range. Neither forces the desired congruences at every prime. |
@@ -65,9 +80,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,459 theorem declarations across 56 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,768 theorem declarations across 67 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **74,535 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **74,873 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 

@@ -21,6 +21,8 @@ $$
 
 ## Current attack
 
+[Ordering two linked offsets](research/Leaves.md) gives a [Lean equivalence](ESC/Leaves.lean) with one open implication. For a prime that survives the initial filters and has neither a Type II nor a unit-family solution, look for $t\mid4da^2+1$ with $t^2\le4da^2$ and the stated character and size restrictions. If the first row $4da\mid p+t$ with $t\ge19$ always misses, the remaining task is to force $4da\mid pt+1$ for some admissible triple. The shorter offset satisfies $dt^2<p^2$.
+
 The [inverse test](research/Inverse.md) gives a second exact formulation. At each prime in the six Mordell classes, the goal is to prove either Type II success or the existence of some $0<2g<p$ for which the least positive residues $r=-p\bmod4g$ and $t=r^{-1}\bmod4g$ give $c=(rt-1)/(4g)$ satisfying
 
 * $c\mid g$, or
