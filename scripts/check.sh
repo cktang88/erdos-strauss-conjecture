@@ -11,6 +11,8 @@ python3 scripts/norm_rotation.py
 python3 -B scripts/norm_reroute.py
 python3 -B scripts/reserve_cover.py
 python3 -B scripts/ternary.py
+python3 -B scripts/negative_offset.py
+python3 -B scripts/quotient_checks.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
