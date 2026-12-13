@@ -64,6 +64,9 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Dedekind.Box.factors ESC.Dedekind.Box.candidate ESC.Dedekind.Box.win \
     ESC.Dedekind.Box.encode ESC.Dedekind.example_hit \
     ESC.Periods.even_last \
+    ESC.GIndex.index ESC.GIndex.pair_iff ESC.GIndex.marked \
+    ESC.GIndex.lower ESC.GIndex.positive ESC.Seven.multiplier \
+    ESC.Seven.small8 ESC.Seven.sharp \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

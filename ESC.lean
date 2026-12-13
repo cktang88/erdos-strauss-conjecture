@@ -65,3 +65,5 @@ public import ESC.GWindow
 public import ESC.ArithmeticTensor
 public import ESC.Periods
 public import ESC.Dedekind
+public import ESC.GIndex
+public import ESC.Seven
