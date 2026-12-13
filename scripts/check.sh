@@ -113,6 +113,8 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Origins.Seed.target_sign ESC.Origins.normalize ESC.Origins.Seed.transfer \
     ESC.Origins.incoming_iff ESC.Origins.Incoming.smaller ESC.Origins.source_of_tight \
     ESC.Origins.exact ESC.Origins.conjecture_iff \
+    ESC.Exchange.exchange ESC.Exchange.Route.auxiliary ESC.Exchange.Route.solve \
+    ESC.Exchange.via_of_tight ESC.Exchange.exact \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
