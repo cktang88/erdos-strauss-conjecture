@@ -54,3 +54,5 @@ public import ESC.SmallRoot
 public import ESC.Mixing
 public import ESC.Encounter
 public import ESC.PrimeBound
+public import ESC.Tensor
+public import ESC.Fiber

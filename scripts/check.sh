@@ -39,6 +39,11 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Encounter.of_hit ESC.Encounter.exact ESC.Encounter.need \
     ESC.Encounter.conjecture_iff ESC.PrimeBound.multiplier ESC.PrimeBound.small \
     ESC.PrimeBound.cofactor ESC.PrimeBound.need_iff ESC.PrimeBound.conjecture_iff \
+    ESC.Tensor.rows ESC.Tensor.left_divisors ESC.Tensor.right_divisors \
+    ESC.Tensor.involutive ESC.Tensor.moves_target ESC.Tensor.same_tensor \
+    ESC.Tensor.counts ESC.Tensor.scores ESC.Fiber.score_iff \
+    ESC.Fiber.overlap ESC.Fiber.capacity ESC.Fiber.solve \
+    ESC.Fiber.example_1201 \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

@@ -13,6 +13,19 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+#print axioms ESC.Tensor.rows
+#print axioms ESC.Tensor.left_divisors
+#print axioms ESC.Tensor.right_divisors
+#print axioms ESC.Tensor.involutive
+#print axioms ESC.Tensor.moves_target
+#print axioms ESC.Tensor.same_tensor
+#print axioms ESC.Tensor.counts
+#print axioms ESC.Tensor.scores
+#print axioms ESC.Fiber.score_iff
+#print axioms ESC.Fiber.overlap
+#print axioms ESC.Fiber.capacity
+#print axioms ESC.Fiber.solve
+#print axioms ESC.Fiber.example_1201
 #print axioms ESC.Encounter.of_divisor
 #print axioms ESC.Encounter.Found.opposite
 #print axioms ESC.Encounter.sizes
