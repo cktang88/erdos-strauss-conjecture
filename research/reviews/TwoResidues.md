@@ -47,3 +47,31 @@ Both $27424,92697$ are coprime to 19 and sum to $p$. Their norm quotients $(U^2+
 For the transposed $j=0$ test, factoring $C$ at $q=19,23,37$ gives $2\cdot49787$, $3917$, $3\cdot17\cdot557$. After the two size comparisons there are respectively 3, 1 and 8 candidate divisors. The congruence leaves none, 1 and 153, respectively.
 
 The theorem excludes the **short one-copy reflected rows** for 19. The [earlier analysis](../LeastSupplier.md) discusses the larger claims and the two-copy success. The prime already admits a direct opposite pair $(1,59)$ at offset 3 since $(p+3)/4=59\cdot509$. There is even a reciprocal pair $(1,23)$ there since $(3p+1)/4=23\cdot3917$. Thus these replacements demonstrate a change of the prescribed prime, without showing the existence of any input satisfying full Type II failure.
+
+## Removing the first-class restriction by a second complement
+
+**Pass on paper.** Fix prime $p\equiv1\bmod4$, $A=4q$ for $q>0$, $0<k<A$ with $pk\equiv-1\bmod A$. For *any* $j\ge0$ set $t=k+Aj$ and $C=(pt+1)/A$. Then $t\equiv3\bmod4$ and $\gcd(C,t)=1$. The following are equivalent.
+
+1. There are $W,r>0$ with $s=AW-p$, $0<s<p$, $st=Ar+1$ and $r\mid W^2$.
+2. Some $d\mid C^2$ satisfies $d\le C$ and $t\mid d+C$.
+
+Indeed $tW=r+C$ gives $r\mid C^2$ and $r\equiv-C\bmod t$. Since $C$ is a unit there, $C^2/r$ has the same residue. Choose the smaller of the two as $d$. Conversely set $W=(d+C)/t$. Then $s=AW-p=(Ad+1)/t$ is a positive integer with
+$$s\le(AC+1)/t=p+2/t<p+1.$$
+Equality $s=p$ would imply $4\mid2p$. Thus $s<p$ and automatically $s\ge3$. From $st=Ad+1$ we have $\gcd(d,t)=1$, so $d\mid (tW)^2$ implies $d\mid W^2$. Take $r=d$. This strengthens the earlier test by permitting $d>W$. The complement used here is in $C^2$, distinct from the fixed-row complement in $W^2$, and can change the row $W$.
+
+## Rotation script and controls
+
+I ran [the rotation script](../../scripts/norm_rotation.py) with assertions enabled at SHA-256 prefix 759822c25a77. Independently, I used SymPy to enumerate the two roots of $-5N^2$ and to factor the labels. Both roots were coprime to $N$ in all three cases. I used Euler's criterion for signs, computed $-A^{-1}$ separately modulo each $s$ and tested positive representatives and complementary representatives up to $W$. This avoids relying on the formula involving $k$ to find a row. I also enumerated divisors of $C^2$ at $t=k$ separately.
+
+| $p$ | $N$ | Number of $(q,W)$ tested with signed labels | Successful $q$ with plus labels | Successful $q$ with both signs | Successful $q$ at $t=k$ with both signs |
+|---:|---:|---:|---|---|---|
+| 120121 | 19 | 5000 | 23, 37 | 23, 31, 37 | 23, 31, 37 |
+| 3072001 | 29 | 55430 | none | 109 | 109 |
+| 21079081 | 31 | 289990 | none | 73 | none |
+
+At 120121 the first hit in increasing $W$ for 31 has $W=969$, but its success at the least $t=39$ occurs at $W=970$, $s=159$, $r=50$. Thus the two minima should be kept distinct.
+
+* At 3072001, $109\mid |2\cdot29-1436678|$. The only hit over these labels is $(q,W,s,r,t)=(109,7084,16623,4232,111)$, with $t=k$.
+* At 21079081, $73\mid |2\cdot31-3\cdot9475737|$. The only hit is $(73,72189,107,193009323,526717031)$. Here $W^2/r=27$ and $t=131+292\cdot1803825$. In particular the complementary arm is needed at that $W$ and the least inverse misses every offered label.
+
+Both new controls already satisfy QuickII. The fixed search succeeds at $(i,r)=(4,101)$ and $(1,41)$ respectively. These computations refute uniform restrictions on the signed rotation tests at all Mordell primes. They do not refute a claim requiring complete Type II failure or prove the unrestricted signed selection succeeds in general.

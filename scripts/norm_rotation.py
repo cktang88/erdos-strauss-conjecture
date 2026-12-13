@@ -52,27 +52,39 @@ def trial(p, q):
     return None
 
 
+def divisors_of_square(n):
+    divs = [1]
+    m = n
+    for f in primes_of(n):
+        power = 1
+        previous = divs.copy()
+        while m % f == 0:
+            m //= f
+            for _ in range(2):
+                power *= f
+                divs.extend(power * d for d in previous)
+    assert m == 1
+    return divs
+
+
+def least_offset(p, q):
+    a = 4 * q
+    k = pow(-p, -1, a)
+    c = (p * k + 1) // a
+    return any(d <= c and (d + c) % k == 0 for d in divisors_of_square(c))
+
+
 def direct_check(p, q):
     """Independent ordinary divisor enumeration of W squared."""
     for w in range(p // (4 * q) + 1, (2 * p - 1) // (4 * q) + 1):
         s = 4 * q * w - p
-        divs = [1]
-        m = w
-        for f in primes_of(w):
-            power = 1
-            previous = divs.copy()
-            while m % f == 0:
-                m //= f
-                for _ in range(2):
-                    power *= f
-                    divs.extend(power * d for d in previous)
-        assert m == 1
+        divs = divisors_of_square(w)
         if any((4 * q * r + 1) % s == 0 for r in divs):
             return True
     return False
 
 
-def check(p, e, root, expected_plus, expected_signed):
+def check(p, e, root, expected_plus, expected_signed, expected_least):
     assert list(primes_of(p)) == [p] and p > 30
     assert e == next(i for i in range(2, p) if negative(p, i))
     roots = [u for u in (root, p - root) if u % e]
@@ -87,9 +99,12 @@ def check(p, e, root, expected_plus, expected_signed):
             found[q] = row
     assert candidates[0] & found.keys() == expected_plus
     assert set(found) == expected_signed, found
-    print(p, 'plus', sorted(candidates[0]), 'signed', sorted(candidates[1]), 'hits', found)
+    least = {q for q in candidates[1] if least_offset(p, q)}
+    assert least == expected_least and least <= found.keys(), least
+    print(p, 'least offsets', sorted(least), 'plus', sorted(candidates[0]), 'signed', sorted(candidates[1]), 'hits', found)
 
 
 if __name__ == '__main__':
-    check(120121, 19, 27424, {23, 37}, {23, 31, 37})
-    check(3072001, 29, 1436678, set(), {109})
+    check(120121, 19, 27424, {23, 37}, {23, 31, 37}, {23, 31, 37})
+    check(3072001, 29, 1436678, set(), {109}, {109})
+    check(21079081, 31, 9475737, set(), {73}, set())
