@@ -50,6 +50,7 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.LongRemainder.solve
 #print axioms ESC.LongRemainder.sol_iff
 #print axioms ESC.LongRemainder.conjecture_iff
+#print axioms ESC.Neighbor.separate
 #print axioms ESC.TwoReturns.force
 #print axioms ESC.TwoReturns.bound
 #print axioms ESC.TwoReturns.second

@@ -111,6 +111,7 @@ public import ESC.RemainderPair
 public import ESC.Ternary
 public import ESC.NegativeOffset
 public import ESC.LongRemainder
+public import ESC.Neighbor
 public import ESC.TwoReturns
 public import ESC.Reserve56
 public import ESC.ReserveCover
