@@ -108,6 +108,11 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.PointwiseStrategy
+public import ESC.GapStrategy
+public import ESC.FullExclusion
+public import ESC.SignStrategy
+public import ESC.SignedShift
 public import ESC.ShortLink
 public import ESC.AllColumns
 public import ESC.DualWindow

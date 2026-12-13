@@ -153,6 +153,13 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.PointwiseStrategy.cancel ESC.PointwiseStrategy.force_even \
+    ESC.GapStrategy.restrict_pair ESC.GapStrategy.classify ESC.GapStrategy.force \
+    ESC.GapStrategy.seven ESC.GapStrategy.coupled \
+    ESC.FullExclusion.positive ESC.FullExclusion.first ESC.FullExclusion.bridge \
+    ESC.FullExclusion.reflected ESC.FullExclusion.example8761 \
+    ESC.SignStrategy.mul_mod ESC.SignStrategy.residue_one ESC.SignStrategy.character \
+    ESC.SignedShift.half ESC.SignedShift.reflection \
     ESC.ShortLink.shared ESC.ShortLink.bound ESC.ShortLink.mixed \
     ESC.AllColumns.normalize ESC.AllColumns.bound ESC.AllColumns.plus \
     ESC.AllColumns.minus ESC.AllColumns.mixed \
