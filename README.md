@@ -27,6 +27,16 @@ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
 $$
 Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
 
+### Choosing the offset
+
+[Lean proves](ESC/LongRemainder.lean) that one can instead seek a single integer $t>p$, $t\equiv3\bmod4$. Put $K=(p+t)/4$. The entire test at that offset is
+$$
+t-(pK\bmod t)\ \mid\ K^2.
+$$
+The open step is to choose an offset that passes. The [derivation](research/LongRemainder.md) uses both denominators of a solution to prove necessity. [Vieta descent](research/Neighbor.md) rules out two adjacent integral ratios at the same denominator sum, even if the congruence on the ratios is dropped.
+
+There is also a [sufficient test](research/TwoReturns.md) for offsets of either size. At $p=69001,t=87$ the divisor residues form a set of size 16. Multiplication by $p$ sends 7 elements back into the set and multiplication by $-p^2$ sends 10 back. One input must pass both tests. The [checked example](ESC/TwoReturns.lean) completes this row. No argument yet forces enough such returns at every remaining prime.
+
 ### A product and a quotient with the same target
 
 [NegativeOffset.conjecture_iff](ESC/NegativeOffset.lean) reduces the remaining implication to finding $p+t=4K$, $(t/p)=-1$ and two divisors $x,y$ of $K$ with $(x/p)=(y/p)=1$ and $t\mid x+py$. The offset can exceed $p$. In [the same set of residues](research/NegativeOffset.md) the Type II exclusion rules out a product equal to $-p$, while the goal asks for a quotient equal to $-p$. A comparison at two primes explains why a tensor that forgets the output labels cannot decide this.
