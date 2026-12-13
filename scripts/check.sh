@@ -151,6 +151,8 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.FareyTransfer.product ESC.FareyTransfer.small ESC.FareyTransfer.classify \
+    ESC.VariableCenter.obstruction ESC.VariableCenter.reciprocal ESC.VariableCenter.direct \
     ESC.SharedLabel.Row.transfer ESC.SharedLabel.Row.nonzero ESC.SharedLabel.Row.hit \
     ESC.SharedLabel.Link.left ESC.SharedLabel.Link.transport ESC.SharedLabel.force \
     ESC.SharedLabel.odd ESC.SharedLabel.triangle ESC.SharedLabel.Entry.balance \

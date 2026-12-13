@@ -36,6 +36,12 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.RemainderPair.solve
 #print axioms ESC.RemainderPair.of_tight
 #print axioms ESC.RemainderPair.conjecture_iff
+#print axioms ESC.FareyTransfer.product
+#print axioms ESC.FareyTransfer.small
+#print axioms ESC.FareyTransfer.classify
+#print axioms ESC.VariableCenter.obstruction
+#print axioms ESC.VariableCenter.reciprocal
+#print axioms ESC.VariableCenter.direct
 #print axioms ESC.SharedLabel.Row.transfer
 #print axioms ESC.SharedLabel.Row.nonzero
 #print axioms ESC.SharedLabel.Row.hit
