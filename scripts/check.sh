@@ -156,6 +156,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.Reserve56.prime_of_neg ESC.Reserve56.hit_iff ESC.Reserve56.force \
     ESC.ReserveCover.select ESC.ReserveCover.force ESC.ReserveCover.example9601 \
     ESC.ReservePrime.swap ESC.ReservePrime.signs ESC.ReservePrime.reserve \
     ESC.ReservePrime.sol_iff ESC.ReservePrime.conjecture_iff ESC.ReservePrime.example8803369 \

@@ -27,6 +27,12 @@ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
 $$
 Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
 
+### Forcing a divisor by choosing a prime factor
+
+[ReservePrime.conjecture_iff](ESC/ReservePrime.lean) gives an exact alternative. For the remaining primes, choose coprime $0<u<p$, $k>0$ with $(k/p)=1$ and find a prime nonresidue $r$ and a divisor $t$ satisfying $tr\mid kp+u$ and $4uk\mid t+p$, subject to the [two exclusions](research/ReservePrime.md). The offset $t$ may be larger than $p$. Uniform existence is open.
+
+One [checked case](ESC/Reserve56.lean) takes $p\equiv9,25\bmod56$ and $F=14p+1$ or $p+14$. If $27\mid F$, a divisor in either class $-1,-p\bmod56$ exists exactly when a prime factor of $F$ belongs to [twelve explicit classes](research/ReservePrime.md#when-one-negative-prime-already-forces-a-hit). Such a factor gives a solution.
+
 ### Fixed norm and changing prime
 
 For $p+s=4qW$ with $0<s<p$, [NormReroute](ESC/NormReroute.lean) lets the prime factor change while preserving $s$ and $D=qv$. One needs $s\mid p^2+4qv$ and $v\mid qW^2$. When $p\equiv1\bmod24$, $q$ has negative character and $v=2$ or $3$, the first test already forces the second. See [the twelve December 12 manuscripts and their uses](research/December12Components.md) for this proof, the several-row criterion, the ternary lift and the [remaining work](WORKQUEUE.md).

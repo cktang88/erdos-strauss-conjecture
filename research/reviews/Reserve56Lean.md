@@ -1,0 +1,7 @@
+# Review of the modulus 56 equivalence at 27
+
+**Pass by source inspection and independent residue checks.** [Reserve56.lean](../../ESC/Reserve56.lean) at SHA-256 prefix `86962c24975c` covers [the claim at 27](../ReservePrime.md#when-one-negative-prime-already-forces-a-hit). For $p\equiv9,25\pmod{56}$ and $F=14p+1$ or $p+14$ divisible by 27, `hit_iff` characterizes a divisor of this particular $F$ in class $-1$ or $-p$. Primality of $p$, Mordell membership and QuickII failure are unnecessary. The theorem `force` gives a sufficient condition for $\mathrm{Sol}(p)$. The classification at 15 is separate.
+
+I independently computed the twelve negative classes by the Kronecker symbol $(-14/x)$ and checked all $56^2$ residue products, including nonunits. The Lean statement uses the explicit list. Necessity needs no factor of 27. For sufficiency, a listed prime $r$ differs from 3, so $27r\mid F$ even with repeated prime factors. In each of the 48 choices of row and negative class, one or two of $c=1,3,9,27$ give $cr\equiv-1,-p,-F$ or $-F/p$. The last two work by taking the complementary divisor since $F$ is a unit. At $775681$ I checked $34695\cdot313=14p+1$ and $56\mid34695+p$.
+
+The factor 27 cannot simply be lowered to 9. At the Mordell prime $p=22129\equiv9\pmod{56}$, $14p+1=9\cdot29\cdot1187$ has two negative prime factors. Its full divisor support modulo 56 is $1,3,5,9,11,15,29,31,33,37,39,43$, missing both 47 and 55.

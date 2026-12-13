@@ -59,13 +59,44 @@ def check_56():
     assert f % 27 == 0 and f % 257 == 0 and sign(257) == -1
     assert (27*257)*5 == 34695 and f % 34695 == (34695+p) % 56 == 0
     print(p, 'factor 27 and negative prime 257 force a hit')
+    p = 22129
+    f = 14*p+1
+    assert list(primes_of(p)) == [p] and p % 56 == 9
+    assert f == 9*29*1187 and f % 27
+    assert [r for r in primes_of(f) if sign(r) < 0] == [29, 1187]
+    assert not any(d % 56 in (55, -p % 56) for d in divisors(f))
     for p in (14544721, 4415401):
         assert list(primes_of(p)) == [p] and p % 5 == 1 and p % 56 in (9, 25)
         for f in (14*p+1, p+14):
             assert any(sign(r) == -1 for r in primes_of(f))
             assert not any(d % 56 in (55, -p % 56) for d in divisors(f))
+        for f in (7*p+2, 2*p+7):
+            assert f % 9 == 0
+            assert not any(d % 56 in (55, -p % 56) for d in divisors(f))
+
+
+def check_forms():
+    # A separate control for each linear form and each p mod 56.
+    for p, k, u, x, y in [(1201, 1, 14, 23, 7), (7681, 1, 14, 73, 13),
+                           (18169, 14, 1, 169, 127), (26161, 14, 1, 601, 19)]:
+        f = k*p+u
+        assert p % 56 in (9, 25) and list(primes_of(p)) == [p]
+        assert f % 27 == 0 and f == x*x+14*y*y and gcd(x, y) == 1
+        assert all(sign(r) == 1 for r in primes_of(f))
+        assert not any(d % 56 in (55, -p % 56) for d in divisors(f))
+        if f % 81:
+            if (x-38*y) % 3:
+                x = -x
+            assert (x-38*y) % 27 == (19*x+7*y) % 27 == 0
+            a, b = (19*x+7*y)//27, (x-38*y)//27
+            assert 2*a*a+7*b*b == f and gcd(a, b) == 1
+            assert 38*a+7*b == 27*x and a-19*b == 27*y
+    f = 14*1801+1
+    assert f == 15*41**2 and sign(41) == -1
+    assert f == (-41)**2+14*41**2 == 2*(-82)**2+7*41**2
 
 
 if __name__ == '__main__':
     check_reserves()
     check_56()
+    check_forms()

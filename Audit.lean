@@ -36,6 +36,9 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.RemainderPair.solve
 #print axioms ESC.RemainderPair.of_tight
 #print axioms ESC.RemainderPair.conjecture_iff
+#print axioms ESC.Reserve56.prime_of_neg
+#print axioms ESC.Reserve56.hit_iff
+#print axioms ESC.Reserve56.force
 #print axioms ESC.ReserveCover.select
 #print axioms ESC.ReserveCover.force
 #print axioms ESC.ReserveCover.example9601
