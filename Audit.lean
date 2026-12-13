@@ -36,6 +36,11 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.RemainderPair.solve
 #print axioms ESC.RemainderPair.of_tight
 #print axioms ESC.RemainderPair.conjecture_iff
+#print axioms ESC.Ternary.energy
+#print axioms ESC.Ternary.deficit
+#print axioms ESC.Ternary.average
+#print axioms ESC.Ternary.roots
+#print axioms ESC.Ternary.complete
 #print axioms ESC.Reserve56.prime_of_neg
 #print axioms ESC.Reserve56.hit_iff
 #print axioms ESC.Reserve56.force
