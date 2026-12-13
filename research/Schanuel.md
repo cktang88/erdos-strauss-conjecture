@@ -22,6 +22,15 @@ The theorem **LogScore.recover** constructs a polynomial with exactly those coef
 
 **LogScore.exact** uses all ordered pairs admitting [Encounter.Test](Encounter.md) at a fixed $(p,t)$. With nonzero rational weights, the sum is nonzero exactly when the two-prime search succeeds. The sufficient direction **LogScore.found** needs no independence hypothesis. This makes it possible to test a signed formula, for example one with a sign depending on the first prime modulo 4. It gives no lower bound on the sum. Constructing $E$ by its definition already tests the hard condition. A useful application must produce a second expression for the sum that can be shown nonzero without knowing an edge. With positive weights alone ordinary positivity already suffices.
 
+### A test that does not preselect successful residues
+
+For each candidate $(q,r)$ satisfying the two sign tests, size bound on $r$ and $pt+1=4qrm$, let $B_{qr}$ contain the divisors $D$ of $m^2$ passing all [size inequalities](Encounter.md). Omit the congruence. For $\zeta=\exp(2\pi i/t)$ consider
+$$
+W_j=\sum_{q,r}w(q,r)(\log q)^2\log r
+      \sum_{D\in B_{qr}}\zeta^{j(4rD+1)}.
+$$
+The geometric sum gives $\sum_{j=0}^{t-1} W_j/t$ equal to the logarithmic measurement with coefficients $w(q,r)$ times the number of passing divisors on that edge. This last identity is on paper. If all weights are nonzero rationals, **recover** shows conditionally that vanishing is equivalent to the absence of every hit. No cancellation within an edge is allowed in this inference. In the 7561 example the candidate lists have 19 and 13 elements and the passing counts are 2 and 1. For weights $1,-2$ the unweighted signed count vanishes. The logarithmic average is $2\log19\log97(\log19-\log97)$, which is nonzero even by monotonicity in this case. The open analytic question is whether these Fourier sums can be controlled simultaneously in $t$ using the two failed Type II searches. An estimate obtained by testing the same divisor congruence term by term would be circular as an existence argument.
+
 ## The local question at powers of 3
 
 A logarithm alone loses torsion. For example the 3-adic logarithm has the same value at 4 and $-4$, which have different residues modulo 3. We need the sign in $4D\equiv-1$. Moreover the [quantitative result](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/PadicLogarithms/AlgebraicIndependence.lean#L30-L38) fixes the prime, finite list of algebraic inputs with independent logarithms and degree bound before choosing the constants. It gives no uniform control of the lists of prime factors of $(pt+1)/4$ as $p,t$ vary.

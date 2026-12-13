@@ -18,6 +18,6 @@ A negative prime dividing $d$ would divide both affine numerators at the same of
 
 Conversely either test gives its partner by exact division. The reciprocal test recovers the fixed divisibility by [cancelling the shorter offset](../ESC/Link.lean) modulo $4da$. The [inverse construction](../ESC/Inverse.lean) then gives a solution. The tests can both succeed at one input with different triples.
 
-## Boundary still to integrate
+## Integrated boundary
 
-For a reciprocal witness with $t<19$, take a negative prime factor $q$ of $d$. By [SmallK.exceptional](../ESC/SmallK.lean) only $t=11$ with $q\equiv2,6\pmod{11}$ survives. The theorem `joint_five` excludes these residues if $p\equiv4\pmod5$. The [review](reviews/Leaves.md) gives the additional paper restriction $a\equiv2,4,7,9\pmod{11}$. The constituent Lean theorems are checked separately. Packaging these restrictions into the global implication and forcing a witness in the remaining range are outstanding.
+The [small-root classification](SmallRoot.md) restricts reciprocal witnesses below 19 to offset 11 in class 1 modulo 5. The two tests there are now part of the [global equivalence](Encounter.md) through [SmallRoot](../ESC/SmallRoot.lean), [Encounter](../ESC/Encounter.lean) and [PrimeBound](../ESC/PrimeBound.lean). The remaining step is to force a hit on the large branch when 11 misses.

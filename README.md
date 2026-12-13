@@ -23,6 +23,10 @@ $$
 
 [Ordering two linked offsets](research/Leaves.md) gives a [Lean equivalence](ESC/Leaves.lean) with one open implication. For a prime that survives the initial filters and has neither a Type II nor a unit-family solution, look for $t\mid4da^2+1$ with $t^2\le4da^2$ and the stated character and size restrictions. If the first row $4da\mid p+t$ with $t\ge19$ always misses, the remaining task is to force $4da\mid pt+1$ for some admissible triple. The shorter offset satisfies $dt^2<p^2$.
 
+For the reciprocal row set $K=(pt+1)/4$. [Lean splits the open implication into classes 1 and 4 modulo 5](ESC/PrimeBound.lean). Remove [successes below 19](research/SmallRoot.md). The [remaining task](research/Encounter.md) is to force a divisor $D\mid K^2$ with $t^2<4D$, $D<K$ and $t\mid4D+1$ at some $t\equiv3\pmod4$, $19\le t$, $11t^2<p^2$, with $44z^2<p^2$ for every prime $z\mid K$.
+
+The OpenAI comparisons cover [tensor geometry and the marked residue](research/Tensor.md), [Schanuel and base-three lifting](research/Schanuel.md), and [abc and Jacobsthal](research/OpenAITransfer.md). The external hypotheses are separate from the unconditional reductions. [Complete coset checks](research/Cosets.md) show why even local density on every subgroup leaves a gap.
+
 The [inverse test](research/Inverse.md) gives a second exact formulation. At each prime in the six Mordell classes, the goal is to prove either Type II success or the existence of some $0<2g<p$ for which the least positive residues $r=-p\bmod4g$ and $t=r^{-1}\bmod4g$ give $c=(rt-1)/(4g)$ satisfying
 
 * $c\mid g$, or

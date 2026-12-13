@@ -1,27 +1,43 @@
 # Ranked work queue
 
-Updated December 11, 2026, 11:48 p.m. Chicago. [State](STATE.md) · [Current implication](research/Leaves.md) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 12, 2026, Chicago. [State](STATE.md) · [Current implication](research/Encounter.md) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
 ## Strategy assessment
 
-**Paused after review.** The previous queue asked how to use simultaneous failure at one prime. Two pieces now work together. A shared negative prime at equal offsets gives Type II, so a solution at a remaining prime gives a *strictly shorter* offset. Taking the smaller offset gives the bound $dt^2<p^2$ on either row. This cuts down the exact search, but gives no lower bound on its number of hits. We have no example satisfying all five hypotheses of `Core`.
+**The six assignments and their independent reviews are complete. No assignments are running.** The next claim must either force a first hit from the simultaneous failure hypotheses or refute a proposed forcing mechanism. The [global reduction](ESC/PrimeBound.lean) now includes the offset-11 branch and the prime bound. No example of complete Type II failure is known here.
 
-The useful test for a new idea is whether it **forces a first hit** or rules out joint failure on an explicit class. Moving from one known solution to another misses this step. The [least nonresidue](research/reviews/Negative.md), a [common cutoff](research/Prefix.md), and [descent preserving a particular prime](research/LargeK.md) have all failed. Retire those versions.
+### Why change direction
 
-## Priorities on resumption
+* A fresh factor can be too large both to belong to a [short successful row](research/Encounter.md) and to give a [dual hit at its own index](ESC/DualFactor.lean). The first bound is in terms of $p$, the second in terms of $t$. Large factors must be used through other relations.
+* At 2636929 every retained hit escapes [all nontrivial subgroup density tests](research/Cosets.md). The [order-three lift](research/reviews/ThreeLift.md) falls under the same obstruction. Both example primes have Type II at index five. Use the consequences of excluding those rescues.
+* The [unmarked tensor](research/Tensor.md) loses the arithmetic label. [Schanuel's prime-log consequence](research/Schanuel.md) prevents cancellation across ordered pairs under rational signed weights. It gives no nonvanishing unless one can evaluate the sum without first filtering for witnesses. Defer more changes of representation until there is such a formula.
+* [Fixed blocks](research/FreshBarrier.md) with fresh factors and maximal radicals can miss on both rows. Under [Dickson](research/reviews/Switch.md) even cutoffs depending only on the least nonresidue face a stronger obstruction. Retire the corresponding universal coverage proposals. The two arguments have different quantifiers.
+
+## Ranked next assignments
 
 | Rank | Goal | First test and stopping rule |
 |---|---|---|
-| 1 | Force the [shorter reciprocal root](ESC/Leaves.lean) under failure of the first row. | In the forward construction retain $sv=ap+u$ and $\gcd(a,u)=1$. Prove $a<v$, $\gcd(a,v)=1$ and $pt+1=4dav$. Then test unitary divisors $a$ of $(pt+1)/(4d)$ with $t\mid a+v$. Deriving a test from a solution only proves necessity. Seek a reason such a divisor must exist. |
-| 2 | Separate the two classes of $p\bmod5$ using the [small reciprocal offsets](ESC/SmallK.lean). | Compose the checked factor extraction, exceptional and joint-five lemmas with the root definition. Require $t\ge19$ for class 4 and split off $t=11$ for class 1. Formalize the [four allowed residues](research/reviews/Leaves.md) of $a$ at 11. A proof still needs the large branch if 11 misses. |
-| 3 | Force a hit by changing rows while keeping a second negative factor. | [1998049](research/reviews/SecondPrime.md) stalls on all 19 reachable offsets in the decreasing reciprocal search. The switch from $K_{503}$ to $X_{51}$ via 53 succeeds. Test all decreasing switches before proposing a descent. Require a starting index from [factor supply](ESC/SecondPrime.lean) and strict progress at every miss. |
-| 4 | Use [links](research/Link.md) from two failed reciprocal rows to force a target sum. | Prove overlap with the required residue at the common fixed offset, beginning with 944329 at 47. [Distinct positions](research/DistinctRows.md) constrain spacing. Mere overlap or an arbitrary shared factor is insufficient. |
-| 5 | Test the [ratio union](research/Union.md) against simultaneous valuation obstructions. | Explain why the extra supplied prime rescues the least-prime misses, or give a failure with full divisor enumeration. Keep this criterion separate from [Negative](research/Negative.md), which chooses a different denominator for Type I. |
-| 6 | Recheck changed primary proofs for a pointwise mechanism. | Test transfers against the [finite-field obstruction](research/PointwiseScan.md). Require a bound that excludes a single exception or a new interaction across rows. Reopen issue 3952 only if the proof dependency changes. |
+| 1 | Use the [new general residue theorem](research/LargeG.md) together with the dual exclusion. | Formalize the five surviving $(k,a)$ tests on $t=t_0+4\ell j$ when $q>6t$. For $m_0+pj=qh$ they require $a^2h=k(c+x_0j+ti)$. Split off $i=0$ and use the [dual cutoff](ESC/DualFactor.lean) for $q=4u-1$. Measure how often the five tests fail together and which Type II witnesses rescue those primes. Do not infer a match from factor supply. |
+| 2 | Force a useful split of the cofactor after extracting a large negative prime. | At $t=t_0+4qj$, write $m_0+pj=rh$. A short hit requires $44j^2<h^2$ for every prime $r$ divided out. Separate escapes whose cofactors violate this from those with $h<p$ that remain. Use $p$-dependent blocks, and require an explicit sum or a [Type II rescue](research/GlobalII.md). Abandon any argument that only counts the fresh primes. |
+| 3 | Combine two failed rows at different indices. | Start with the [two-position character constraint](research/DistinctRows.md) and [shared offsets](research/Link.md). Formalize the stronger [prime cutoff](research/reviews/DualFactor.md) and the converse dual congruence. Impose the no-dual congruences on every admissible composite $z$ at both positions. Test the resulting exclusions at the thirteen short hits of 2636929, identifying the specific implication lost when Type II succeeds. Requiring the very same large factor to be a dual modulus everywhere contradicts the cutoff. |
+| 4 | Develop a signed count accessible before finding a hit. | Expand the [ordered prime weights](ESC/LogScore.lean) against the [exact character sum](ESC/Mixing.lean), keeping the target label, sizes and complementary divisors. Start with the [additive Fourier average](research/Schanuel.md) over size-eligible divisors and seek a bound across offsets. Test both orientations at 7561 and repeated primes at offset 239. Stop if evaluating any coefficient already requires the complete test. |
+| 5 | Seek a structural contradiction to the failure of a digit lift. | [Rigidity](ESC/ThreeLift.lean) says that in the presence of a base pair all complementary divisors equal modulo $s$ remain equal modulo $3s$. Use this across different offsets with a common divisor budget. One-row iteration is exhausted. Check against the 22,085 offsets of the [referee test](research/reviews/ThreeLift.md) and require a new use of complete Type II failure. |
+| 6 | Check for a new pointwise input and guard against circular reductions. | Compare revisions to [the latest scan](research/Literature.md). For Schanuel, distinguish signed noncancellation, lower bounds at fixed algebraic inputs and uniform bounds as the input changes. Reopen the Auro Zera claim only if the missing hypothesis or search changes. Independently check the equivalence and hypotheses for any new bridge. |
 
-Before work resumes compare primary revisions. For every open implication list its hypotheses, checked children and missing step. Reassess the ranking when a test fails and have another agent review each completed assignment.
+Before each assignment refresh the relevant primary literature, GitHub and notebook revisions. Keep analytical claims, numerical evidence and Lean proofs distinct. Have another agent review completed work. Re-rank after a failed test.
 
-## Latest outcomes
+## Completed in this round
+
+| Reviews | Outcome |
+|---|---|
+| [Unitary normalization](research/reviews/Unitary.md), [small roots](research/reviews/SmallRoot.md), [two occurrences](research/reviews/Encounter.md), [size bound](research/reviews/PrimeBound.md) | Exact criteria and restricted search, including overlapping factors at 11. At 7561 the same negative prime can be required twice. The cutoff constant 44 cannot be increased to 45 under the local hit hypotheses. |
+| [Escapes](research/reviews/Avoid.md), [fresh-factor barrier](research/reviews/FreshBarrier.md), [switches](research/reviews/Switch.md), [external inputs](research/reviews/OpenAITransfer.md) | At least 27 distinct negative primes of size at least 127 per 127 indices. Neither factor count nor radical size forces the target. |
+| [Mixing](research/reviews/Mixing.md), [tensor](research/reviews/Tensor.md), [CRT](research/reviews/Fiber.md), [cosets](research/reviews/Cosets.md) | CRT adds 183 inputs in the finite survey. The full family of nontrivial coset excess tests still has a complete miss under the stated local restrictions. |
+| [Signed sums](research/reviews/LogScore.md), [lifting](research/reviews/ThreeLift.md) | Explicit conditional injection for ordered prime pairs and unconditional three-adic digit correction. Each needs a starting condition. |
+| [Large supplied prime](research/reviews/LargeG.md) | Adeel's general enumeration at $q>6t$ leaves only the inverse orientation with $e=t$. Independent check on 11,465 pairs. The local corollary is on paper. |
+| [Dual factor](research/reviews/DualFactor.md), [sieve review](research/reviews/DualSieve.md) | At $t\ge19$ the exact local bound $12z\le(t-1)(t-9)$ is checked, with equality at $t=67$. Sharpness at arbitrarily large offsets is a separate paper argument. |
+
+## Earlier outcomes
 
 | Reviews | Conclusion |
 |---|---|
