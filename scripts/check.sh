@@ -50,6 +50,9 @@ if [[ ${1:-} == --replay ]]; then
     ESC.ThreeLift.rigid ESC.ThreeLift.example_840841 \
     ESC.DualFactor.ratio ESC.DualFactor.size ESC.DualFactor.cutoff \
     ESC.DualFactor.core_cutoff ESC.DualFactor.equality \
+    ESC.LargeG.not_direct ESC.LargeG.inverse_iff ESC.LargeG.orientation \
+    ESC.LargeG.witness_iff ESC.LargeG.boundary ESC.LargeG.example_1201 \
+    ESC.Heights.escape ESC.Heights.affine \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

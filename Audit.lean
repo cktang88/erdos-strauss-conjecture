@@ -24,6 +24,14 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.LargeG.not_direct
+#print axioms ESC.LargeG.inverse_iff
+#print axioms ESC.LargeG.orientation
+#print axioms ESC.LargeG.witness_iff
+#print axioms ESC.LargeG.boundary
+#print axioms ESC.LargeG.example_1201
+#print axioms ESC.Heights.escape
+#print axioms ESC.Heights.affine
 #print axioms ESC.DualFactor.ratio
 #print axioms ESC.DualFactor.size
 #print axioms ESC.DualFactor.cutoff

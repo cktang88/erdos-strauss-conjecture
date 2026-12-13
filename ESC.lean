@@ -59,3 +59,5 @@ public import ESC.Fiber
 public import ESC.LogScore
 public import ESC.ThreeLift
 public import ESC.DualFactor
+public import ESC.LargeG
+public import ESC.Heights
