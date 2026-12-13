@@ -1,6 +1,6 @@
 # Project state
 
-**Open as of December 12, 2026, Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 13, 2026, Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
 
@@ -16,7 +16,17 @@
 4. **Alternative construction.** Under the same exclusion it is equivalent to supply a prime $q\ge11$, $J(q,p)=-1$, for which $4q/p$ is a sum of three positive unit fractions. For any $A$ coprime to $p$ the [checked criterion](research/Numerator.md) for $A/p$ is $p+s=AW$, $D\mid W^2$, $s\mid p^2+AD$. One may even require $p\mid W$. The [unrestricted row theorem](ESC/FreeRow.lean) permits $q=p$ in the divisor test at $A=4q$, where it recovers step 2. The interpretation as a sum for $4q/p$ requires $q\ne p$.
 5. **Alternative short construction.** [ReflectMark.conjecture_iff](research/ReflectMark.md) combines both branches in a short row $p+s=4qW$, $0<s<p$, for a prime $q$ of negative character. Seek $r\mid W^2$ with $s\mid4q^2r+p$ or $s\mid4qr+1$. The chosen prime may change during shortening. [JointRow](research/JointRow.md) gives a sufficient condition using factors of $W$ and the orders of their residues. The uniform supply of such factors is open.
 
+### Forcing results from the tensor investigation
+
+1. [SharedLabel](ESC/SharedLabel.lean) assigns the same sign $J(x,p)$ to an integer across direct and reciprocal rows. Compare $xu,yv\mid K$ up to sign modulo the row modulus. Under failure this forces $J(y,p)=eJ(x,p)$ with $e=J(u,p)J(v,p)$. A negative product around a cycle, a change of determinant, or a nonzero mixed difference on a full face forces a solution. Lean verifies a three-modulus example at $2636929$.
+2. For links from $x_i y_j z_k$ to 1, let $U$ count all links and $N$ count negative weights. On failure the entries of $N$ modulo two equal the entries of $U$ times a sum of three independent leg bits. [The arithmetic tensor application](research/SharedLabel.md) uses OpenAI's December planar two-error theorem to turn this identity into a sufficient test. With the [referee's interpolation](research/reviews/SharedLabel.md), a shared diagonal of size $m>2C$ in $N$ modulo two suffices if $U$ admits the stated lift of cost $C$. Only the arithmetic identity and elementary tests are checked here in Lean. The examples at moduli 255 and 4095 also have direct solutions.
+3. **Missing construction.** Produce the required data for an arbitrary prime in step 2 of the main breakdown. The price comparison assumes an integer local restriction and an upper bound on the lift cost. Neither follows from the number of candidate labels. A search that chooses the signs by first finding opposite divisors does not advance this step.
+4. [TensorHeight](research/TensorHeight.md) gives a separate Lean sufficient condition. In the signed gap matrix, a length-$n$ path through the retained candidates modulo $\ell^n$ forces one of their exact gaps to work. The [two-level Type II criterion](research/FareyPath.md) identifies the accompanying exclusions. [ForbiddenPair](research/ForbiddenPair.md) proves that neither index can divide $p-1$ when the gap is one.
+5. [InverseCenter](research/InverseCenter.md) forces an opposite pair at offset 31 for $p\equiv9\bmod40$ as soon as $(31p+1)/40$ has any quadratic nonresidue divisor modulo 31. This is exact at that row. The density conclusions are on paper and do not apply pointwise.
+
 ### Decisions from the latest tests
+
+* [MarkedSpectrum](research/MarkedSpectrum.md) at 3529 disproves extraction from the full asymptotic rate of a product mark even at a fixed gap. [AdelicPair](research/AdelicPair.md) shows how a cyclic permutation can fool arbitrarily many local tests on the same finite list. Keep the odd divisibilities on their original pairs.
 
 * The [remainder experiment](research/RemainderPair.md) disproves choosing $a\le14,c\le2$ at all Mordell primes. It worked on every relevant entry of the pinned external list and failed at $991201$. At $2521$ even unbounded indices fail for $c=1$. Both examples have Type II solutions.
 * [Least-prime certificates](research/LeastSupplier.md) rule out fixing either exponent alone without the exclusion. At $196081$ the least nonresidue 11 needs two copies, while at $2521$ it needs one. The combined least-prime rule and the [first two larger numerators](research/Numerator.md) remain unproved.
@@ -94,6 +104,9 @@ $$
 
 | File | What it establishes |
 |---|---|
+| [SharedLabel](ESC/SharedLabel.lean) | Sign transfer in both rows, weighted cycles, determinants, the modular identity and a face test. |
+| [TensorHeight](ESC/TensorHeight.lean), [MarkedSpectrum](ESC/MarkedSpectrum.lean), [AdelicPair](ESC/AdelicPair.lean) | A rank-two forcing criterion, limits of tensor powers and exact local divisibility. |
+| [FareyPath](ESC/FareyPath.lean), [ForbiddenPair](ESC/ForbiddenPair.lean), [InverseCenter](ESC/InverseCenter.lean) | Two quotient levels for Type II, exclusions for determinant one and a solution criterion at 31. |
 | [RemainderPair](ESC/RemainderPair.lean) and [Numerator](ESC/Numerator.lean) | Equivalent remaining implications after Type II failure. Both have explicit decoders. |
 | [FreeRow](ESC/FreeRow.lean) and [ReflectMark](ESC/ReflectMark.lean) | Singular labels, the diagonal and the exact criterion for preserving a prime under reflection. |
 | [WordMove](ESC/WordMove.lean), [JointRow](ESC/JointRow.lean), [CarryPrime](ESC/CarryPrime.lean), [PrimeSupply](ESC/PrimeSupply.lean) | Two sufficient conditions, an exclusion and the finite height lemmas for a paper obstruction. |
@@ -150,9 +163,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **3,178 theorem declarations across 128 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **3,294 theorem declarations across 135 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **77,224 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes the new equivalences in FreeRow, ReflectMark, Numerator and RemainderPair, together with the sufficient conditions and exclusions from this round. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **77,397 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes the top-down equivalences, the seven new modules' public results and the three-row sign example. It does not certify the OpenAI preprint. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 

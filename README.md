@@ -27,6 +27,10 @@ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
 $$
 Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
 
+### Joint signs and tensor geometry
+
+[The arithmetic proof](ESC/SharedLabel.lean) forces a solution whenever the same Jacobi signs cannot consistently label the two divisor rows. It gives cycle, determinant and three-index tests. The [paper application](research/SharedLabel.md) uses OpenAI's December modular tensor theorem and an [interpolation improvement](research/reviews/SharedLabel.md). The outstanding step is to construct the data at each remaining prime. [The path test](research/TensorHeight.md) and [the offset 31 test](research/InverseCenter.md) are independent Lean results.
+
 ### Earlier transfer approach
 
 [One marked solution at a smaller nonsquare](research/Origins.md) can feed either of the two branches. The [exchange](research/Exchange.md) and [Lean equivalence](ESC/Exchange.lean) retain the order of the factors through the transfer. At $2521$ one choice of certificate forces an intermediate input above $2521$ and another goes below it. We need a rule guaranteeing a compatible choice at every remaining prime. The [product construction](research/LocalProduct.md) on paper explains a limitation of methods based solely on compatible local residues. It produces no ordinary counterexample.
