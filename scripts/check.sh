@@ -150,6 +150,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.read ESC.Numerator.write ESC.Numerator.Three.multiple \
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
+    ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

@@ -32,6 +32,10 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.Numerator.Three.scale
 #print axioms ESC.Numerator.larger_iff
 #print axioms ESC.Numerator.conjecture_iff
+#print axioms ESC.RemainderPair.expand
+#print axioms ESC.RemainderPair.solve
+#print axioms ESC.RemainderPair.of_tight
+#print axioms ESC.RemainderPair.conjecture_iff
 #print axioms ESC.FreeRow.no_one
 #print axioms ESC.FreeRow.singular_linear
 #print axioms ESC.FreeRow.singular_square
