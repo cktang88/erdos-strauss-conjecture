@@ -8,6 +8,7 @@ python3 scripts/check_examples.py
 python3 scripts/projective_span.py
 python3 scripts/projective_prune.py
 python3 scripts/norm_rotation.py
+python3 -B scripts/norm_reroute.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT

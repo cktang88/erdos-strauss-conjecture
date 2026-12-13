@@ -63,3 +63,7 @@ For p = 1201, trial division confirms both p and R = 601 are prime. Enumerating 
 | 1803 | 751 | 1, 451, 751, 1201 |
 
 The row 1803 is outside the short interval but is still a valid AtOffset test. At offset 23, K = 306 and the divisors 1 and 9p of pK have sum divisible by 23. Thus 1201 defeats the indicated restricted tests while admitting a solution.
+
+## Restricted multipliers at 21079081
+
+[The script](../../scripts/norm_reroute.py) passes. Independently, SymPy 1.14 confirmed primality, least nonresidue 31 and roots 9475737 and 11603344. The nine forms give 53 distinct negative divisors and 106 distinct allowed multiples after the size cutoff. For each of the 318 pairs (q,v), factoring `p²+4qv` and checking its positive divisors `s < p` for `4q ∣ p+s` gave no hits. The excluded multiplier 657 gives the unique such s = 107 for v = 3, but `8021² ≡ 1 mod 3` so this is only a norm hit. Rerouting D = 1971 to **73, already among the 106**, succeeds with v = 27 outside the tested range, `72189² = 27·193009323` and `4·73·193009323 + 1 = 107·526717031`. The simultaneous miss concerns the initial multiplier and restricted v together.

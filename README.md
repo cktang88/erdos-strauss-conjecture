@@ -27,6 +27,10 @@ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
 $$
 Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
 
+### Fixed norm and changing prime
+
+For $p+s=4qW$ with $0<s<p$, [NormReroute](ESC/NormReroute.lean) lets the prime factor change while preserving $s$ and $D=qv$. One needs $s\mid p^2+4qv$ and $v\mid qW^2$. When $p\equiv1\bmod24$, $q$ has negative character and $v=2$ or $3$, the first test already forces the second. See [the twelve December 12 manuscripts and their uses](research/December12Components.md) for this proof, the several-row criterion, the ternary lift and the [remaining work](WORKQUEUE.md).
+
 ### Joint signs and tensor geometry
 
 [The arithmetic proof](ESC/SharedLabel.lean) forces a solution whenever the same Jacobi signs cannot consistently label the two divisor rows. It gives cycle, determinant and three-index tests. The [paper application](research/SharedLabel.md) uses OpenAI's December modular tensor theorem and an [interpolation improvement](research/reviews/SharedLabel.md). The outstanding step is to construct the data at each remaining prime. [The path test](research/TensorHeight.md) and [the offset 31 test](research/InverseCenter.md) are independent Lean results.
