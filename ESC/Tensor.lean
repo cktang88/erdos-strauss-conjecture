@@ -25,7 +25,7 @@ theorem rows :
     4169929*115+1 = 4*167*717877 ∧ 4871329*115+1 = 4*167*838627 := by
   norm_num
 
-private theorem four {x y : ℕ} (hx : x.Prime) (hy : y.Prime) (d : ℕ) :
+theorem four {x y : ℕ} (hx : x.Prime) (hy : y.Prime) (d : ℕ) :
     d ∣ x*y ↔ ∃ i : Fin 4, factors x y i = d := by
   rw [Nat.dvd_mul]
   constructor

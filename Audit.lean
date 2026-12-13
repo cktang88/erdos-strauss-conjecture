@@ -24,6 +24,36 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.Periods.even_last
+#print axioms ESC.Unitary.ordered_root
+#print axioms ESC.GWindow.Row.factor
+#print axioms ESC.GWindow.Row.solve
+#print axioms ESC.GWindow.of_entry
+#print axioms ESC.GWindow.Row.root
+#print axioms ESC.GWindow.Row.five
+#print axioms ESC.GWindow.gap
+#print axioms ESC.GWindow.direct
+#print axioms ESC.GWindow.window
+#print axioms ESC.Tensor.four
+#print axioms ESC.ArithmeticTensor.identity
+#print axioms ESC.ArithmeticTensor.excess
+#print axioms ESC.ArithmeticTensor.rows
+#print axioms ESC.ArithmeticTensor.divisors
+#print axioms ESC.ArithmeticTensor.marked
+#print axioms ESC.ArithmeticTensor.same_outputs
+#print axioms ESC.ArithmeticTensor.counts
+#print axioms ESC.ArithmeticTensor.scores
+#print axioms ESC.Periods.gap
+#print axioms ESC.Periods.multiplier
+#print axioms ESC.Periods.small
+#print axioms ESC.Periods.cofactor
+#print axioms ESC.Periods.small7
+#print axioms ESC.Dedekind.Box.short
+#print axioms ESC.Dedekind.Box.factors
+#print axioms ESC.Dedekind.Box.candidate
+#print axioms ESC.Dedekind.Box.win
+#print axioms ESC.Dedekind.Box.encode
+#print axioms ESC.Dedekind.example_hit
 #print axioms ESC.LargeG.not_direct
 #print axioms ESC.LargeG.inverse_iff
 #print axioms ESC.LargeG.orientation

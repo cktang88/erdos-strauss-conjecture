@@ -65,11 +65,11 @@ theorem normalize (ht : t%4 = 3) (h : Opposite p t) :
     omega
   · exact ⟨v,d*g^2,a,hgt,hc.symm,by rw [he']; ring, by rwa [add_comm]⟩
 
-/-- For a primitive ordered pair identify the fixed offset s. The fourth
-exclusion gives its lower bound. No inequality between s and t is assumed. -/
-theorem ordered (h : Core p) (ht : t%4 = 3)
-    (hav : a < v) (hc : a.Coprime v) (eq : p*t+1 = 4*d*a*v) (hsum : t ∣ a+v) :
-    First p ∨ HitAt p t := by
+/-- Preserve the given a and d when the shorter fixed branch fails.
+No coprimality is needed for this step. -/
+theorem ordered_root (h : Core p) (ht : t%4 = 3)
+    (hav : a < v) (eq : p*t+1 = 4*d*a*v) (hsum : t ∣ a+v) :
+    First p ∨ Root p t a d := by
   have hp := h.prime.pos
   have hm := h.mordell
   have ho : p%4 = 1 := by simp [Mordell] at hm; omega
@@ -126,7 +126,14 @@ theorem ordered (h : Core p) (ht : t%4 = 3)
     exact .inl ⟨s,a,d,⟨h11,hsign,han,hb,hs3,by rw [sq];omega,
       ⟨t,by rw [hst,mul_comm]⟩⟩,h19,u,hx⟩
   · have htlt := Nat.mul_lt_mul_of_pos_left hgt (show 0 < t by omega)
-    exact .inr ⟨a,d,v,⟨h11,hsign,han,hb,ht,by rw [sq];omega,⟨s,hst⟩⟩,hav,hc,eq⟩
+    exact .inr ⟨h11,hsign,han,hb,ht,by rw [sq];omega,⟨s,hst⟩⟩
+
+/-- For a primitive ordered pair identify the fixed offset s. The fourth
+exclusion gives its lower bound. No inequality between s and t is assumed. -/
+theorem ordered (h : Core p) (ht : t%4 = 3)
+    (hav : a < v) (hc : a.Coprime v) (eq : p*t+1 = 4*d*a*v) (hsum : t ∣ a+v) :
+    First p ∨ HitAt p t := by
+  exact (ordered_root h ht hav eq hsum).imp_right fun hr => ⟨a,d,v,hr,hav,hc,eq⟩
 
 /-- With the fixed branch excluded, normalizing an arbitrary reciprocal hit
 preserves the exact offset, even if t is composite. -/

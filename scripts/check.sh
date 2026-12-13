@@ -53,6 +53,17 @@ if [[ ${1:-} == --replay ]]; then
     ESC.LargeG.not_direct ESC.LargeG.inverse_iff ESC.LargeG.orientation \
     ESC.LargeG.witness_iff ESC.LargeG.boundary ESC.LargeG.example_1201 \
     ESC.Heights.escape ESC.Heights.affine \
+    ESC.Unitary.ordered_root ESC.GWindow.Row.factor ESC.GWindow.Row.solve \
+    ESC.GWindow.of_entry ESC.GWindow.Row.root ESC.GWindow.Row.five \
+    ESC.GWindow.gap ESC.GWindow.direct ESC.GWindow.window \
+    ESC.Tensor.four ESC.ArithmeticTensor.identity ESC.ArithmeticTensor.excess \
+    ESC.ArithmeticTensor.rows ESC.ArithmeticTensor.divisors ESC.ArithmeticTensor.marked \
+    ESC.ArithmeticTensor.same_outputs ESC.ArithmeticTensor.counts ESC.ArithmeticTensor.scores \
+    ESC.Periods.gap ESC.Periods.multiplier ESC.Periods.small \
+    ESC.Periods.cofactor ESC.Periods.small7 ESC.Dedekind.Box.short \
+    ESC.Dedekind.Box.factors ESC.Dedekind.Box.candidate ESC.Dedekind.Box.win \
+    ESC.Dedekind.Box.encode ESC.Dedekind.example_hit \
+    ESC.Periods.even_last \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

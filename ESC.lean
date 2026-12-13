@@ -61,3 +61,7 @@ public import ESC.ThreeLift
 public import ESC.DualFactor
 public import ESC.LargeG
 public import ESC.Heights
+public import ESC.GWindow
+public import ESC.ArithmeticTensor
+public import ESC.Periods
+public import ESC.Dedekind
