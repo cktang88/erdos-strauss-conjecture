@@ -94,6 +94,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.ElevenRescue.fixed_same ESC.ElevenRescue.marks ESC.ElevenRescue.lift_mark \
     ESC.ElevenRescue.two_roots ESC.ElevenRescue.neutral89 ESC.ElevenRescue.label37 \
     ESC.ElevenRescue.label47 ESC.ElevenRescue.label683 ESC.ElevenRescue.label23 \
+    ESC.RootLimit.alternative ESC.RootLimit.bound ESC.RootLimit.finite \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

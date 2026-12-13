@@ -1,0 +1,19 @@
+# Independent review of the two-root bound
+
+**Pass.** I replayed [RootLimit.lean](../../ESC/RootLimit.lean) at SHA-256 prefix `b5c3b5447b5f`. Lean 4.36 reported only `propext`, `Classical.choice` and `Quot.sound` for `alternative`, `finite` and `bound`. The last has an explicit exclusion on $p^2\bmod m$.
+
+With $r=ga$, $s=gb$, $(a,b)=1$, $a\le b$, we have $h^2=gHab$ and $g\equiv44H\pmod\ell$. Unless equal, the larger of $g,44H$ is at least $\ell$. As $2b\ge a+b\ge\ell$, taking $e=4a\min(g,44H)$ gives $e\ell^2\le352h^2$, hence $e\le22(m+1)^2$. I enumerated unordered pairs of divisors of $h^2$ satisfying the two root congruences at primes $\ell<5000$, without the $p$ tests. For $m=1,3,5,11,15,33,55,165$ the counts were $0,2,6,7,2,8,10,54$. Every pair satisfied the bound on $e$ and $\ell\mid e^2+44$.
+
+The added conclusion in `finite` keeps $e=4i$ with $i=ag$, or $e=176i$ with $i=aH$. The complementary factors in $h^2$ are $Hb$ and $gb$ respectively. In particular $i$ is positive. The second alternative need not have $e/4\mid h^2$.
+
+**The exception is impossible for every $m\mid165$.** The Lean theorem `finite` assumes a prime $p>44$, $p\equiv1\pmod4$, $\ell\mid p^2+44$, with neither lift modulo $m$. On paper even these assumptions on $p$ can be omitted. If $rs=44h^2$, then $44\mid r,s$ since both divide $h^2$. Thus $22\mid h$, giving $m\ell\equiv-1\pmod{11}$. But $\ell\mid(4r)^2+44$ and $\ell$ is odd and different from 11. Quadratic reciprocity gives $(\ell/11)=(-11/\ell)=1$. Hence $m$ must be a nonsquare unit modulo 11. The divisors of 165 are either multiples of 11 or members of $\{1,3,5,15\}$, all squares modulo 11.
+
+In general $g=44H$ gives $h^2=44H^2ab$. Taking prime valuations and using coprimality gives $a=A^2$, $b=11B^2$ up to order, and $h=22HAB$. Thus $m\ell=88HAB-1$ and $\ell\mid A^2+11B^2$. The two lifts modulo $m$ give $m\mid A^2-11B^2$ because $(g,m)=1$. Also $p^2\equiv44\pmod m$ forces the Jacobi symbol $(11/m)=1$ since $(m,22)=1$. Reciprocity now forces $m\equiv3\pmod4$, so $\ell\equiv1\pmod4$. This does not eliminate $m=7$.
+
+## Independent exhaustive computation
+
+I checked [root_limit.py](../../scripts/root_limit.py) at SHA-256 prefix `f7622b770efd`. I independently sieved $4j^2+11$ for $1\le j=e/4\le151558$. For each odd prime up to 303116, the square root bound at the last index, I found all root progressions by modular square roots and removed all powers of the prime there. Remaining cofactors greater than one are prime. For each prime $\ell>11$ I kept $m\mid165$ with $m\ell\equiv3\pmod4$ and $2j\le11(m+1)^2$. The first condition $j\mid h^2$ produced 30 pairs. The second, $44\mid j$ and $j/44\mid h^2$, produced 24 and added 17 new pairs. Both computations yielded 47 pairs, largest prime 2253739. Their sorted Python lists had the same SHA-256 prefix `29e76c6b2d370983`.
+
+Independent trial division of $h$ and explicit pairing of divisors of $h^2$ used $p\equiv46,61\pmod{165}$ for the two lifts. Only $(m,\ell,p\bmod11,h,r,s)=(55,89,6,1224,81,93636)$ survived up to swapping. I separately tested the primes $\ell\le11$ skipped by the script and found no two distinct roots with both lifts. The finite exhaustion is a computation outside Lean. It concerns one common dual modulus, leaving different moduli for the two roots open.
+
+The latest [Adeel source](https://github.com/Adeel-19U/erdos-straus-lean/blob/fa8114f306dd0d07557a528289101219b32b21dc/optimality/Optimality/HeAlmostAll.lean) assumes the sieve estimate explicitly and counts exceptions. The [arXiv revision](https://arxiv.org/abs/2611.14167v2), [z92](https://github.com/pasky/erdos-straus/tree/5ac2b318075612a3163cf7a7c0529281619fdb9a) and [notebook](https://github.com/Tne-max/erdos-straus-solver/tree/8184c788e52f606e793a742729b0d5e74fca3420) remain unchanged from the [label scan](../ElevenRescue.md).
