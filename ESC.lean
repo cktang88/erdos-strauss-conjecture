@@ -108,6 +108,7 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.AllColumns
 public import ESC.DualWindow
 public import ESC.DyadicSupport
 public import ESC.NormDescent
