@@ -151,6 +151,18 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.MarkedSpectrum.extract ESC.MarkedSpectrum.solve ESC.MarkedSpectrum.miss \
+    ESC.MarkedSpectrum.control ESC.MarkedSpectrum.cross ESC.MarkedSpectrum.balanced \
+    ESC.ForbiddenPair.same_label ESC.ForbiddenPair.quick ESC.ForbiddenPair.exclude \
+    ESC.InverseCenter.cover ESC.InverseCenter.Window.opposite ESC.InverseCenter.opposite \
+    ESC.InverseCenter.solve ESC.InverseCenter.exact \
+    ESC.FareyPath.quick ESC.FareyPath.exact ESC.FareyPath.lifts \
+    ESC.FareyPath.inside \
+    ESC.AdelicPair.balance ESC.AdelicPair.unit ESC.AdelicPair.local_iff \
+    ESC.AdelicPair.common ESC.AdelicPair.odd_iff \
+    ESC.TensorHeight.rank ESC.TensorHeight.product ESC.TensorHeight.local_or \
+    ESC.TensorHeight.force ESC.TensorHeight.force_power ESC.TensorHeight.factor \
+    ESC.TensorHeight.chain \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

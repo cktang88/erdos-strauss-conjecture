@@ -108,3 +108,9 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.MarkedSpectrum
+public import ESC.ForbiddenPair
+public import ESC.InverseCenter
+public import ESC.FareyPath
+public import ESC.AdelicPair
+public import ESC.TensorHeight
