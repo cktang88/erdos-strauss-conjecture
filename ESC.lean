@@ -81,3 +81,9 @@ public import ESC.NormSwitch
 public import ESC.InverseSum
 public import ESC.ElevenRescue
 public import ESC.RootLimit
+public import ESC.FiniteEscape
+public import ESC.GlobalCover
+public import ESC.PointwiseMoment
+public import ESC.SurfaceDescent
+public import ESC.TwoModuli
+public import ESC.VariableForm

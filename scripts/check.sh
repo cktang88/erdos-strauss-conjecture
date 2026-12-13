@@ -95,6 +95,16 @@ if [[ ${1:-} == --replay ]]; then
     ESC.ElevenRescue.two_roots ESC.ElevenRescue.neutral89 ESC.ElevenRescue.label37 \
     ESC.ElevenRescue.label47 ESC.ElevenRescue.label683 ESC.ElevenRescue.label23 \
     ESC.RootLimit.alternative ESC.RootLimit.bound ESC.RootLimit.finite \
+    ESC.FiniteEscape.Positive.mul ESC.FiniteEscape.Positive.pow ESC.FiniteEscape.prime_square \
+    ESC.FiniteEscape.seed ESC.FiniteEscape.Positive.no_opposite ESC.FiniteEscape.Positive.no_completion \
+    ESC.FiniteEscape.exclude ESC.FiniteEscape.no_norm ESC.GlobalCover.gap \
+    ESC.GlobalCover.same_bin ESC.GlobalCover.count ESC.GlobalCover.obstruction \
+    ESC.GlobalCover.available_of_rows ESC.PointwiseMoment.noSquare ESC.PointwiseMoment.lower \
+    ESC.SurfaceDescent.step ESC.SurfaceDescent.unbounded ESC.SurfaceDescent.exceptional \
+    ESC.SurfaceDescent.Lift.dual ESC.SurfaceDescent.Lift.prime ESC.TwoModuli.gcd_dvd \
+    ESC.TwoModuli.lift_pair ESC.TwoModuli.encode ESC.TwoModuli.count \
+    ESC.VariableForm.transfer ESC.VariableForm.block ESC.VariableForm.linked \
+    ESC.VariableForm.Linked.admissible ESC.VariableForm.block_dual \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

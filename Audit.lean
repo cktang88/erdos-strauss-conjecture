@@ -24,6 +24,35 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.FiniteEscape.Positive.mul
+#print axioms ESC.FiniteEscape.Positive.pow
+#print axioms ESC.FiniteEscape.prime_square
+#print axioms ESC.FiniteEscape.seed
+#print axioms ESC.FiniteEscape.Positive.no_opposite
+#print axioms ESC.FiniteEscape.Positive.no_completion
+#print axioms ESC.FiniteEscape.exclude
+#print axioms ESC.FiniteEscape.no_norm
+#print axioms ESC.GlobalCover.gap
+#print axioms ESC.GlobalCover.same_bin
+#print axioms ESC.GlobalCover.count
+#print axioms ESC.GlobalCover.obstruction
+#print axioms ESC.GlobalCover.available_of_rows
+#print axioms ESC.PointwiseMoment.noSquare
+#print axioms ESC.PointwiseMoment.lower
+#print axioms ESC.SurfaceDescent.step
+#print axioms ESC.SurfaceDescent.unbounded
+#print axioms ESC.SurfaceDescent.exceptional
+#print axioms ESC.SurfaceDescent.Lift.dual
+#print axioms ESC.SurfaceDescent.Lift.prime
+#print axioms ESC.TwoModuli.gcd_dvd
+#print axioms ESC.TwoModuli.lift_pair
+#print axioms ESC.TwoModuli.encode
+#print axioms ESC.TwoModuli.count
+#print axioms ESC.VariableForm.transfer
+#print axioms ESC.VariableForm.block
+#print axioms ESC.VariableForm.linked
+#print axioms ESC.VariableForm.Linked.admissible
+#print axioms ESC.VariableForm.block_dual
 #print axioms ESC.RootLimit.alternative
 #print axioms ESC.RootLimit.bound
 #print axioms ESC.RootLimit.finite
