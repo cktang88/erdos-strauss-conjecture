@@ -108,6 +108,11 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.DualWindow
+public import ESC.DyadicSupport
+public import ESC.NormDescent
+public import ESC.ProjectiveTensor
+public import ESC.PivotPath
 public import ESC.FareyTransfer
 public import ESC.VariableCenter
 public import ESC.SharedLabel

@@ -151,6 +151,18 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.DualWindow.direct ESC.DualWindow.reciprocal ESC.DualWindow.direct_iff \
+    ESC.DualWindow.reciprocal_iff ESC.DualWindow.both ESC.DualWindow.cover31 \
+    ESC.DualWindow.both31 \
+    ESC.DyadicSupport.quotient ESC.DyadicSupport.dilate ESC.DyadicSupport.descend \
+    ESC.DyadicSupport.scale_iff ESC.DyadicSupport.extract ESC.DyadicSupport.halves \
+    ESC.DyadicSupport.of_match ESC.DyadicSupport.solve ESC.DyadicSupport.conjecture_iff \
+    ESC.DyadicSupport.strip \
+    ESC.NormDescent.supply \
+    ESC.ProjectiveTensor.positive ESC.ProjectiveTensor.product ESC.ProjectiveTensor.force \
+    ESC.ProjectiveTensor.progression ESC.ProjectiveTensor.mixed \
+    ESC.PivotPath.primitive ESC.PivotPath.concentrate ESC.PivotPath.bridge \
+    ESC.PivotPath.single ESC.PivotPath.buckets \
     ESC.FareyTransfer.product ESC.FareyTransfer.small ESC.FareyTransfer.classify \
     ESC.VariableCenter.obstruction ESC.VariableCenter.reciprocal ESC.VariableCenter.direct \
     ESC.SharedLabel.Row.transfer ESC.SharedLabel.Row.nonzero ESC.SharedLabel.Row.hit \
