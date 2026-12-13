@@ -1,6 +1,6 @@
 # Safe primes in the norm divisor test
 
-Use the [norm criterion](../ESC/NormDivisor.lean) at $d=q,u=1$ and the hypotheses of the [safe-prime argument](reviews/NormDivisor.md). Thus $q=2h+1\ge11$ with $q,h$ prime, $p>4q$ prime, $p\equiv1\bmod4$ and $(q/p)=-1$. Set $N=p^2+4q$, $T=-p\bmod4q$. The results below are paper arguments with Python checks.
+Use the [norm criterion](../ESC/NormDivisor.lean) at $d=q,u=1$ and the hypotheses of the [safe-prime argument](reviews/NormDivisor.md). Thus $q=2h+1\ge11$ with $q,h$ prime, $p>4q$ prime, $p\equiv1\bmod4$ and $(q/p)=-1$. Set $N=p^2+4q$, $T=-p\bmod4q$. The general subgroup discussion is on paper with Python checks. [NormParity](NormParity.md) now proves the prime parity criterion. The [exception table](ExceptionLists.md) and [specialization at 11](../ESC/ElevenBranch.lean) are proved in Lean, the latter under Core and $J(11,p)=-1$. The [factor transfers](ElevenRescue.md) keep track of actual prime factors that the table discards.
 
 **Subgroup membership always holds.** The target $T$ and all prime factors of $N$ lie in the subgroup $G$ of units modulo $4q$ whose reductions modulo $q$ are squares, by the reciprocity argument in the review. This subgroup has order $2h$. The factor $3\mid N$ has order $h$ modulo $q$ and order 2 modulo 4. Thus $3$ alone generates $G$. The outstanding constraint is the available multiplicity of each factor.
 

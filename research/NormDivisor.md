@@ -24,6 +24,8 @@ for some $z\in G$, the theorem gives an actual opposite pair. Repeated factors c
 
 ## Moving binary forms applied to the norms
 
+**Limit of this approach.** The [translation experiment and conditional construction](NormSwitch.md) show how maximal radical size can coexist with simultaneous misses for fixed lists under Schinzel H and the early exclusions. The construction allows Type II solutions.
+
 This **conditional paper deduction** uses the [moving binary forms statement](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/build/main.tex#L174-L197) directly. The [Collatz comparison](https://github.com/cktang88/collatz/blob/3ae0b76a1dc3567c7f6ac4062c0cbe23de1fabb6/alpoge/OPENAI_DECEMBER.md) suggested counting exceptions by choosing only a fixed number of offending factors. This statement has not been checked locally.
 
 Fix $0<\delta<1$. Let $H=H(p)\ge1$ with $\log H=o(\log p)$. Among **all distinct** $n=du^2\le H$, at most $\lfloor 1/\delta\rfloor$ can have

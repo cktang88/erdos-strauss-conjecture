@@ -4,7 +4,9 @@
 
 ## Current result
 
-**[Frontier](ESC/Frontier.lean) and [NormDivisor](ESC/NormDivisor.lean) give two checked equivalences.** The [December OpenAI review](research/OpenAIReview.md) led to the second search. The remaining obligation is existence at one arbitrary prime. The [full derivation](research/Encounter.md) and [ranked tests](WORKQUEUE.md) separate it from the finite evidence. No counterexample or proof of the universal statement was found.
+**The conjecture is open.** [ElevenBranch](ESC/ElevenBranch.lean) gives two remaining implications, one for each prime class modulo 5. [AllParity](ESC/AllParity.lean) gives an equivalent search for odd support. Both are kernel-checked. Neither forces a witness at an arbitrary remaining prime. We have no counterexample.
+
+The following [offset formulation](ESC/Frontier.lean) is still useful for comparing the new reductions.
 
 1. Assume [Core](ESC/Leaves.lean). The prime $p$ survives the first four offsets and the divisor-count filters, with neither a Type II nor a unit-family solution. We have no example satisfying these hypotheses.
 2. A [short root](research/Leaves.md) has $d\ge11$, $J(d,p)=-1$, $a>1$, $2ad<p$, $t\equiv3\pmod4$, $t^2\le4da^2$ and $t\mid4da^2+1$. Assume no such root has $19\le t$ and $4da\mid p+t$.
@@ -20,7 +22,13 @@ $$
 
 The saving 8 is [sharp](ESC/Seven.lean) under Mordell plus a primitive hit at $t\ge19$. The example at 218761 fails an earlier filter. The [referee's improvement to 11](research/reviews/Seven.md) uses the stronger hypotheses and remains on paper. The candidate [inverse rectangle](research/Dedekind.md) already satisfies the stronger Lean cutoff. Its count does not force the sum congruence.
 
-**Second exact route.** After steps 1 and 2, keeping all reciprocal offsets, seek $d\ge11$ with Jacobi symbol $(d/p)=-1$ and $0<4du<p$ for which $p^2+4du^2$ has a divisor $s\equiv-p\bmod4du$. Its complement automatically has the same residue. [The norm proof](research/NormDivisor.md) decodes the pair and gives the reverse implication. The [prime-order criterion](ESC/NormGrowth.lean) uses bounded choices from disjoint allocations of factors. Under the [safe-prime hypotheses](research/SafePrime.md), the generated group is always large enough. Actual divisors can still miss. The sharpest current description of this failure is the list at $d=11,u=1$, verified on paper and by finite enumeration.
+**Second exact route.** After steps 1 and 2, keeping all reciprocal offsets, seek $d\ge11$ with Jacobi symbol $(d/p)=-1$ and $0<4du<p$ for which $p^2+4du^2$ has a divisor $s\equiv-p\bmod4du$. Its complement automatically has the same residue. [The norm proof](research/NormDivisor.md) decodes the pair and gives the reverse implication. The [prime-order criterion](ESC/NormGrowth.lean) uses bounded choices from disjoint allocations of factors. Under the [safe-prime hypotheses](research/SafePrime.md), the generated group is always large enough. Actual divisors can still miss. [ElevenBranch.miss_iff](ESC/ElevenBranch.lean) now identifies the exact [list of failures](research/ExceptionLists.md) at $d=11,u=1$ under Core and $J(11,p)=-1$.
+
+### Where the norm proof stops
+
+1. With Core and failure of First, [ElevenBranch.conjecture_iff](ESC/ElevenBranch.lean) leaves **Need 1** and **Need 4**. Both require a norm match. In class 1, remove the offset-11 reciprocal pattern. If $J(11,p)=-1$, class 4 is impossible. In class 1 the only remaining negative-11 cases have $-p\bmod44=27,31$ and fall in the [15 families](research/SafePrime.md). The other sign still needs a match in both classes.
+2. In a listed family keep the actual factors of $(p^2+44)/15$. At target 27 the factor 89 forces [Type II](research/ElevenRescue.md), contradicting Core. This applies even when the residue table discarded 89. At 37 a second transfer uses $p\equiv2\bmod7$. The [finite bound](research/RootLimit.md) and independent enumerations show that 89 is the sole success for a common dual index with cofactors dividing 165 and both roots covered at a prime above 11.
+3. For any admissible $d,u$ write $du=2^k n$, $n$ odd and $\ell=4\cdot2^k$. Collect the distinct classes $(s+p)/\ell\bmod n$ from divisors $s\mid p^2+4du^2$ with $\ell\mid s+p$ and $\gcd(s-p,n)=1$. [AllParity.exact](research/AllParity.md) proves that odd cardinality detects a match, even for composite moduli. **Open** in each remaining class is to force an admissible pair giving odd cardinality or rule out the simultaneous failures defining the input.
 
 The alternative [two-prime target](ESC/Encounter.lean) keeps two negative prime occurrences from different parts of $K$. They may be equal. The [Schanuel comparison](research/Schanuel.md) shows how to distinguish the ordered pairs in a signed sum given algebraic independence of prime logarithms. Neither representation forces the first pair.
 
@@ -35,6 +43,8 @@ $$
 satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t\}$ and $11a\le g$. **The open step is to force at least one event at an arbitrary prime.** The pair exists for every eligible $g$. Its existence says nothing about divisibility. The [derivation](research/Inverse.md) gives explicit denominators.
 
 ## Strategy check
+
+The [December release review](research/OpenAIReview.md) led to the norm search. For this round the positive result is that prime factors invisible to the residue table can force solutions. [The cofactor limit](research/RootLimit.md) shifts attention to different moduli for the two roots and to the exceptional product identity. The [shared-divisor test](research/SharedHe.md) from the latest external Lean work produced only four fully shared possibilities on paper. The [inverse-sum estimate](research/InverseSum.md) limits small ordered searches among all primes. It does not estimate the fraction inside Core. The [large-radical obstruction](research/NormSwitch.md) assumes Schinzel H separately. None of these analytic or conditional statements enters the Lean reductions.
 
 A count of available factors is insufficient. [Every 127 indices](research/Avoid.md) supply at least 27 distinct large negative primes, but 87,015 of 218,987 eligible rows in the [sample](research/Encounter.md) already violate the prime cutoff. [A second cutoff](ESC/DualFactor.lean) limits when a factor $z=4h-1\mid K$ can itself give a dual Type II hit at $h$ under the unit-family exclusion. It requires $12z\le(t-1)(t-9)$, with equality possible under the local assumptions. The [prime improvement and sharpness](research/reviews/DualFactor.md) beyond the local Lean result are paper arguments.
 
@@ -65,6 +75,10 @@ $$
 | [Periods](ESC/Periods.lean), [Seven](ESC/Seven.lean), [Frontier](ESC/Frontier.lean) | Bound each prime factor using the gap between offsets. Feed the sharp Mordell cutoff into both open prime classes. |
 | [Dedekind](ESC/Dedekind.lean), [NormDivisor](ESC/NormDivisor.lean) | From an inverse rectangle to a divisor, then an exact criterion with no order restriction. Analytic estimates stay outside Lean. |
 | [Toggle](ESC/Toggle.lean), [NormGrowth](ESC/NormGrowth.lean) | Growth of independent product choices in prime-order groups. Realization by factors of one norm, with multiplicities enforced. |
+| [NormEleven](ESC/NormEleven.lean), [ExceptionLists](ESC/ExceptionLists.lean), [ElevenBranch](ESC/ElevenBranch.lean) | Restrict the sign at 11, certify the exact failure lists for arbitrary multiplicities and split the outstanding universal implication. |
+| [ElevenRescue](ESC/ElevenRescue.lean), [RootLimit](ESC/RootLimit.lean) | Use actual norm factors for Type II. Bound the one-modulus test by a small root or an exceptional product and eliminate that product at every cofactor dividing 165. |
+| [NormParity](ESC/NormParity.lean), [AllParity](ESC/AllParity.lean) | Prime support parity, unit filter over arbitrary odd moduli, equivalence to the complete norm test. |
+| [NormSwitch](ESC/NormSwitch.lean), [NormChain](ESC/NormChain.lean), [InverseSum](ESC/InverseSum.lean) | Exact translation retaining a divisor, restrictions on comparable targets and balanced determinant factors. |
 | [LargeG](ESC/LargeG.lean), [GWindow](ESC/GWindow.lean), [GIndex](ESC/GIndex.lean) | Unique orientation for large factors, exact cofactor criterion and base-index exclusion. |
 | [ArithmeticTensor](ESC/ArithmeticTensor.lean), [Heights](ESC/Heights.lean) | Marked-table obstruction and conditional two-form escape using an explicit abc hypothesis. |
 | [Avoid](ESC/Avoid.lean), [DualFactor](ESC/DualFactor.lean) | Many distinct prime factors per block and a size restriction on transferring a reciprocal factor to its own Type II index. |
@@ -87,6 +101,8 @@ $$
 
 ## Latest evidence and limits
 
+* [Scan below $10^9$](research/ElevenRescue.md) found 2,182 misses at $(11,1)$ among 6,693 eligible primes, 341 also failing at 19 and 23. Every miss had Type II by index 18. Each of the 15 families can survive 19 and 23, including one example above the scan limit. At [38523601](research/reviews/NormSwitch.md), $d=11$ misses for every positive $u$ coprime to $p$. This uses a Lean bound and an independent finite computation. Both $d=71,u=1$ and Type II work there.
+
 * [Full prime search](scripts/decide_prime.py) returns explicit triples. [Independent tests](research/reviews/Decide.md) checked rational equality in both orders on all 22,044 primes below 250,000. The $O(p)$ word-operation and $O(\log p)$ storage bounds are paper arguments. The running time is exponential in input length. The Python program itself is outside Lean.
 * [Inverse comparisons](research/reviews/Inverse.md) checked 83,720 lift progressions. Of the 11,250 four-offset survivors below $10^8$, 18 use a lift at their first hit. All also have direct hits at some $g\le10000$. The [unit-quotient analysis](research/One.md) uses Dickson's conjecture only for its obstruction to fixing a coordinate bound. No such assumption enters Lean.
 * [The four misses](research/Blind.md) arose among 449,107 four-offset survivors below $8\cdot10^9$. These are computational exclusions of restricted searches. Lean positively checks both [neighboring](ESC/Neighbors.lean) and [direct](ESC/Inverse.lean) witnesses there. [The cofactor calculation](research/Cofactor.md) shows why simply carrying one divisor to a larger index repeats a known test.
@@ -100,9 +116,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,283 theorem declarations across 91 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,486 theorem declarations across 101 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **75,924 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,197 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 
