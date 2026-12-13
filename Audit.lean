@@ -24,6 +24,17 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.Exchange.leastTarget_dvd_iff
+#print axioms ESC.Exchange.leastTarget_mono
+#print axioms ESC.Exchange.Marked.attain
+#print axioms ESC.Exchange.marked_iff_minimum
+#print axioms ESC.Exchange.transfer_iff
+#print axioms ESC.Exchange.no_transfer_of_dvd
+#print axioms ESC.Exchange.descend_of_factor
+#print axioms ESC.Exchange.descent_541
+#print axioms ESC.Exchange.root_class
+#print axioms ESC.Exchange.no_double_label
+#print axioms ESC.Exchange.Marked.unique
 #print axioms ESC.Move.residues
 #print axioms ESC.Move.cost
 #print axioms ESC.Move.change

@@ -121,6 +121,10 @@ if [[ ${1:-} == --replay ]]; then
     ESC.GlobalMark.pair_bound ESC.GlobalMark.stage ESC.GlobalMark.survives \
     ESC.ParityMove.move ESC.ParityMove.miss ESC.ParityMove.flip \
     ESC.ParityMove.ordered \
+    ESC.Exchange.leastTarget_dvd_iff ESC.Exchange.leastTarget_mono ESC.Exchange.Marked.attain \
+    ESC.Exchange.marked_iff_minimum ESC.Exchange.transfer_iff ESC.Exchange.no_transfer_of_dvd \
+    ESC.Exchange.descend_of_factor ESC.Exchange.descent_541 ESC.Exchange.root_class \
+    ESC.Exchange.no_double_label ESC.Exchange.Marked.unique \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

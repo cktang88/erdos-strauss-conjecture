@@ -95,3 +95,5 @@ public import ESC.Reuse
 public import ESC.DoubleSign
 public import ESC.GlobalMark
 public import ESC.ParityMove
+public import ESC.Minimum
+public import ESC.UniqueMark
