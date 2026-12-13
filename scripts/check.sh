@@ -6,6 +6,7 @@ lake build
 lake env lean Audit.lean
 python3 scripts/check_examples.py
 python3 scripts/projective_span.py
+python3 scripts/projective_prune.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -152,6 +153,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.ShortLink.shared ESC.ShortLink.bound ESC.ShortLink.mixed \
     ESC.AllColumns.normalize ESC.AllColumns.bound ESC.AllColumns.plus \
     ESC.AllColumns.minus ESC.AllColumns.mixed \
     ESC.DualWindow.direct ESC.DualWindow.reciprocal ESC.DualWindow.direct_iff \
