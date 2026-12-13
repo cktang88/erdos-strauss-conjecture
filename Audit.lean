@@ -13,6 +13,37 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+#print axioms ESC.Avoid.escape
+#print axioms ESC.Avoid.fresh
+#print axioms ESC.Avoid.large
+#print axioms ESC.Avoid.cost_127
+#print axioms ESC.Avoid.mordell
+#print axioms ESC.Avoid.initial
+#print axioms ESC.SmallRoot.opposite
+#print axioms ESC.SmallRoot.avoid
+#print axioms ESC.SmallRoot.table
+#print axioms ESC.SmallRoot.bound
+#print axioms ESC.SmallRoot.pattern
+#print axioms ESC.SmallRoot.Pattern.opposite
+#print axioms ESC.SmallRoot.Pattern.solve
+#print axioms ESC.SmallRoot.iff_pattern
+#print axioms ESC.Mixing.character_sum
+#print axioms ESC.Mixing.score_iff
+#print axioms ESC.Mixing.target
+#print axioms ESC.Mixing.solve
+#print axioms ESC.Mixing.of_divisor
+#print axioms ESC.Mixing.defect
+#print axioms ESC.Mixing.of_defect
+#print axioms ESC.Mixing.example_534601
+#print axioms ESC.OpenAITransfer.paired_rows
+#print axioms ESC.OpenAITransfer.fresh
+#print axioms ESC.OpenAITransfer.short_escape
+#print axioms ESC.Unitary.root_iff
+#print axioms ESC.Unitary.normalize
+#print axioms ESC.Unitary.ordered
+#print axioms ESC.Unitary.iff_opposite
+#print axioms ESC.Unitary.iff_divisors
+#print axioms ESC.Unitary.conjecture_iff_remaining
 #print axioms ESC.Negative.exact
 #print axioms ESC.Negative.of_quick
 #print axioms ESC.Negative.of_tight

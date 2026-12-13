@@ -24,6 +24,17 @@ if [[ ${1:-} == --replay ]]; then
     ESC.SmallK.joint_five ESC.SmallK.repair_eleven ESC.Leaves.exact \
     ESC.Leaves.Root.bound ESC.Leaves.linked ESC.Leaves.route \
     ESC.Leaves.conjecture_iff_remaining \
+    ESC.OpenAITransfer.paired_rows ESC.OpenAITransfer.fresh ESC.OpenAITransfer.short_escape \
+    ESC.Unitary.root_iff ESC.Unitary.normalize ESC.Unitary.ordered \
+    ESC.Unitary.iff_opposite ESC.Unitary.iff_divisors ESC.Unitary.conjecture_iff_remaining \
+    ESC.Avoid.escape ESC.Avoid.fresh ESC.Avoid.large \
+    ESC.Avoid.cost_127 ESC.Avoid.mordell ESC.Avoid.initial \
+    ESC.SmallRoot.opposite ESC.SmallRoot.avoid ESC.SmallRoot.table \
+    ESC.SmallRoot.bound ESC.SmallRoot.pattern ESC.SmallRoot.Pattern.opposite \
+    ESC.SmallRoot.Pattern.solve ESC.SmallRoot.iff_pattern ESC.Mixing.character_sum \
+    ESC.Mixing.score_iff ESC.Mixing.target ESC.Mixing.solve \
+    ESC.Mixing.of_divisor ESC.Mixing.defect ESC.Mixing.of_defect \
+    ESC.Mixing.example_534601 \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

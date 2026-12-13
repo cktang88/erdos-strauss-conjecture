@@ -47,3 +47,8 @@ public import ESC.DistinctRows
 public import ESC.SecondPrime
 public import ESC.SmallK
 public import ESC.Leaves
+public import ESC.OpenAITransfer
+public import ESC.Unitary
+public import ESC.Avoid
+public import ESC.SmallRoot
+public import ESC.Mixing

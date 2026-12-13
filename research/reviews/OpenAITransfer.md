@@ -1,0 +1,15 @@
+# Independent check of the two conditional imports
+
+I compared [OpenAITransfer.lean](../../ESC/OpenAITransfer.lean), SHA-256 prefix `1f9d8be02c6a`, with the scratch file `cb13bcf2f135`. The module wrapper and source notes changed, and the axiom checks moved out. All mathematical declarations matched. I ran Lean 4.36.0 on the scratch file and separately checked the three public theorems from the built module. Each reported only `propext`, `Classical.choice` and `Quot.sound`. **The two analytic inputs remain hypotheses.**
+
+## Signatures at the December 12 merge
+
+* [ClassicalABC](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ClassicalABC.lean#L32-L57) defines the same radical, including multiplicities only once, and uses precisely the pairwise condition on a set, positive arguments, strict inequality and a real multiplier. Specializing `abc.variants.lt_constant_mul` at a positive epsilon yields the local `UniformABC`. The [solution file](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L46-L55) contains the matching declaration.
+* [JacobsthalImproved](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/JacobsthalImproved.lean#L9-L18) uses positive moduli, at most $k$ distinct prime factors, signed starting points and a strict bound on a natural index. The quantifier order, `natAbs` and squared iterated logarithm all agree. The [solution theorem](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Jacobsthal/Conclusions/IteratedLogBound.lean#L56-L62) uses that named target.
+* The [ABC](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/ClassicalABC.json) and [Jacobsthal](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/ComparatorChallenges/JacobsthalImproved.json) Comparator configurations list only the standard three axioms and disable Nanoda. Statement files contain challenge placeholders. This was a source comparison. I did not build the external library or run Comparator. [PR 8](https://github.com/openai/math/pull/8) explicitly records its own verification limits.
+
+## Boundary checks
+
+Write $g=\gcd(K,H)$, $a=K/g$, $b=H/g$, $c=a+b=tX/g$. Then $ac\mid tXK$ and $\operatorname{rad}(abc)\le b t\operatorname{rad}(XK)$. Multiplying by $g$ gives exactly the advertised loss $Ht$, since $g\le g^{1+\varepsilon}$. Evaluating the multiplier estimate at $(1,1,2)$ is valid even with the set convention for repeated entries.
+
+For the affine cofactor $m+pj$, translate by $z=p^{-1}m\bmod N$ so that testing $z+j$ for coprimality suffices. This requires $\gcd(p,N)=1$ and works even for $N=1$. The new negative prime can coincide with the seed $q$ unless $q\mid N$ or a separate exclusion is proved. The theorem gives no bound keeping the selected offset below the global search cutoff and no opposite residue. The [paired example](../FreshBarrier.md) explains why these distinctions matter.
