@@ -36,6 +36,11 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.RemainderPair.solve
 #print axioms ESC.RemainderPair.of_tight
 #print axioms ESC.RemainderPair.conjecture_iff
+#print axioms ESC.NormReroute.criterion
+#print axioms ESC.NormReroute.solution
+#print axioms ESC.NormReroute.reroute
+#print axioms ESC.NormReroute.single
+#print axioms ESC.NormReroute.example2521
 #print axioms ESC.RadixPair.first
 #print axioms ESC.RadixPair.lift
 #print axioms ESC.RadixPair.offset

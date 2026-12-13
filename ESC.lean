@@ -108,6 +108,7 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.NormReroute
 public import ESC.RadixPair
 public import ESC.SmallComplement
 public import ESC.PlacePacking
