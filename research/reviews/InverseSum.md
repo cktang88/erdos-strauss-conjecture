@@ -1,0 +1,30 @@
+# Referee report on the balanced determinant sieve
+
+**Pass as a paper upper bound.** I checked the [argument](../InverseSum.md), [script](../../scripts/inverse_sum.py) and [Lean file](../../ESC/InverseSum.lean) at SHA-256 prefixes `66881b91315d`, `230e1f9d60aa` and `b1ebe51bc4f5`. I found no missing quantitative hypothesis in the cited spectral inputs. The estimates below have not been formalized.
+
+## Arithmetic and finite check
+
+Lean replayed `primitive` with `propext` and `Quot.sound`, and `balanced` with those plus `Classical.choice`. The latter needs the ordered root and the two identities. It does **not** require coprimality of $a,v$. The size conditions imply $m<p$ for genuine hits. In the full rectangle sum, even before checking a pair, $u\le p/(qN)$ and $N\ge4$ imply $m\le p$. Equality is impossible at an odd prime. As $e\mid u$, $me\mid C$ and $p$ is invertible modulo $me$. Thus if $me\mid s+p$ then $w\equiv-p\bmod me$ too. The Möbius sum is 0 off the target and on it detects $\gcd(a,u)=1$. The stated zero mode follows from $\sum_{e\mid u}\mu(e)/e=\varphi(u)/u$.
+
+I reproduced all eight rows and independently scanned $N\le a\le2N$ by setting $v=(4qa)^{-1}\bmod p$. The right window lies strictly between 0 and $p$, so each $a$ admits at most this one $v$. Testing the rectangle inequalities, coprimality and $t\mid a+v$ gave the single reported hit at 534601 and none at 729242089.
+
+## Uniform count
+
+The relevant statements are [Gorodnik–Nevo, Theorem 4.5](https://arxiv.org/html/0903.1515v1#S4.Thmtheorem5), [Remark 4.6(iii)](https://arxiv.org/html/0903.1515v1#S4.Thmtheorem6) and their [uniform exponent in §1.5](https://arxiv.org/html/1009.5217v1#S1.SS5). Here the algebraic group $\mathrm{SL}_2$ is simply connected and isotropic over $\mathbb R$, the sole place is infinity, and the principal kernels are congruence lattices. By transitivity, the invariant subspace consists of the constant functions. The cited remark bounds the integrability exponent uniformly in the level. Taking an upper bound $P>2$ for it and $q=3/2$ in Theorem 4.5 gives $\sigma=1/(3n_e(P))>0$ because $\|1_B/W\|_{3/2}=W^{-1/3}$. This applies to the translated balls as measurable sets. Passing between quotient probability and quotient measure of mass $I$ leaves the operator norm unchanged.
+
+For clarity, with two Haar-mass-one bumps $f(h)$ and $f(k)$ near the identity, the second transported to $k\gamma$, the unnormalized coefficient unfolds to
+$$
+\iint f(h)f(k)\sum_{\lambda\in\Gamma(n)}1_B(k\gamma\lambda h^{-1})\,dh\,dk.
+$$
+Normality gives injectivity of both projected supports with the same radius independently of $\gamma$. The constant term is $W/I$ and the mean-zero error is $O(W^{1-\sigma}\rho^{-3})$. The two conjugations controlling the boundary are by $U$ and $V^{-1}$, independently of the lift. Their condition numbers are polylogarithmic by the reduced form bounds. The volume of $\|g\|_F^2\le T$ is proportional to $T-2$ for $T\ge2$. Consequently $\rho=X^{-\sigma/10}$ gives spectral error $O(X^{1-7\sigma/10})$ and boundary error $O(X^{1-\sigma/10+o(1)})$. For instance $\eta=\sigma/20$ works uniformly. No effective starting value of $X$ is needed.
+
+## Local factors and total losses
+
+* A nonzero first column is uniform over $\ell^2-1$ possibilities. In the split case exactly $2(\ell-1)$ have zero norm. With nonzero norm the shear makes $x$ uniform, with zero norm the determinant forces $x\ne0$. This gives both local probabilities as stated. I verified them by enumerating $\mathrm{SL}_2(\mathbb F_\ell)$ for primes 7 through 31 with diagonal forms $\mathrm{diag}(1,C)$ for $C=1,2,12,44,92,100,121,176$ when invertible. At modulus $m$ the shear has free orbits of size $m$, and imposing $s=-x$ with $x$ a unit retains at most one point per orbit. This supplies the essential $1/m$.
+* For $C\le(\log X)^D$, applying [Siegel–Walfisz (1)](https://arxiv.org/html/2011.06627v2#S1) above $Y=\exp((\log X)^\epsilon)$ with $A>1+(D+1)/\epsilon$ suffices. Summing the partial-summation error over all reduced classes costs $O(C(\log Y)^{1-A})=o(1)$. The character is nonprincipal since $-C$ is negative. The omitted reciprocal mass is at most $\epsilon L+O(1)$, and $\log\log z=L-2\log L$. This proves the uniform asymptotics by taking fixed $\epsilon$ arbitrarily small.
+* At Bonferroni depth $k=100L+O(1)$ there are at most $z^k=X^{100/L+O(1/L^2)}$ squarefree intersection moduli. Even the crude bound $(mb)^4$ for all residue classes costs $X^{o(1)}$ more. Random deletion weights are bounded by one. The tail from the local sum $\le4L$ is bounded by a geometric tail starting at $(4e/100)^{100L}$. These losses preserve the power saving. The reduced forms cost $\sqrt C(\log X)^{o(1)}$ since $|b_0|\ll\sqrt C$ and $a_0\mid C+b_0^2$. This cancels the $1/\sqrt C$ in the volume and leaves $1/m$ in the low-count estimate.
+* In the high-count estimate Brun–Titchmarsh is uniform since the product of $j$ primes is at most $z^j=X^{o(1)}$. If $A_0=\lceil\alpha L\rceil$, the moment ratio after division is $(L+o(L))^j(A_0-j)!/A_0!$. Its logarithm is $-(\alpha\log\alpha-\alpha+1)L+o(L)$. The full number of parameter pairs costs $\exp((\kappa+o(1))L)$. On the low side the reciprocal sum costs $O((1+L)^2)$. The two savings agree because $\alpha\log2=1+\kappa$. Both are positive for the open interval stated.
+
+## Scope and extension
+
+The same proof permits any menu fixed before varying $p$ in the dyadic interval, of size at most $(\log X)^{\kappa+o(1)}$ with $du\le(\log X)^D$ for any fixed $D$. The uniform estimates above and the harmonic sum still apply. It also covers nonprimitive ordered short pairs. In particular under Core and failure of First, a norm match supplies such a pair at its original $d,u$ by [ordered_root](../../ESC/Unitary.lean), without normalizing. Equal factors would give $t\mid2a$ and $\gcd(t,a)=1$, impossible for $t\equiv3\bmod4$. This upper bound counts among **all** primes. It does not establish scarcity relative to the residual primes, a lower bound on hits, or a bound on unrestricted norm matches without an ordering or branch assumption.

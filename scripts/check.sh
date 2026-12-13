@@ -87,6 +87,13 @@ if [[ ${1:-} == --replay ]]; then
     ESC.NormChain.step ESC.NormChain.Target.ratio ESC.NormChain.Target.index \
     ESC.NormChain.Target.remainder ESC.NormChain.first_of_exclusion ESC.NormChain.first_of_pair \
     ESC.NormChain.first_of_three ESC.NormChain.first_of_identity_prime ESC.NormChain.example_pair \
+    ESC.AllParity.localize ESC.AllParity.mem ESC.AllParity.paired \
+    ESC.AllParity.exact ESC.AllParity.iff_match ESC.AllParity.conjecture_iff \
+    ESC.NormSwitch.split ESC.NormSwitch.translate ESC.NormSwitch.fifteen \
+    ESC.NormSwitch.short ESC.InverseSum.primitive ESC.InverseSum.balanced \
+    ESC.ElevenRescue.fixed_same ESC.ElevenRescue.marks ESC.ElevenRescue.lift_mark \
+    ESC.ElevenRescue.two_roots ESC.ElevenRescue.neutral89 ESC.ElevenRescue.label37 \
+    ESC.ElevenRescue.label47 ESC.ElevenRescue.label683 ESC.ElevenRescue.label23 \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
