@@ -87,3 +87,4 @@ public import ESC.PointwiseMoment
 public import ESC.SurfaceDescent
 public import ESC.TwoModuli
 public import ESC.VariableForm
+public import ESC.SplitPrime

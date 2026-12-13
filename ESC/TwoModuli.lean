@@ -48,7 +48,7 @@ theorem lift_pair (hp : p.Prime) (hc : p%12=1)
   · exact rescue hp hc he hr (hm.mul_dvd_of_dvd_of_dvd h₁ h')
   · exact rescue hp hc hf hs (hn'.mul_dvd_of_dvd_of_dvd h₂ h')
 
-private theorem split (hh : 0 < h) (hr : r ∣ h^2) :
+theorem split (hh : 0 < h) (hr : r ∣ h^2) :
     ∃ a b d : ℕ, 0 < a ∧ 0 < b ∧ 0 < d ∧ h=a*b*d ∧ r=a^2*d := by
   have hrp := Nat.pos_of_dvd_of_pos hr (pow_pos hh 2)
   obtain ⟨g,a,b,hg,hab,hr',hh'⟩ :=

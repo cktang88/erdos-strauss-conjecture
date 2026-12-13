@@ -105,6 +105,9 @@ if [[ ${1:-} == --replay ]]; then
     ESC.TwoModuli.lift_pair ESC.TwoModuli.encode ESC.TwoModuli.count \
     ESC.VariableForm.transfer ESC.VariableForm.block ESC.VariableForm.linked \
     ESC.VariableForm.Linked.admissible ESC.VariableForm.block_dual \
+    ESC.SplitPrime.bound ESC.SplitPrime.first ESC.SplitPrime.supply \
+    ESC.SplitPrime.ClassHit.quick ESC.SplitPrime.ClassHit.square ESC.SplitPrime.bounded_iff \
+    ESC.SplitPrime.complete ESC.TwoModuli.split \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

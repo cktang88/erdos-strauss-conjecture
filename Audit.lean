@@ -24,6 +24,15 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.SplitPrime.countertest
+#print axioms ESC.SplitPrime.bound
+#print axioms ESC.SplitPrime.first
+#print axioms ESC.SplitPrime.supply
+#print axioms ESC.SplitPrime.ClassHit.quick
+#print axioms ESC.SplitPrime.ClassHit.square
+#print axioms ESC.SplitPrime.bounded_iff
+#print axioms ESC.SplitPrime.complete
+#print axioms ESC.TwoModuli.split
 #print axioms ESC.FiniteEscape.Positive.mul
 #print axioms ESC.FiniteEscape.Positive.pow
 #print axioms ESC.FiniteEscape.prime_square
