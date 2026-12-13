@@ -24,6 +24,20 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.Origins.Seed.canonical
+#print axioms ESC.Origins.Seed.solve
+#print axioms ESC.Origins.Seed.lift_iff
+#print axioms ESC.Origins.Seed.target_gcd
+#print axioms ESC.Origins.Seed.sign
+#print axioms ESC.Origins.Seed.nonsquare
+#print axioms ESC.Origins.Seed.target_sign
+#print axioms ESC.Origins.normalize
+#print axioms ESC.Origins.Seed.transfer
+#print axioms ESC.Origins.incoming_iff
+#print axioms ESC.Origins.Incoming.smaller
+#print axioms ESC.Origins.source_of_tight
+#print axioms ESC.Origins.exact
+#print axioms ESC.Origins.conjecture_iff
 #print axioms ESC.SplitPrime.countertest
 #print axioms ESC.SplitPrime.bound
 #print axioms ESC.SplitPrime.first

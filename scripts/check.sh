@@ -108,6 +108,11 @@ if [[ ${1:-} == --replay ]]; then
     ESC.SplitPrime.bound ESC.SplitPrime.first ESC.SplitPrime.supply \
     ESC.SplitPrime.ClassHit.quick ESC.SplitPrime.ClassHit.square ESC.SplitPrime.bounded_iff \
     ESC.SplitPrime.complete ESC.TwoModuli.split \
+    ESC.Origins.Seed.canonical ESC.Origins.Seed.solve ESC.Origins.Seed.lift_iff \
+    ESC.Origins.Seed.target_gcd ESC.Origins.Seed.sign ESC.Origins.Seed.nonsquare \
+    ESC.Origins.Seed.target_sign ESC.Origins.normalize ESC.Origins.Seed.transfer \
+    ESC.Origins.incoming_iff ESC.Origins.Incoming.smaller ESC.Origins.source_of_tight \
+    ESC.Origins.exact ESC.Origins.conjecture_iff \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
