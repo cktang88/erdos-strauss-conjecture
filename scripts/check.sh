@@ -115,6 +115,12 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Origins.exact ESC.Origins.conjecture_iff \
     ESC.Exchange.exchange ESC.Exchange.Route.auxiliary ESC.Exchange.Route.solve \
     ESC.Exchange.via_of_tight ESC.Exchange.exact \
+    ESC.Move.residues ESC.Move.cost ESC.Move.change \
+    ESC.Reuse.blocked ESC.Reuse.unbounded ESC.DoubleSign.exclusion \
+    ESC.DoubleSign.overlap ESC.DoubleSign.paired ESC.DoubleSign.progression \
+    ESC.GlobalMark.pair_bound ESC.GlobalMark.stage ESC.GlobalMark.survives \
+    ESC.ParityMove.move ESC.ParityMove.miss ESC.ParityMove.flip \
+    ESC.ParityMove.ordered \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

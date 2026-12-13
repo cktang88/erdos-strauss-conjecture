@@ -24,6 +24,22 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.Move.residues
+#print axioms ESC.Move.cost
+#print axioms ESC.Move.change
+#print axioms ESC.Reuse.blocked
+#print axioms ESC.Reuse.unbounded
+#print axioms ESC.DoubleSign.exclusion
+#print axioms ESC.DoubleSign.overlap
+#print axioms ESC.DoubleSign.paired
+#print axioms ESC.DoubleSign.progression
+#print axioms ESC.GlobalMark.pair_bound
+#print axioms ESC.GlobalMark.stage
+#print axioms ESC.GlobalMark.survives
+#print axioms ESC.ParityMove.move
+#print axioms ESC.ParityMove.miss
+#print axioms ESC.ParityMove.flip
+#print axioms ESC.ParityMove.ordered
 #print axioms ESC.Exchange.exchange
 #print axioms ESC.Exchange.Route.auxiliary
 #print axioms ESC.Exchange.Route.solve

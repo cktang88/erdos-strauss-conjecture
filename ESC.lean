@@ -90,3 +90,8 @@ public import ESC.VariableForm
 public import ESC.SplitPrime
 public import ESC.Origins
 public import ESC.Exchange
+public import ESC.Move
+public import ESC.Reuse
+public import ESC.DoubleSign
+public import ESC.GlobalMark
+public import ESC.ParityMove
