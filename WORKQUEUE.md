@@ -1,28 +1,41 @@
 # Ranked work queue
 
-Updated December 12, 2026, Chicago. [State](STATE.md) · [Current implication](ESC/ElevenBranch.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 12, 2026, Chicago. [State](STATE.md) · [Current implication](ESC/Exchange.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
 ## Strategy assessment
 
-**Open.** Six assignments and independent reviews are complete. The [Lean split](ESC/ElevenBranch.lean) and [parity test](research/AllParity.md) describe what a proof still needs to force. No example satisfying [Core](ESC/Leaves.lean) is known here. The priority is to exploit complete Type II failure with **the actual factors at the same prime**. The transfer at 89 would have been lost by keeping only its residue 1 modulo 44.
+**Open.** The [canonical input](research/Origins.md) and [exchange](research/Exchange.md) put both branches on the same ordered factors. A smaller nonsquare input with a solution is guaranteed for each choice of factors. The hard part is to choose factors whose image contains the given prime. The [product theorem](research/LocalProduct.md) rules out forcing such a choice from a sparse list of initial nonresidue primes and finitely many further queries on every compatible profile. It does not constrain a proof that uses the ordinary integer and terminates only there.
 
-* Stop raising the cutoff for [common moduli](research/RootLimit.md) with cofactors dividing 165. A finite bound and two independent computations leave only 89. The [new affine test](research/SharedHe.md) also has a finite obstruction when the entire witness divides the norm. Both arguments leave room to change the cofactor.
-* Stop holding $d=11$ fixed on the early filters, inferring parity from subgroup size or using radical size alone. At [38523601](research/NormSwitch.md) even all admissible $u$ fail for that coefficient. The [determinant sieve](research/InverseSum.md) rules out uniform lower bounds for ordered short hits at very small $du$ among all primes on paper. The simultaneous failure of all Type II rows remains largely unused.
+**Decision.** Stop increasing search ranges. A new task should either force a witness for an unbounded class of actual inputs, give a way to decrease a quantity while preserving the necessary conditions, or disprove a precise candidate implication. Avoid recomputing a local distribution with more digits or testing another fixed list. Before the next assignment, compare new primary revisions with [the scan](research/Literature.md), check whether the proposed step supplies a missing implication, and assign a separate referee.
 
 ## Ranked next assignments
 
-| Rank | Goal | First test and stopping rule |
+Write $p=4M+1$ and $s=4Dun-1=4j-1<p$. The ordered pair $u,n$ is part of the [seed](ESC/Origins.lean). First seek $s\mid u+pn$. If this fails everywhere, use $nD\mid M$, $w=M/(nD)$ and $Y=w+u$. The other branch wants $L\mid Y$, $A\mid L$, $\gcd(L,w)=1$ and $s\mid u+nLA$.
+
+| Rank | Goal | First mathematical test and stopping rule |
 |---|---|---|
-| 1 | Cover opposite roots using different moduli. | For $\ell\mid p^2+44$, solve $4h_i=m_i\ell+1$, $r_i\mid h_i^2$, $m_i\mid p+4r_i$ separately with opposite residues at $\ell$. Prove $\gcd(h_1,h_2)\mid m_1-m_2$ in integers. Use the same $p$ at both cofactors. Test the 341 failures through offset 23, then require an unbounded family or a finiteness proof. One orientation suffices if another argument forces it. |
-| 2 | Resolve the exceptional identity in [RootLimit](research/reviews/RootLimit.md). | Start at $m=7$, $p\equiv4\bmod7$. Prove the reduction to $m\ell=88HAB-1$, $\ell\mid A^2+11B^2$, $m\mid A^2-11B^2$ and determine the sign using $p$. Seek a strict descent or an infinite parametrization. A finite scan at 7 leaves this case open. |
-| 3 | Couple three factorizations at 11. | Prove the [gcd formula](research/reviews/ElevenBranch.md) for $K=(11p+1)/4$ and $R=(p^2+44)/15$. At shared 71 only two lists survive and a residue 4 divisor of $K$ is automatic. Combine exclusion of primes of $K$ in classes 2 and 6 with all offset failures. Test the unbounded pure 23 family separately. Require a family removed or a new joint condition. |
-| 4 | Vary the coefficient in both classes modulo 5. | For $du^2=11+15j$ apply [NormSwitch.fifteen](ESC/NormSwitch.lean) to allocations $1,3$. Preserve the Jacobi sign and $4du<p$. Test 38523601 and the twelve misses retaining 15. Then replace 11 by a negative coefficient available when $p\equiv4\bmod5$, where negative 11 is impossible. Require a choice forced at one arbitrary input. |
-| 5 | Derive a parity change at a shared factor. | Prove the [gcd partition](research/reviews/AllParity.md) for an odd modulus. Track the overlap of the two supports and the unit filter when a prime is added. Test 17929 and 3049 where unfiltered parity fails in opposite directions. Retire if computing the change requires finding the target first. |
-| 6 | Revisit the [affine tests](research/SharedHe.md) only with new factor information. | Formalize the bound for a fully shared divisor. For partial sharing write $q=\ell z=ke-1$ at a common factor $\ell>5$. Test the two congruences at $\ell,z$ after excluding the offset-11 pattern. All 49 successes in the [pilot](research/reviews/SharedHe.md) already use 3 or 5. Require a new implication beyond those automatic factors. |
+| 1 | Force a change of offset from an incompatible marked pair. | For $Y=Lk$ with $A\mid L$, write $B=L/A$. Then $Y=ABk$ and the mark is $s\mid k+pnA$, since $4nDY=p+s$. Use the two factorizations of $Y$ at adjacent choices of $u$ or $nD$ to produce a different mark. Start with a shared prime and keep its exact valuation. Require an unconditional passage from a failed row or a smaller defect. An implication starting with a successful mark alone cannot supply existence. |
+| 2 | Determine when the intermediate integer can be made smaller. | Formalize the [minimum formula](research/reviews/Exchange.md) with $X=M+j$, $G=\gcd(M,j)$ and $\rho\mid X^2$, $s\mid j+\rho$. The minimum for that divisor is $\rho/\gcd(\rho,G^2)$. A fixed $s$ can force growth even for the shorter orientation at 7561. Derive a move to another $s$ preserving the ordered residue, or isolate exactly which extra prime powers prevent it. |
+| 3 | Turn complete Type II failure into a restriction on step 1. | At $Y=Lk$ cancel $h=\gcd(k,nA)$ from the mark in step 1. The [paper criterion](research/Exchange.md#what-a-change-of-ordered-factors-can-buy) for reusing that ratio directly is $(k/h)(nA/h)\mid\gcd(M,j)$. Track a prime causing the divisibility failure and test whether it supplies the next offset. Stop if this only restates the original linear sieve. |
+| 4 | Use a global quadratic character. | The [local product example](research/LocalProduct.md) is 1 modulo all primes outside a sparse set. For an actual prime the negative primes of the quadratic character have divergent reciprocal sum. Find an identity using this one character and $p-1$ across all rows, with an explicit place where the local example fails. Independence across places or a count of signs alone fails this test. |
+| 5 | Combine the direct and auxiliary negative signs. | At a successful auxiliary route, [the referee](research/reviews/Exchange.md) gives $J(N,p)=J(N,s)=-1$ for $N=LA$. The [two-form construction](research/VariableForm.md) supplies coupled negative primes under a split seed assumption. Require $L\mid w+u$ and the prescribed residue simultaneously. Using all products of the same candidate factors already failed in seven examples. |
+| 6 | Keep a genuinely separate norm route. | In [Need 1 and Need 4](ESC/ElevenBranch.lean) use the parity criterion only with a change forced by actual shared prime factors. Test if the simultaneous failure of the two ordered routes forces a parity change before any hit is identified. Retire a proposed identity if evaluating it already requires locating the target class. |
 
-Refresh primary papers, GitHub, AI proof archives and notebooks against [the scan log](research/Literature.md) before assigning tasks. Reassess whether each implication could force existence. Seek separate adversarial review and run kernel checks before integration. Reopen the Auro Zera trail only on a change to the missing witness or the finite search.
+## Completed and reviewed
 
-## Current round outcomes
+| Work | Decision |
+|---|---|
+| [Two moduli](research/TwoModuli.md), [extension](research/reviews/TwoModuliExtension.md) | Separate cofactors still leave a positive proportion on the starting progressions for actual lifts with $m\le C\ell^\delta$, $\delta<1/2$, on paper. Drop this as a standalone strategy. This gives no density estimate in Core. |
+| [Exceptional surface](research/reviews/SurfaceDescent.md) | Lean constructs an unbounded Pell family at 7. Composite labels may have mixed orientations. No primality theorem. |
+| [Changing coefficient](research/reviews/VariableForm.md) | Coupled negative primes can be forced with a split seed. Their signs do not force the right divisor. |
+| [Slope cover](research/reviews/GlobalCover.md) | The capacity estimate can be sharp. Further use needs a reason prime factors cannot be assigned independently. |
+| [Rational escape](research/reviews/FiniteEscape.md) | Schinzel H obstructs every fixed menu of rational denominators. The affine case uses Dickson. Lean checks arithmetic parts only. |
+| [Joint moments](research/reviews/PointwiseMoment.md) | A positive majorant on the whole unit period pays for the square obstruction. The paper argument leaves room for signed cancellation using the actual primes. |
+| [Splitting](research/reviews/SplitPrime.md) | Lean supplies candidates at every prime 1 modulo 8, yet 225289 defeats all square coefficients. No more square-class cutoff runs. |
+| [Origins](research/reviews/Origins.md), [exchange](research/reviews/Exchange.md) | Both branches now start at smaller nonsquares in Lean. The intermediate $N$ need not decrease. The smaller source retains the ordered pair. |
+| [Sparse places](research/reviews/SparsePlaces.md), [Cartesian product](research/reviews/LocalProduct.md) | Building on Pasky, a paper construction gives independent positive-dimensional choices at every place with all seven families missed. It is not a counterexample over the integers. |
+
+## Previous norm round
 
 | Reviewed work | What changed |
 |---|---|

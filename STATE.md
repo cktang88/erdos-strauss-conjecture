@@ -4,7 +4,16 @@
 
 ## Current result
 
-**The conjecture is open.** [ElevenBranch](ESC/ElevenBranch.lean) gives two remaining implications, one for each prime class modulo 5. [AllParity](ESC/AllParity.lean) gives an equivalent search for odd support. Both are kernel-checked. Neither forces a witness at an arbitrary remaining prime. We have no counterexample.
+**Neither proof nor counterexample.** The current approach uses [one marked solution at two inputs](research/Origins.md) and the [reverse transfer](research/Exchange.md). Earlier [norm](ESC/ElevenBranch.lean) and [parity](research/AllParity.md) reductions remain available.
+
+### Top-down proof obligations
+
+1. The standard problem and the strict version for $n>2$ reduce to the six [Mordell classes](ESC/InverseMordell.lean). At each such prime $p$, [Origins.conjecture_iff](ESC/Origins.lean) asks for a source at $p$ or a transfer from a smaller source. [Exchange.exact](ESC/Exchange.lean) replaces the first possibility by a second route from a smaller source. This latter equivalence holds at all primes $p\equiv1\bmod12$.
+2. For positive $u,n,D$ put $s=4Dun-1<p$, $g=\gcd(s,u+n)$, $R=s/g$. There is always an explicit solution at the smaller odd nonsquare $R$ with ordered factors $u,n$. The first route succeeds if $s\mid u+pn$.
+3. Otherwise require $4nD\mid p-1$, write $w=(p-1)/(4nD)$, and find $L\mid w+u$ and $A\mid L$ with $\gcd(L,w)=1$ and $s\mid u+nLA$. The same ordered factors yield a Type II solution at $N=LA$, then a Type I solution at $p$. Only $R$ must decrease. At $p=2521$, even the [least auxiliary input](research/reviews/Exchange.md) for $s=471$ is 3179. At $s=23$ it is 53.
+4. **Open.** Force one ordered pair at a prime of interest. The induction hypothesis at $R$ supplies no information about a prescribed pair. The [local product theorem](research/LocalProduct.md) on paper exhibits compatible units with independent choices at every prime that miss all seven polynomial families. This obstruction leaves open how to use the factorization of $p-1$ and $w+u$ at an ordinary prime.
+
+### Prior norm route
 
 The following [offset formulation](ESC/Frontier.lean) is still useful for comparing the new reductions.
 
@@ -44,7 +53,7 @@ satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t
 
 ## Strategy check
 
-The [December release review](research/OpenAIReview.md) led to the norm search. For this round the positive result is that prime factors invisible to the residue table can force solutions. [The cofactor limit](research/RootLimit.md) shifts attention to different moduli for the two roots and to the exceptional product identity. The [shared-divisor test](research/SharedHe.md) from the latest external Lean work produced only four fully shared possibilities on paper. The [inverse-sum estimate](research/InverseSum.md) limits small ordered searches among all primes. It does not estimate the fraction inside Core. The [large-radical obstruction](research/NormSwitch.md) assumes Schinzel H separately. None of these analytic or conditional statements enters the Lean reductions.
+The [second reading](research/OpenAIReview.md#shared-arithmetic-data) prompted the change of inputs. [Pasky's compression](research/LocalProduct.md) and [Dahan's formulas](research/reviews/Origins.md) are important prior work. The six parallel investigations and their separate reviews are [summarized in the queue](WORKQUEUE.md). We retired fixed menus, growing numerical ranges and a proof via the square class alone. [SplitPrime](research/SplitPrime.md) supplies a splitting prime unconditionally but also proves failure for the entire square class at 225289. The [two-modulus calculation](research/reviews/TwoModuliExtension.md) concerns initial progressions only. The [fixed-menu obstruction](research/FiniteEscape.md) assumes Schinzel H or, for the affine case, Dickson. These paper claims are separate from the Lean proof.
 
 A count of available factors is insufficient. [Every 127 indices](research/Avoid.md) supply at least 27 distinct large negative primes, but 87,015 of 218,987 eligible rows in the [sample](research/Encounter.md) already violate the prime cutoff. [A second cutoff](ESC/DualFactor.lean) limits when a factor $z=4h-1\mid K$ can itself give a dual Type II hit at $h$ under the unit-family exclusion. It requires $12z\le(t-1)(t-9)$, with equality possible under the local assumptions. The [prime improvement and sharpness](research/reviews/DualFactor.md) beyond the local Lean result are paper arguments.
 
@@ -116,9 +125,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,486 theorem declarations across 101 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,715 theorem declarations across 110 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,197 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,708 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes the structural results of Origins and Exchange. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 

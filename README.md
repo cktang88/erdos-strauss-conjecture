@@ -21,6 +21,10 @@ $$
 
 ## Current attack
 
+[One marked solution at a smaller nonsquare](research/Origins.md) can feed either of the two branches. The [exchange](research/Exchange.md) and [Lean equivalence](ESC/Exchange.lean) retain the order of the factors through the transfer. At $2521$ one choice of certificate forces an intermediate input above $2521$ and another goes below it. We need a rule guaranteeing a compatible choice at every remaining prime. The [product construction](research/LocalProduct.md) on paper explains a limitation of methods based solely on compatible local residues. It produces no ordinary counterexample.
+
+## Other exact approaches
+
 [Ordering two linked offsets](research/Leaves.md) gives a [Lean equivalence](ESC/Leaves.lean) with one open implication. For a prime that survives the initial filters and has neither a Type II nor a unit-family solution, look for $t\mid4da^2+1$ with $t^2\le4da^2$ and the stated character and size restrictions. If the first row $4da\mid p+t$ with $t\ge19$ always misses, the remaining task is to force $4da\mid pt+1$ for some admissible triple. The shorter offset satisfies $dt^2<p^2$.
 
 For the reciprocal row set $K=(pt+1)/4$. [Lean splits the open implication into classes 1 and 4 modulo 5](ESC/Frontier.lean). Remove [successes below 19](research/SmallRoot.md). The [remaining task](research/Encounter.md) is to force a divisor $D\mid K^2$ with $t^2<4D$, $D<K$ and $t\mid4D+1$ at some $t\equiv3\pmod4$, $19\le t$, $11t^2<p^2$, with $44(t+8)z^2<tp^2$ for every prime $z\mid K$.

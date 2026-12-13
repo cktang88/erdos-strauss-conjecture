@@ -24,3 +24,15 @@ For primes $p\equiv1\bmod12$, `Exchange.exact` proves the following test is equi
 * $4nD\mid p-1$. Write $w=(p-1)/(4nD)$. Some $L\mid w+u$, $A\mid L$ satisfy $\gcd(L,w)=1$ and $s\mid u+LAn$. Indeed $v=(u+LAn)/s$ recovers the auxiliary route.
 
 Ordinary induction on solvability loses the congruence and ordered factors. The [local obstruction](LocalProduct.md) also limits deductions from prescribed nonresidue signs. The open question is how the **ordinary integer** $w+u$ and its actual factorization can force one of these events.
+
+## What a change of ordered factors can buy
+
+Here is a paper consequence at the same offset. For a prime $p=4M+1$ write $j=nDu$, $s=4j-1$, $X=M+j$, $L=AB$ and $w+u=Lk$. Thus $X=nDLk$. The mark is equivalent to
+$$s\mid k+pnA.$$
+Indeed
+$$4nDk(u+nLA)=(s+1)k+(p+s)nA.$$
+Since $k\mid w+u$ and $p+s=4nD(w+u)$, a common prime of $k,s$ would divide $p$ and $s<p$. Hence $4nDk$ is a unit modulo $s$.
+
+Reduce $k/(nA)$ to $a/b$ by dividing both entries by $h=\gcd(k,nA)$. Then $s\mid a+pb$ and $X=DBh^2ab$. If $ab\mid M$, we get $ab\mid j$ and a direct seed with ordered pair $a,b$ and coefficient $j/(ab)$ by [normalization](../ESC/Origins.lean). Conversely, this same rational ratio can produce a direct label at this same $s$ only if $ab\mid j$, since every integral presentation is a common multiple of the reduced pair. Thus the precise test for direct reuse of this ratio is
+$$ab\mid\gcd(M,j).$$
+This does not exclude a different ratio giving the same residue. It explains why reducing a ratio alone cannot force a new hit. For the first example at $2521$ the reduced ratio is $4/3$ and $12\nmid6$. The example still has solutions.
