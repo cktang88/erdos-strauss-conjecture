@@ -1,0 +1,25 @@
+# Referee check of the frozen prime powers
+
+**Pass on paper, conditional on the cited standard results and classification.** I checked [PrimeSupply](../PrimeSupply.md) at SHA-256 prefix `c723957dae5b` against [GlobalMark](../GlobalMark.md), [Pasky's compressed count](https://github.com/pasky/erdos-straus/blob/5ac2b318075612a3163cf7a7c0529281619fdb9a/LOGIC_NONSQUARE_PROFILE.md#L17-L38) and [Kastoris, Table 1, equations (6) and (7), Lemmas 2.1 and 2.2](https://doi.org/10.5281/zenodo.24733277). Replaying [PrimeSupply.lean](../../ESC/PrimeSupply.lean) at `278de3b45317` gives only `propext`, `Classical.choice` and `Quot.sound` for both theorems. Lean verifies the elementary product bound. The progression, compression, counting and profinite construction are outside that check.
+
+## Uniformity
+
+The choices must be made in order. Fix $F$ and an absolute regularity constant for $H$. Then choose $Y$ large depending on $F$, then a sufficiently large $q$, then let $X$ grow for fixed progression data. The requirement of positive lower density permits all constants in the final prime count to depend on $F,q$. The regularity proof applies separately in each allowed residue class because $H$ is coprime to the entire progression modulus, including the fresh prime $b_0$.
+
+For the small-$f$ discard, the Brun–Titchmarsh estimate at the combined modulus is applicable for large $X$ since that modulus is at most a fixed factor times $\sqrt X$. A prescribed class modulo $q^e$ selects one out of $(q-1)/2$ base classes, then costs a further $q^{1-e}$. The bounded loss at fixed primes in $F$ is harmless. This step really does use the union of nonsquare classes. Fixing one class modulo $q$ at the outset would lose uniformity. Compression tolerates $\gcd(t,r)>1$. For even labels it retains $4t$ because $t$ is odd. The summed exponent at fixed $f$ is $0.81+1.81/10000=0.810181$. Thus the geometric sum for small $f$ has negative exponent and the $1/X$ part of the middle range costs at most $X^{-0.06829185+o(1)}$.
+
+## Frozen part larger than the counting interval
+
+Evaluating (7) at $p$ costs denominators dividing $r$ since the input is correct modulo $ft$. In I1, $f_{\rm aux}\mid4a^2d+1$ cancels the apparent extra denominator. In I3 the polynomial for $b$ has denominator dividing the full natural modulus. The Type II height is $O(p^2r^9)$ because only one coefficient is $pr^3$. For I2 and I3 the auxiliary factor is $4acd-p$, and for II3 the factor $(a+b)/c$ is at most $2r$ times the scaled product. These give the loose common modulus bound and hence $r<X^{0.001}$ and $f<X^7$ eventually.
+
+When $f>X^{1.15}$ a specified label determines at most one integer in the interval. This handles $t\le X^{0.97}$ by counting triples $f,t,r$ with a subpolynomial label cost. Above this cutoff $m>X^{2.12}$.
+
+* II2 and I1 have upper exponents at most $2.009$ and $2.006$ respectively. For the delicate I1 case, multiply the bound on $A'$ by $D'$ and use $B'D',C'D'\le B'C'D'\le pr^3$.
+* In the two-block families the residue 1 on the first retained block forces $t_1\mid m_2+1$. On the second block, Table 1 gives precisely $t_2\mid a+c$, $4c^2d+1$ or $4a^2d+1$, respectively. The smaller part of $t$ thus costs at most $X^{1/2}$, the other a divisor count. Factoring the known block into the parameters costs another subpolynomial factor.
+* In I4 the large-$c$ estimate for $ab$ has leading exponent at most $3+0.003-0.90=2.103$. In II1 absorb $2ra/c$ into $4ab$ using $b\ge1$. For small $c$, even when the parts of $t$ in $a,b$ share primes, the unknown part divides the known entry plus $c$ because $t\mid a+b+c$. The total exponent $0.951$ leaves room for all the divisor losses.
+
+## Tail and scope
+
+After the discard, the only retained labels with $f>r^{10000}$ have $f\le Y$. Their active places are all below the least nonresidue, and all other required residues are 1 modulo the corresponding powers of $H$. Square obstruction removes them. For $f\le r^{10000}$ the number of possible $f$ and each $\tau(f)$ are polylogarithmic uniformly in the single additional prime $q$. Splitting off the principal 4 first allows the moment proof with the factor $tf$. Frozen primes have no remaining random exponents in $r$. The large-prime distortion bound therefore transfers unchanged. For $Y$-smooth $r$ any possible hit has $q\mid f$ and hence $r\ge q^{1/10000}$. The dyadic Rankin tail tends to zero with $Y$ fixed. Compactness applies before replacing the temporary unit at $p$. Any primitive cylinder affected by that replacement requires a unit at $p$ and so cannot newly hit.
+
+For the one-copy consequence, $a=E/C$ divides $C$ and $a^2d=qE$. The coprimality restriction permits exactly the two-block CRT interpretation. A modulus containing $p$ could not introduce a nonprimitive hit here. If $p\mid s$ the second divisibility forces $p\mid qE$, contradicting coprimality, and if $p\mid4qC$ the first forces $p\mid s$. The theorem leaves the ordinary integer $p$ solvable and gives no obstruction to reasoning that needs ordinary sizes or the factorization at unprescribed places.

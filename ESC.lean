@@ -100,3 +100,9 @@ public import ESC.UniqueMark
 public import ESC.Hinge
 public import ESC.ResidualMark
 public import ESC.SquareRow
+public import ESC.FreeRow
+public import ESC.ReflectMark
+public import ESC.WordMove
+public import ESC.JointRow
+public import ESC.PrimeSupply
+public import ESC.CarryPrime

@@ -133,6 +133,20 @@ if [[ ${1:-} == --replay ]]; then
     ESC.ResidualMark.of_via ESC.ResidualMark.exact ESC.ResidualMark.conjecture_iff \
     ESC.SquareRow.direct ESC.SquareRow.reflected ESC.SquareRow.Base.square \
     ESC.SquareRow.Hit.sol ESC.SquareRow.exact ESC.SquareRow.conjecture_iff \
+    ESC.FreeRow.no_one ESC.FreeRow.singular_linear ESC.FreeRow.singular_square \
+    ESC.FreeRow.regular_linear ESC.FreeRow.solve ESC.FreeRow.one_copy \
+    ESC.FreeRow.At.sol ESC.FreeRow.diagonal ESC.FreeRow.of_tight \
+    ESC.FreeRow.exact ESC.FreeRow.conjecture_iff ESC.ReflectMark.Pair.involutive \
+    ESC.ReflectMark.Pair.short ESC.ReflectMark.Pair.one ESC.ReflectMark.Pair.two \
+    ESC.ReflectMark.reflected_iff ESC.ReflectMark.short_iff ESC.ReflectMark.either_iff \
+    ESC.ReflectMark.offset_iff ESC.ReflectMark.Reflected.solve ESC.ReflectMark.Pair.div_injective \
+    ESC.ReflectMark.reciprocal_iff ESC.ReflectMark.supply ESC.ReflectMark.exact \
+    ESC.ReflectMark.conjecture_iff ESC.WordMove.row ESC.WordMove.supply \
+    ESC.WordMove.force ESC.JointRow.windows ESC.JointRow.reflected_of_miss \
+    ESC.JointRow.force ESC.JointRow.direct_square ESC.JointRow.reflected_factor \
+    ESC.JointRow.rescue ESC.JointRow.example59 ESC.PrimeSupply.largest \
+    ESC.PrimeSupply.height ESC.CarryPrime.transport ESC.CarryPrime.cost \
+    ESC.CarryPrime.excluded ESC.CarryPrime.neither ESC.CarryPrime.control \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
