@@ -27,6 +27,12 @@ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
 $$
 Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
 
+### A product and a quotient with the same target
+
+[NegativeOffset.conjecture_iff](ESC/NegativeOffset.lean) reduces the remaining implication to finding $p+t=4K$, $(t/p)=-1$ and two divisors $x,y$ of $K$ with $(x/p)=(y/p)=1$ and $t\mid x+py$. The offset can exceed $p$. In [the same set of residues](research/NegativeOffset.md) the Type II exclusion rules out a product equal to $-p$, while the goal asks for a quotient equal to $-p$. A comparison at two primes explains why a tensor that forgets the output labels cannot decide this.
+
+The [moving-offset theorem](research/MovingOffset.md) explains why allowing two copies of each prime factor can change a miss to full coverage for almost all primes in a specified family. [Lean checks](ESC/Ternary.lean) the finite count and completion. The analytic transfer is on paper. This theorem leaves the pointwise gap open.
+
 ### Forcing a divisor by choosing a prime factor
 
 [ReservePrime.conjecture_iff](ESC/ReservePrime.lean) gives an exact alternative. For the remaining primes, choose coprime $0<u<p$, $k>0$ with $(k/p)=1$ and find a prime nonresidue $r$ and a divisor $t$ satisfying $tr\mid kp+u$ and $4uk\mid t+p$, subject to the [two exclusions](research/ReservePrime.md). The offset $t$ may be larger than $p$. Uniform existence is open.

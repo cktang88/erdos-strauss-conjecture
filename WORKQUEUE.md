@@ -1,25 +1,31 @@
 # Ranked work queue
 
-Updated December 13, 2026, Chicago. [State](STATE.md) · [Exact implication](ESC/ReservePrime.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 13, 2026, Chicago. [State](STATE.md) · [Exact implication](ESC/NegativeOffset.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
 ## Strategy assessment
 
 **Open.** At a Mordell prime $p=4M+1$, assume [QuickII](research/Remaining.md) fails. The exact remaining implication is to supply some prime nonresidue $q$, $p+s=4qW$, $0<s<p$ and $r\mid W^2$ with $s\mid4qr+1$. This follows from [ReflectMark](ESC/ReflectMark.lean) because the direct alternative implies QuickII. Equivalently use the [remainder pair](research/RemainderPair.md) or [scaled identity](research/DyadicSupport.md).
 
-**Priority change.** [ReservePrime.conjecture_iff](ESC/ReservePrime.lean) gives a second exact goal. For the remaining primes choose $0<u<p$, $k>0$, $(u,k)=1$, $\chi(k)=1$, where $\chi(x)=(x/p)$. Put $F=kp+u$ and $N=4uk$. We need a prime $r$ of negative character and a divisor $t$ with
-$$tr\mid F,\qquad N\mid t+p,\qquad N\nmid p-1,\qquad N\nmid p(k-1)+u.$$
-The offset can exceed $p$. The unresolved question is how to produce factors with the prescribed residues. [Derivation and scope](research/ReservePrime.md).
+**Priority change after six independent investigations.** [NegativeOffset.conjecture_iff](ESC/NegativeOffset.lean) lets us choose a negative offset. Put $\chi(a)=(a/p)$, $p+t=4K$, $\chi(t)=-1$, $c=-p\bmod t$ and
+$$A_t=\{2d\bmod t:d\mid K,\ \chi(d)=1\}.$$
+The [two operations](research/NegativeOffset.md) give the same target. Products in $A_t A_t$ must miss $c$ under full QuickII failure. Prove that **some** such $t$ has $b\in A_t\setminus A_t^{-1}$ with $cb\in A_t$. This is an exact remaining question. No prime satisfying full QuickII failure is known to this project. No proof supplies that $b$ yet.
 
 ## Ranked next assignments
 
 | Rank | Goal | First mathematical test and stopping rule |
 |---|---|---|
-| 1 | Use full Type II failure when all prime factors have positive character. | For $p\equiv9,25\bmod56$ with $27\mid F$ at $F=14p+1$ or $p+14$, [Reserve56](ESC/Reserve56.lean) solves the other case. Turn the [primitive quadratic representation](research/ReservePrime.md#the-remaining-case-as-a-quadratic-form) into a divisor of a **different** row. For odd $v_3(F)$ use [both representations](research/ReservePrime.md#a-second-primitive-representation-at-odd-valuation). Intersect with the [eight shifts](research/SeedExclusion.md#support-lost-to-the-small-shifts) and test the two factors of $p-y^2$ for the first representation. A square root modulo $F$ alone restates the miss. |
-| 2 | Force a proper factor when $\chi(u)=-1$. | Here $F$ has a negative prime automatically. Construct $u$ from a negative factor of a norm and choose $k$ so a known divisor $L$ of the odd part is available. Test the [whole remaining cofactor](research/ReservePrime.md#what-would-actually-force-a-factor) first. If that fails, prove a proper prime factor avoids the surviving classes. |
-| 3 | Combine both allocations and both sign classes for varying $u,k$. | [ReserveCover.force](ESC/ReserveCover.lean) needs actual distinct divisor residues. For $\chi(u)=1$ try the [two character classes](research/reviews/ReserveCover.md#an-exact-second-test-at-a-fixed-pair) on a shared pair of negative primes, retaining multiplicities. Use the $4561$ control to detect losses. Require a supply argument even for $p\equiv1\bmod56$, where the two target classes coincide. |
-| 4 | Construct both factors needed to repair a trial at 5 or 6. | Use [NormOrientation](ESC/NormOrientation.lean) with prime $r=4q+1$ dividing $p^2-v$, the sign and class tests in [SeedCharacter](research/SeedCharacter.md), and a short divisor of $p^2+4qv$ congruent to $-p\bmod4q$. Powers of $r$ alone preserve residue 1. Try a resultant supplying the other factor before choosing $q$. |
-| 5 | Keep an independent construction. | Seek a [remainder pair](research/RemainderPair.md) using the two primitive forms at five in [GapStrategy](research/GapStrategy.md). Compute the two Euclidean quotients first and prove the required divisibility by $4c$. Reject a construction that starts by fixing the solution's two indices. |
-| 6 | Recheck new work against the missing implication. | Track revisions in the [source log](research/Literature.md) and [December 12 assessment](research/December12Components.md). For a new tensor, orbit or distribution input identify the factor or simultaneous pair of rows it guarantees. Switch direction if the output is only a larger range, an average, or another equivalent formulation without leverage. |
+| 1 | Force a quotient using a common integer divisor across offsets. | Keep $b=2y$, $\chi(y)=1$ fixed. The available rows are $t_j=4yj-p>0$ with $\chi(j)=-1$. Require $x\mid yj$, $\chi(x)=1$, $t_j\mid x+4y^2j$. Compare the exclusions $t_j\nmid4yz-1$ for every positive-character $z\mid yj$ on any candidate with $b^{-1}$ absent. Seek a contradiction across several $j$ using the same $y$. Reject any proof that assumes $y$ belongs to a solution or prescribes a short offset after orientation. |
+| 2 | Test the arithmetic tensors with the target fixed. | Retain both matrices $[ab=c]$ and $[a=cb]$ on $A_t$. Try a shared input at $t_j,t_k$ and require a nonzero quotient entry from the vanishing of product entries. Validate against [26209 and 42169](research/NegativeOffset.md#what-a-tensor-of-divisor-products-forgets). A calculation unchanged by the exhibited permutation cannot suffice at a single row. |
+| 3 | Extract actual small primes from the common factor $d$. | In the orientation proof $d$ is negative and below $p/2$ on both sides. Try constructing a negative prime of $K$ before the row, preserving both possibilities for the common factor of $x,y$. At 2521 that common factor is 29. At 4561 the oriented offset itself is prime above $p$. |
+| 4 | Keep the [linear factor approach](research/ReservePrime.md) independent. | At $F=kp+u$, $M=4uk$, use $\chi(u)=-1$ to force a negative prime and test a proper split of the cofactor. Check the [sparse sign obstruction](research/SparseSigns.md) before fixing small pairs. Its last step assumes Dickson. |
+| 5 | Use two genuinely independent quadratic representations or nonrational input. | [QuadraticMenus](research/QuadraticMenus.md) obstructs finite rational formulas for all four entries from a single pair, including affine changes of that pair. Require a new factor or a gcd whose size and orientation follow from the two representations. |
+| 6 | Check new mathematical work for a pointwise ingredient. | Revisit [the primary sources](research/Literature.md) for a theorem producing a marked residue or a dependency between distinct rows for a fixed input. Require a statement with matching quantifiers and inspect its actual Lean dependencies. |
+
+## Decisions from the restart
+
+* [Six investigations and independent reviews](research/reviews/Rethink.md) retire the fixed radicands, the proposed integer-scale prime induction and the unmarked product tensor as universal strategies. These examples all have solutions.
+* [Two copies versus one](research/MovingOffset.md) proves a prescribed-offset separation on paper with a [checked collision estimate](ESC/Ternary.lean). Full coverage also forces Type II. An improved average could leave every hypothetical prime in the remaining case untouched. Resume only if the method distinguishes the quotient from the product **at the same target**.
+* Universal rational assignments from the primitive pair are no longer the top task. The lower bound in [QuadraticMenus](research/QuadraticMenus.md) gives a large actual family defeating every fixed menu under the stated unit-square restriction. It does not impose failure of all Type II searches.
 
 ## Reassessment after the seed tests
 
