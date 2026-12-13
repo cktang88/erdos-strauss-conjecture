@@ -52,3 +52,5 @@ public import ESC.Unitary
 public import ESC.Avoid
 public import ESC.SmallRoot
 public import ESC.Mixing
+public import ESC.Encounter
+public import ESC.PrimeBound

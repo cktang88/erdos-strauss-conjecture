@@ -35,6 +35,10 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Mixing.score_iff ESC.Mixing.target ESC.Mixing.solve \
     ESC.Mixing.of_divisor ESC.Mixing.defect ESC.Mixing.of_defect \
     ESC.Mixing.example_534601 \
+    ESC.Encounter.of_divisor ESC.Encounter.Found.opposite ESC.Encounter.sizes \
+    ESC.Encounter.of_hit ESC.Encounter.exact ESC.Encounter.need \
+    ESC.Encounter.conjecture_iff ESC.PrimeBound.multiplier ESC.PrimeBound.small \
+    ESC.PrimeBound.cofactor ESC.PrimeBound.need_iff ESC.PrimeBound.conjecture_iff \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

@@ -13,6 +13,18 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+#print axioms ESC.Encounter.of_divisor
+#print axioms ESC.Encounter.Found.opposite
+#print axioms ESC.Encounter.sizes
+#print axioms ESC.Encounter.of_hit
+#print axioms ESC.Encounter.exact
+#print axioms ESC.Encounter.need
+#print axioms ESC.Encounter.conjecture_iff
+#print axioms ESC.PrimeBound.multiplier
+#print axioms ESC.PrimeBound.small
+#print axioms ESC.PrimeBound.cofactor
+#print axioms ESC.PrimeBound.need_iff
+#print axioms ESC.PrimeBound.conjecture_iff
 #print axioms ESC.Avoid.escape
 #print axioms ESC.Avoid.fresh
 #print axioms ESC.Avoid.large
