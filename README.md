@@ -21,6 +21,14 @@ $$
 
 ## Current attack
 
+At each Mordell prime where both Type II tests fail, write $p=F_a a+r_a$ with $0\le r_a<a$ for each positive index $a$. [Lean proves](ESC/RemainderPair.lean) that the remaining task is exactly to find $a,b$ with
+$$
+c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1.
+$$
+Putting $d=(F_a+F_b+1)/(4c)$ gives the three denominators $dca,dcb,pdab$. See the [proof and failed shortcut](research/RemainderPair.md). The [larger-numerator criterion](research/Numerator.md) gives another way to close this gap by finding a prime nonresidue $q$ for which $4q/p$ is a sum of three positive unit fractions.
+
+### Earlier transfer approach
+
 [One marked solution at a smaller nonsquare](research/Origins.md) can feed either of the two branches. The [exchange](research/Exchange.md) and [Lean equivalence](ESC/Exchange.lean) retain the order of the factors through the transfer. At $2521$ one choice of certificate forces an intermediate input above $2521$ and another goes below it. We need a rule guaranteeing a compatible choice at every remaining prime. The [product construction](research/LocalProduct.md) on paper explains a limitation of methods based solely on compatible local residues. It produces no ordinary counterexample.
 
 ## Other exact approaches
@@ -50,6 +58,7 @@ The [inverse test](research/Inverse.md) gives a second exact formulation. At eac
 | [Completion](research/Completion.md) and [attack tree](ESC/AttackTree.lean) | A terminating decision procedure per prime. A residual prime returning `false` would disprove the conjecture. |
 | [Type II](research/TwoShift.md) and [Type I](research/Windows.md) | Exact divisor tests with adjustable limits. The index bounds exclude the cost of factoring. |
 | [Linear exchange](research/Linear.md) and [short pair](research/Pointwise.md) | A proof of the remaining implication would complete the conjecture. |
+| [Remainder pair](research/RemainderPair.md) and [numerator](research/Numerator.md) | Two constructive equivalents after Type II exclusion. |
 | [Claim audit](research/reviews/Claims.md) | The linked Auro Zera Lean result uses an extra axiom. The script fails at $165199609$, where Lean verifies a valid triple. |
 
 ## Reproduce
@@ -63,6 +72,7 @@ scripts/check.sh --replay
 python3 scripts/decide_prime.py --check 1201 729242089
 python3 scripts/inverse_probe.py --check --table --bound 100000000
 python3 scripts/probe.py
+python3 scripts/least_supplier.py
 python3 scripts/large_g.py
 python3 scripts/rank_probe.py 166184929 102298249
 python3 scripts/rotation.py

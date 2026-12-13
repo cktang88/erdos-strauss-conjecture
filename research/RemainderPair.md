@@ -58,6 +58,20 @@ for xyz in triples(p, 4):
 
 The equivalence retains the full Type I existence problem. Only a proof that the required two indices occur together would close this route.
 
+## A shared intermediate fraction
+
+There is a useful necessary condition on paper for primitive matches. Let $L=r_a$, $R=b-r_b$, so $aR-bL=c$. By the [normalization argument](reviews/RemainderPair.md) take $\gcd(a,b)=1$ and $m=(a+b)/c$. Then $h=(L+R)/c$ is an integer. Indeed
+$$
+a(L+R)=bL+aL+c=c(mL+1)
+$$
+and $\gcd(a,c)=1$ since $c\mid a+b$. Thus
+$$
+ah-mL=1,\qquad mR-bh=1,\qquad \frac{L}{a}<\frac{h}{m}<\frac{R}{b}.
+$$
+Even when the original determinant exceeds one, each half has determinant one. At $(p,c,a,b)=(2521,2,7,159)$ this gives $1/7<12/83<23/159$. The intermediate fraction need not itself occur among the two required remainders at $m$. Here $2521\bmod83=31$.
+
+A construction can therefore start with a reduced $h/m$ and search on its two sides, taking $a,b$ in opposite inverse classes modulo $m$. The two unit determinants require $a\mid pm+1$ and $b\mid pm+1$. Choose them coprime and retain $4ab\mid pm+1$, allowing for the extra factor of 4 if one divisor is even. Conversely this product condition and $m\mid a+b$ already give a solution with $c=(a+b)/m$ and $d=(pm+1)/(4ab)$. The ordering argument alone does not supply these divisors. This connects the ordering problem to the [reciprocal factor test](Unitary.md).
+
 ## Test against the external hard list
 
 I checked the [pinned Pasky list](https://github.com/pasky/erdos-straus/blob/5ac2b318075612a3163cf7a7c0529281619fdb9a/data/z53/hcshifts/hard_primes_list.txt). Its 161 prime entries in the six classes all have a match with $a\le14$, $c\in\{1,2\}$. Only 2521 needs the second determinant in this test. The list was selected for a different question.

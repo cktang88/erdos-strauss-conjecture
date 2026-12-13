@@ -4,17 +4,23 @@
 
 ## Current result
 
-**Neither proof nor counterexample.** The [common square row](research/SquareRow.md) and [residual mark](research/ResidualMark.md) give two equivalent Lean targets. The latest work identifies exactly which factors an existence proof must supply. It does not prove that they can always be supplied.
+**Neither proof nor counterexample.** The latest Lean reduction [RemainderPair.conjecture_iff](ESC/RemainderPair.lean) leaves one implication involving two Euclidean divisions. [Numerator.conjecture_iff](ESC/Numerator.lean) identifies the same gap as the existence of a larger representable numerator. A constructive proof of either implication would suffice.
 
 ### Top-down proof obligations
 
-1. The ordinary problem and the strict version for $n>2$ reduce to the six [Mordell classes](ESC/InverseMordell.lean). Write $p=4M+1$ for a prime in those classes.
-2. **Open existence step.** [SquareRow.conjecture_iff](ESC/SquareRow.lean) asks for a quadratic nonresidue prime $q$ modulo $p$ and $W,r>0$ with $s=4qW-p>0$, $r\mid W^2$, and
-   $$ (s<p\ \land\ s\mid4q^2r+p)\qquad\text{or}\qquad s\mid4q^2r+1. $$
-   The same $W$ and the same divisors can be tested against both targets. The reflected alternative allows long labels.
-3. **Checked consequences.** A hit gives a solution. Conversely the direct and reflected constructions put a negative prime square in the divisor $\rho=q^2r$ by orienting the factors. Since $q\nmid M$, this square survives in $T_M(\rho)=\rho/\gcd(\rho,M^2)$. On a short Type I mark this is the [least attainable auxiliary input](research/Minimum.md).
-4. **Equivalent short target.** [ResidualMark.conjecture_iff](ESC/ResidualMark.lean) excludes any [incoming solution](research/Origins.md) and any divisor $A\mid pm+1$ with $m\equiv3\bmod4$, $m\mid A+2$ and $J(A,p)=-1$. [Hinge.exact](ESC/Hinge.lean) proves that the latter test captures exactly the reciprocal pairs with an entry 1 or 2. Now seek $1\le j\le M$ with $\rho\mid(M+j)^2$, $\rho\nmid2(M+j)$, $4j-1\mid4\rho+1$. Each successful $\rho$ has [exactly one label](research/UniqueMark.md) and $J(T_M(\rho),p)=-1$. Shortening can lose the required negative prime square, so keep these two targets separate.
-5. **Test first.** At 2521 only $17,29,43,47,53,163$ can supply the negative prime square across the two branches. The least nonresidue 11 can supply one copy, as it also can at 3361. [The one-copy calculation](research/SquareRow.md#removing-one-copy-on-paper) leads to divisors of $p+4qE$ or $p^2+4qE$ with a simultaneous restriction from $E\mid W^2$. Prove a supply mechanism for the ordinary integer or disprove the proposed fixed-prime strengthening. The complete theorem lets $q$ vary.
+1. Reduce to primes $p=4M+1$ with residue $1,121,169,289,361,529$ modulo 840 by the [Mordell reduction](ESC/InverseMordell.lean). This covers the ordinary conjecture and the strict variant for $n>2$.
+2. Discharge [QuickII](research/Remaining.md). For $0<3i^2\le M$ check $4i-1\mid p+4r$ at $r\mid i^2$, or $4i-1\mid M+i+r$ at $r\mid(M+i)^2$. These two searches detect all Type II solutions here. Assume both fail at every index. No example of this premise is known to this project.
+3. **Open.** Write $p=F_a a+r_a$ with $0\le r_a<a$, and similarly at $b$. Force a pair of positive integers with
+   $$ c=ab-r_a b-r_b a>0,\qquad 4c\mid F_a+F_b+1 . $$
+   [The checked proof](research/RemainderPair.md) sets $d=(F_a+F_b+1)/(4c)$ and gives denominators $dca,dcb,pdab$. Conversely a solution under step 2 supplies **TightI**, where the quotient and remainder equations force exactly this $c$. This converse assumes a solution. In a proof of existence the two indices must be supplied independently.
+4. **Alternative construction.** Under the same exclusion it is equivalent to supply a prime $q\ge11$, $J(q,p)=-1$, for which $4q/p$ is a sum of three positive unit fractions. For any $A$ coprime to $p$ the [checked criterion](research/Numerator.md) for $A/p$ is $p+s=AW$, $D\mid W^2$, $s\mid p^2+AD$. One may even require $p\mid W$. The [unrestricted row theorem](ESC/FreeRow.lean) permits $q=p$ in the divisor test at $A=4q$, where it recovers step 2. The interpretation as a sum for $4q/p$ requires $q\ne p$.
+5. **Alternative short construction.** [ReflectMark.conjecture_iff](research/ReflectMark.md) combines both branches in a short row $p+s=4qW$, $0<s<p$, for a prime $q$ of negative character. Seek $r\mid W^2$ with $s\mid4q^2r+p$ or $s\mid4qr+1$. The chosen prime may change during shortening. [JointRow](research/JointRow.md) gives a sufficient condition using factors of $W$ and the orders of their residues. The uniform supply of such factors is open.
+
+### Decisions from the latest tests
+
+* The [remainder experiment](research/RemainderPair.md) disproves choosing $a\le14,c\le2$ at all Mordell primes. It worked on every relevant entry of the pinned external list and failed at $991201$. At $2521$ even unbounded indices fail for $c=1$. Both examples have Type II solutions.
+* [Least-prime certificates](research/LeastSupplier.md) rule out fixing either exponent alone without the exclusion. At $196081$ the least nonresidue 11 needs two copies, while at $2521$ it needs one. The combined least-prime rule and the [first two larger numerators](research/Numerator.md) remain unproved.
+* [WordMove](research/WordMove.md) forces a solution on a family with seven specified factors. [CarryPrime](research/CarryPrime.md) excludes keeping the entire initial prime in the label. [PrimeSupply](research/PrimeSupply.md) gives a reviewed paper obstruction even with specified prime-power data. Prioritize a construction that uses the actual divisions of the same integer $p$.
 
 ### Ordered transfer underlying the short target
 
@@ -88,6 +94,9 @@ $$
 
 | File | What it establishes |
 |---|---|
+| [RemainderPair](ESC/RemainderPair.lean) and [Numerator](ESC/Numerator.lean) | Equivalent remaining implications after Type II failure. Both have explicit decoders. |
+| [FreeRow](ESC/FreeRow.lean) and [ReflectMark](ESC/ReflectMark.lean) | Singular labels, the diagonal and the exact criterion for preserving a prime under reflection. |
+| [WordMove](ESC/WordMove.lean), [JointRow](ESC/JointRow.lean), [CarryPrime](ESC/CarryPrime.lean), [PrimeSupply](ESC/PrimeSupply.lean) | Two sufficient conditions, an exclusion and the finite height lemmas for a paper obstruction. |
 | [Statement](ESC/Statement.lean) and [Equivalence](ESC/Equivalence.lean) | The rational conjecture reduces to primes and is equivalent to the strict-denominator problem for $n>2$. |
 | [Mordell](ESC/Mordell.lean), [Eleven](ESC/Eleven.lean), [Fifteen](ESC/Fifteen.lean) | Exact tests through offset 16. Outside the all-square case at 11 there are exactly two exceptional prime factors. At a Mordell prime, any success at 15 gives both types. |
 | [Completion](ESC/Completion.lean), [Search](ESC/Search.lean), [AttackTree](ESC/AttackTree.lean) | Pointwise finite decision and exact divisor criteria. For $p=4M+1$ the progression search has at most $3M(\lfloor\log_2 M\rfloor+2)$ slots. |
@@ -141,9 +150,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,983 theorem declarations across 120 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **3,178 theorem declarations across 128 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,997 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes Origins and Exchange, the minimum and uniqueness theorems, and both new top-down equivalences. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **77,224 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes the new equivalences in FreeRow, ReflectMark, Numerator and RemainderPair, together with the sufficient conditions and exclusions from this round. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 
