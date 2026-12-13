@@ -44,6 +44,12 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Tensor.counts ESC.Tensor.scores ESC.Fiber.score_iff \
     ESC.Fiber.overlap ESC.Fiber.capacity ESC.Fiber.solve \
     ESC.Fiber.example_1201 \
+    ESC.LogScore.distinct ESC.LogScore.recover ESC.LogScore.nonempty \
+    ESC.LogScore.found ESC.LogScore.exact ESC.ThreeLift.digit \
+    ESC.ThreeLift.Chain.multiple ESC.ThreeLift.Chain.lift ESC.ThreeLift.Chain.solve \
+    ESC.ThreeLift.rigid ESC.ThreeLift.example_840841 \
+    ESC.DualFactor.ratio ESC.DualFactor.size ESC.DualFactor.cutoff \
+    ESC.DualFactor.core_cutoff ESC.DualFactor.equality \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
@@ -71,6 +77,11 @@ if [[ ${1:-} == --replay ]]; then
     ESC.conjecture_iff_windows ESC.sol_iff_windows ESC.least_fails_2689 ESC.conjecture_iff_missing ESC.conjecture_iff_remaining ESC.conjecture_iff_coverage \
     ESC.problem242_iff_coverage ESC.disproof_iff_residual_failure \
     ESC.conjecture_iff_sieveCoverage ESC.conjecture_iff_dualCoverage > "$tmp/proofs.jsonl"
-  lake env leanchecker --from-export "$tmp/proofs.jsonl"
-  lake env nanoda_bin scripts/nanoda.json < "$tmp/proofs.jsonl"
+  # The two checkers read the completed export independently.
+  lake env leanchecker --from-export "$tmp/proofs.jsonl" &
+  kernel_pid=$!
+  nanoda_status=0
+  lake env nanoda_bin scripts/nanoda.json < "$tmp/proofs.jsonl" || nanoda_status=$?
+  wait "$kernel_pid"
+  if (( nanoda_status != 0 )); then exit "$nanoda_status"; fi
 fi

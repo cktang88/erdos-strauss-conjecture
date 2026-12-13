@@ -56,3 +56,6 @@ public import ESC.Encounter
 public import ESC.PrimeBound
 public import ESC.Tensor
 public import ESC.Fiber
+public import ESC.LogScore
+public import ESC.ThreeLift
+public import ESC.DualFactor

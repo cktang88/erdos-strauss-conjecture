@@ -1,5 +1,7 @@
 import ESC
 import Lean
+import Mathlib.FieldTheory.AlgebraicClosure
+import Mathlib.Analysis.Complex.Basic
 
 /-! A standalone audit. This file adds no declarations to the library. -/
 open Lean
@@ -13,6 +15,31 @@ example : ESC.Problem242 ↔
     ∀ n : ℕ, 2 < n → ∃ x y z : ℕ, 1 ≤ x ∧ x < y ∧ y < z ∧
       (4 / n : ℚ) = 1 / x + 1 / y + 1 / z := Iff.rfl
 
+-- Specialize openai/math's ComplexLogarithms target to the local hypothesis.
+-- This checks the implication without importing the external proof.
+example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat.Primes =>
+    Option.elim i (Real.pi : ℂ) (fun p => ↑(Real.log (p.val : ℝ))))) :
+    ESC.LogScore.PrimeLogs := by
+  have hs := h.comp (some : Nat.Primes → Option Nat.Primes) (Option.some_injective _)
+  apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
+  exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
+
+#print axioms ESC.DualFactor.ratio
+#print axioms ESC.DualFactor.size
+#print axioms ESC.DualFactor.cutoff
+#print axioms ESC.DualFactor.core_cutoff
+#print axioms ESC.DualFactor.equality
+#print axioms ESC.LogScore.distinct
+#print axioms ESC.LogScore.recover
+#print axioms ESC.LogScore.nonempty
+#print axioms ESC.LogScore.found
+#print axioms ESC.LogScore.exact
+#print axioms ESC.ThreeLift.digit
+#print axioms ESC.ThreeLift.Chain.multiple
+#print axioms ESC.ThreeLift.Chain.lift
+#print axioms ESC.ThreeLift.Chain.solve
+#print axioms ESC.ThreeLift.rigid
+#print axioms ESC.ThreeLift.example_840841
 #print axioms ESC.Tensor.rows
 #print axioms ESC.Tensor.left_divisors
 #print axioms ESC.Tensor.right_divisors
