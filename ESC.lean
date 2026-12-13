@@ -108,6 +108,8 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.TwoResidues
+public import ESC.NormRotation
 public import ESC.PointwiseStrategy
 public import ESC.GapStrategy
 public import ESC.FullExclusion
