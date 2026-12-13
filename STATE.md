@@ -4,9 +4,19 @@
 
 ## Current result
 
-**Neither proof nor counterexample.** The current approach uses [one marked solution at two inputs](research/Origins.md) and the [reverse transfer](research/Exchange.md). Earlier [norm](ESC/ElevenBranch.lean) and [parity](research/AllParity.md) reductions remain available.
+**Neither proof nor counterexample.** The [common square row](research/SquareRow.md) and [residual mark](research/ResidualMark.md) give two equivalent Lean targets. The latest work identifies exactly which factors an existence proof must supply. It does not prove that they can always be supplied.
 
 ### Top-down proof obligations
+
+1. The ordinary problem and the strict version for $n>2$ reduce to the six [Mordell classes](ESC/InverseMordell.lean). Write $p=4M+1$ for a prime in those classes.
+2. **Open existence step.** [SquareRow.conjecture_iff](ESC/SquareRow.lean) asks for a quadratic nonresidue prime $q$ modulo $p$ and $W,r>0$ with $s=4qW-p>0$, $r\mid W^2$, and
+   $$ (s<p\ \land\ s\mid4q^2r+p)\qquad\text{or}\qquad s\mid4q^2r+1. $$
+   The same $W$ and the same divisors can be tested against both targets. The reflected alternative allows long labels.
+3. **Checked consequences.** A hit gives a solution. Conversely the direct and reflected constructions put a negative prime square in the divisor $\rho=q^2r$ by orienting the factors. Since $q\nmid M$, this square survives in $T_M(\rho)=\rho/\gcd(\rho,M^2)$. On a short Type I mark this is the [least attainable auxiliary input](research/Minimum.md).
+4. **Equivalent short target.** [ResidualMark.conjecture_iff](ESC/ResidualMark.lean) excludes any [incoming solution](research/Origins.md) and any divisor $A\mid pm+1$ with $m\equiv3\bmod4$, $m\mid A+2$ and $J(A,p)=-1$. [Hinge.exact](ESC/Hinge.lean) proves that the latter test captures exactly the reciprocal pairs with an entry 1 or 2. Now seek $1\le j\le M$ with $\rho\mid(M+j)^2$, $\rho\nmid2(M+j)$, $4j-1\mid4\rho+1$. Each successful $\rho$ has [exactly one label](research/UniqueMark.md) and $J(T_M(\rho),p)=-1$. Shortening can lose the required negative prime square, so keep these two targets separate.
+5. **Test first.** At 2521 only $17,29,43,47,53,163$ can supply the negative prime square across the two branches. The least nonresidue 11 can supply one copy, as it also can at 3361. [The one-copy calculation](research/SquareRow.md#removing-one-copy-on-paper) leads to divisors of $p+4qE$ or $p^2+4qE$ with a simultaneous restriction from $E\mid W^2$. Prove a supply mechanism for the ordinary integer or disprove the proposed fixed-prime strengthening. The complete theorem lets $q$ vary.
+
+### Ordered transfer underlying the short target
 
 1. The standard problem and the strict version for $n>2$ reduce to the six [Mordell classes](ESC/InverseMordell.lean). At each such prime $p$, [Origins.conjecture_iff](ESC/Origins.lean) asks for a source at $p$ or a transfer from a smaller source. [Exchange.exact](ESC/Exchange.lean) replaces the first possibility by a second route from a smaller source. This latter equivalence holds at all primes $p\equiv1\bmod12$.
 2. For positive $u,n,D$ put $s=4Dun-1<p$, $g=\gcd(s,u+n)$, $R=s/g$. There is always an explicit solution at the smaller odd nonsquare $R$ with ordered factors $u,n$. The first route succeeds if $s\mid u+pn$.
@@ -52,6 +62,10 @@ $$
 satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t\}$ and $11a\le g$. **The open step is to force at least one event at an arbitrary prime.** The pair exists for every eligible $g$. Its existence says nothing about divisibility. The [derivation](research/Inverse.md) gives explicit denominators.
 
 ## Strategy check
+
+[GlobalMark](research/GlobalMark.md) gives a reviewed paper construction of a profinite input matching every quadratic character of an ordinary prime and the prime-power divisibilities of its predecessor, yet missing every primitive polynomial family. Lean verifies the finite second-moment steps only. The prime itself can be solvable. This rules out treating the compatible residues alone as sufficient. The actual factorizations of the linear rows remain available.
+
+[Move](research/Move.md), [Reuse](research/Reuse.md) and [DoubleSign](research/DoubleSign.md) rule out simple ways to repair a failed mark while retaining a fixed prime, bounded replacement factors or just two signs. [ParityMove](research/ParityMove.md) proves a positive transfer from full coverage by a shared norm divisor, with that coverage still required.
 
 The [second reading](research/OpenAIReview.md#shared-arithmetic-data) prompted the change of inputs. [Pasky's compression](research/LocalProduct.md) and [Dahan's formulas](research/reviews/Origins.md) are important prior work. The six parallel investigations and their separate reviews are [summarized in the queue](WORKQUEUE.md). We retired fixed menus, growing numerical ranges and a proof via the square class alone. [SplitPrime](research/SplitPrime.md) supplies a splitting prime unconditionally but also proves failure for the entire square class at 225289. The [two-modulus calculation](research/reviews/TwoModuliExtension.md) concerns initial progressions only. The [fixed-menu obstruction](research/FiniteEscape.md) assumes Schinzel H or, for the affine case, Dickson. These paper claims are separate from the Lean proof.
 
@@ -110,6 +124,8 @@ $$
 
 ## Latest evidence and limits
 
+* The [2521 control](scripts/square_row.py) enumerates all short labels and their long reflections. Its [exhaustiveness argument](research/SquareRow.md#the-least-prime-cannot-always-be-reserved-twice) is on paper. At [281335321](scripts/move_mark.py) the changed-offset transfer attains the proved cost. Neither example is a counterexample to Erdős–Straus.
+
 * [Scan below $10^9$](research/ElevenRescue.md) found 2,182 misses at $(11,1)$ among 6,693 eligible primes, 341 also failing at 19 and 23. Every miss had Type II by index 18. Each of the 15 families can survive 19 and 23, including one example above the scan limit. At [38523601](research/reviews/NormSwitch.md), $d=11$ misses for every positive $u$ coprime to $p$. This uses a Lean bound and an independent finite computation. Both $d=71,u=1$ and Type II work there.
 
 * [Full prime search](scripts/decide_prime.py) returns explicit triples. [Independent tests](research/reviews/Decide.md) checked rational equality in both orders on all 22,044 primes below 250,000. The $O(p)$ word-operation and $O(\log p)$ storage bounds are paper arguments. The running time is exponential in input length. The Python program itself is outside Lean.
@@ -125,9 +141,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,715 theorem declarations across 110 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,983 theorem declarations across 120 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,708 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes the structural results of Origins and Exchange. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **76,997 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. It includes Origins and Exchange, the minimum and uniqueness theorems, and both new top-down equivalences. The numerical theorem `SplitPrime.countertest` uses kernel reduction and is in the axiom audit, outside the separate replay list. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 

@@ -45,3 +45,15 @@ For example, $q=17,\ W=44,\ s=471,\ r=11$ satisfies the reflected condition with
 ## Next existence test
 
 The same prime can occur with a different multiplicity. At $2521$ the prime 11 occurs once in $3179=11\cdot17^2$. If $q$ is prescribed, a weaker sufficient condition replaces $q^2r$ by $q^e r$ with $e=1$ or $2$. Indeed $q^e r\mid(qW)^2$ still holds, so the converse proof works. For a mark divisible by $q$ one of these choices always works by removing one copy unless its valuation exceeds $2v_q(W)+1$, in which case remove two. This does not prove that a chosen $q$ divides some successful mark. The exact theorem lets the prime vary.
+
+## Removing one copy, on paper
+
+For a prescribed negative prime $q$, allow $\rho=qr$ with $r\mid W^2$ and put $E=W^2/r$. Assume $p\nmid s$. Then $4qE$ is invertible modulo $s$, since $p+s=4qW$. Multiplying by it gives
+$$
+4qE(4qr+k)\equiv p^2+4qkE\bmod s.
+$$
+Thus the two targets become $s\mid p+4qE$ with $s<p$, or $s\mid p^2+4qE$. For the latter the additional constraint on $E$ is $J(E,p)=1$. Indeed the character of the marked divisor $qr$ is negative by the same calculation as in **ResidualMark.signs**. Here $p\nmid s$ ensures $p\nmid X$ in place of the shortness bound. Therefore $J(r,p)=1$ and $J(E,p)=1$.
+
+At $p=2521$, choose $q=11$, $W=58$, $s=31$, $r=4$. The direct numerator $4qr+p=2697=31\cdot87$. At $p=3361$, take $q=11$, $W=90$, $s=599$, $r=1620$. The reflected numerator $4qr+1=71281=599\cdot119$ and $E=5$. In particular $p^2+4qE=599\cdot18859$. This last witness uses a **nonsquare** $E$ even though its character is positive. Restricting $E$ to a square gives the older norm or linear form at a single coefficient.
+
+The next step needs to supply $E$, too. Writing $C(E)=\prod_{\ell\mid E}\ell^{\lceil v_\ell(E)/2\rceil}$, the simultaneous restriction $E\mid W^2$ is exactly $s\equiv-p\bmod 4qC(E)$. The preceding identity alone cannot force a divisor in that class.
