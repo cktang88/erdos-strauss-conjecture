@@ -75,6 +75,18 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Toggle.extract_sum ESC.Toggle.cover_prod ESC.Toggle.cover_sum \
     ESC.Toggle.select_prod ESC.Toggle.select_sum ESC.Toggle.zmod \
     ESC.NormGrowth.assemble ESC.NormGrowth.cover ESC.NormGrowth.opposite \
+    ESC.ExceptionLists.place_eq ESC.ExceptionLists.normalize_eq ESC.ExceptionLists.missing_of_exceptional \
+    ESC.ExceptionLists.exact ESC.NormEleven.split ESC.NormEleven.residues \
+    ESC.NormEleven.target ESC.NormEleven.strip ESC.NormEleven.product \
+    ESC.NormEleven.data ESC.ElevenBranch.miss_iff ESC.ElevenBranch.fixed \
+    ESC.ElevenBranch.narrow ESC.ElevenBranch.match_of_not_miss ESC.ElevenBranch.conjecture_iff \
+    ESC.NormParity.mem ESC.NormParity.odd_card ESC.NormParity.excluded \
+    ESC.NormParity.zero_iff ESC.NormParity.paired ESC.NormParity.parity \
+    ESC.NormParity.exact ESC.NormParity.of_odd ESC.NormParity.card_eq \
+    ESC.NormParity.one ESC.NormChain.Target.sol ESC.NormChain.gap \
+    ESC.NormChain.step ESC.NormChain.Target.ratio ESC.NormChain.Target.index \
+    ESC.NormChain.Target.remainder ESC.NormChain.first_of_exclusion ESC.NormChain.first_of_pair \
+    ESC.NormChain.first_of_three ESC.NormChain.first_of_identity_prime ESC.NormChain.example_pair \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

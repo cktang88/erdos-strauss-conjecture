@@ -24,6 +24,42 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.ExceptionLists.place_eq
+#print axioms ESC.ExceptionLists.normalize_eq
+#print axioms ESC.ExceptionLists.missing_of_exceptional
+#print axioms ESC.ExceptionLists.exact
+#print axioms ESC.NormEleven.split
+#print axioms ESC.NormEleven.residues
+#print axioms ESC.NormEleven.target
+#print axioms ESC.NormEleven.strip
+#print axioms ESC.NormEleven.product
+#print axioms ESC.NormEleven.data
+#print axioms ESC.ElevenBranch.miss_iff
+#print axioms ESC.ElevenBranch.fixed
+#print axioms ESC.ElevenBranch.narrow
+#print axioms ESC.ElevenBranch.match_of_not_miss
+#print axioms ESC.ElevenBranch.conjecture_iff
+#print axioms ESC.NormParity.mem
+#print axioms ESC.NormParity.odd_card
+#print axioms ESC.NormParity.excluded
+#print axioms ESC.NormParity.zero_iff
+#print axioms ESC.NormParity.paired
+#print axioms ESC.NormParity.parity
+#print axioms ESC.NormParity.exact
+#print axioms ESC.NormParity.of_odd
+#print axioms ESC.NormParity.card_eq
+#print axioms ESC.NormParity.one
+#print axioms ESC.NormChain.Target.sol
+#print axioms ESC.NormChain.gap
+#print axioms ESC.NormChain.step
+#print axioms ESC.NormChain.Target.ratio
+#print axioms ESC.NormChain.Target.index
+#print axioms ESC.NormChain.Target.remainder
+#print axioms ESC.NormChain.first_of_exclusion
+#print axioms ESC.NormChain.first_of_pair
+#print axioms ESC.NormChain.first_of_three
+#print axioms ESC.NormChain.first_of_identity_prime
+#print axioms ESC.NormChain.example_pair
 #print axioms ESC.Toggle.prod_growth
 #print axioms ESC.Toggle.sum_growth
 #print axioms ESC.Toggle.extract_prod

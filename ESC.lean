@@ -71,3 +71,8 @@ public import ESC.NormDivisor
 public import ESC.Frontier
 public import ESC.Toggle
 public import ESC.NormGrowth
+public import ESC.ExceptionLists
+public import ESC.NormEleven
+public import ESC.ElevenBranch
+public import ESC.NormParity
+public import ESC.NormChain
