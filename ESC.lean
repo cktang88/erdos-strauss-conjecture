@@ -97,3 +97,6 @@ public import ESC.GlobalMark
 public import ESC.ParityMove
 public import ESC.Minimum
 public import ESC.UniqueMark
+public import ESC.Hinge
+public import ESC.ResidualMark
+public import ESC.SquareRow

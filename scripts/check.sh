@@ -125,6 +125,14 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Exchange.marked_iff_minimum ESC.Exchange.transfer_iff ESC.Exchange.no_transfer_of_dvd \
     ESC.Exchange.descend_of_factor ESC.Exchange.descent_541 ESC.Exchange.root_class \
     ESC.Exchange.no_double_label ESC.Exchange.Marked.unique \
+    ESC.Hinge.source ESC.Hinge.reflect ESC.Hinge.split \
+    ESC.Hinge.eight ESC.Hinge.force ESC.Hinge.pair_sign \
+    ESC.Hinge.exact ESC.Hinge.solve ESC.ResidualMark.Signed.sol \
+    ESC.ResidualMark.factor ESC.ResidualMark.decode ESC.ResidualMark.thin \
+    ESC.ResidualMark.signs ESC.ResidualMark.Row.marked ESC.ResidualMark.Need.sol \
+    ESC.ResidualMark.of_via ESC.ResidualMark.exact ESC.ResidualMark.conjecture_iff \
+    ESC.SquareRow.direct ESC.SquareRow.reflected ESC.SquareRow.Base.square \
+    ESC.SquareRow.Hit.sol ESC.SquareRow.exact ESC.SquareRow.conjecture_iff \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
