@@ -18,7 +18,7 @@ Conversely take any such a,u positive and coprime with u ≤ 3. Set d = (p+s)/(4
 
 For each u dividing K among 1,2,3 one need only test divisors a of K/u in the residue class −u/p modulo s. Equivalently at a reciprocal offset t ≡ 3 mod 4, ask for **coprime** divisors a < b of (pt+1)/4 with a+b a positive multiple of t at most 3t. Indeed b = (pa+u)/s > a gives a+b = ut and pt+1 = 4dab. Conversely set d = (pt+1)/(4ab), u = (a+b)/t and s = 4dua−p. Then st = 4da²+1 and (p−s)t = 4da(b−a)−2 > 0. These relations imply gcd(a,u) = 1 and sb = pa+u.
 
-At [8803369](SeedSupply.md) the first short success is s = 151 with (a,u,d) = (488,1,4510). I tested offsets 3,7,…,151 by the divisor rule. At 21079081, s = 3 already works with (41,1,128531). Thus neither example obstructs unrestricted supply. Under complete Type II exclusion one may skip every pair with ua dividing (p−1)/4 by [exchange](Linear.md).
+At [8803369](SeedSupply.md) the first short success in the v ≤ 3 trial family is s = 151 with (a,u,d) = (488,1,4510). I tested offsets 3,7,…,151 by the divisor rule. The separate QuickII search succeeds at s = 107. At 21079081, s = 3 already works with (41,1,128531). Thus neither example obstructs unrestricted supply. Under complete Type II exclusion one may skip every pair with ua dividing (p−1)/4 by [exchange](Linear.md).
 
 ## A row where 3 is essential
 

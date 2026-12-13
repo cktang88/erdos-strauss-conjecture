@@ -1,5 +1,7 @@
 # A simultaneous resultant for the signed seed
 
+Lean checks the construction for $v\mid bh^2$ in [SeedMatch.force](../ESC/SeedMatch.lean), including the example. See the [review of the two branches](reviews/SeedLean.md).
+
 **Paper construction.** The two factors at 21079081 can be extracted independently from the primitive seed. There is a remaining matching condition on their sizes and cofactors. This gives a sufficient test and an obstruction to forcing it with two large factors. It does not establish uniform supply.
 
 ## Extract two divisors before forming the trial multiplier

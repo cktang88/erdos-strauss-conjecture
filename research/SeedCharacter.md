@@ -1,5 +1,7 @@
 # Changing the orientation of a norm divisor
 
+Lean checks the cases 5 and 6 in [NormOrientation](../ESC/NormOrientation.lean). The [review](reviews/SeedLean.md) explains why the new offset can even exceed the prime.
+
 Paper proof, December 13. This extends the [small sign test](../ESC/SmallComplement.lean) by using an additional factor on the norm. It still needs a divisor in the base progression.
 
 Let $p$ be a Mordell prime, $q>0$, $(q/p)=-1$, and $v=5$ or $6$ with $(q,v)=1$. Suppose

@@ -9,6 +9,7 @@ python3 scripts/projective_span.py
 python3 scripts/projective_prune.py
 python3 scripts/norm_rotation.py
 python3 -B scripts/norm_reroute.py
+python3 -B scripts/reserve_cover.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -155,6 +156,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.ReserveCover.select ESC.ReserveCover.force ESC.ReserveCover.example9601 \
     ESC.ReservePrime.swap ESC.ReservePrime.signs ESC.ReservePrime.reserve \
     ESC.ReservePrime.sol_iff ESC.ReservePrime.conjecture_iff ESC.ReservePrime.example8803369 \
     ESC.NormOrientation.change ESC.NormOrientation.finish ESC.NormOrientation.force \

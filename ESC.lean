@@ -108,6 +108,7 @@ public import ESC.PrimeSupply
 public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
+public import ESC.ReserveCover
 public import ESC.ReservePrime
 public import ESC.NormOrientation
 public import ESC.SeedMatch
