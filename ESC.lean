@@ -69,3 +69,5 @@ public import ESC.GIndex
 public import ESC.Seven
 public import ESC.NormDivisor
 public import ESC.Frontier
+public import ESC.Toggle
+public import ESC.NormGrowth

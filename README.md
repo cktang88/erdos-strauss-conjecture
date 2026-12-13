@@ -6,7 +6,7 @@ $$\frac4n=\frac1x+\frac1y+\frac1z\;?$$
 
 This project proves reductions in both directions and checks proposed shortcuts. The universal existence step remains open. The Lean proofs use no GRH hypothesis.
 
-[Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
+[Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
 ## The remaining question
 
@@ -23,9 +23,11 @@ $$
 
 [Ordering two linked offsets](research/Leaves.md) gives a [Lean equivalence](ESC/Leaves.lean) with one open implication. For a prime that survives the initial filters and has neither a Type II nor a unit-family solution, look for $t\mid4da^2+1$ with $t^2\le4da^2$ and the stated character and size restrictions. If the first row $4da\mid p+t$ with $t\ge19$ always misses, the remaining task is to force $4da\mid pt+1$ for some admissible triple. The shorter offset satisfies $dt^2<p^2$.
 
-For the reciprocal row set $K=(pt+1)/4$. [Lean splits the open implication into classes 1 and 4 modulo 5](ESC/PrimeBound.lean). Remove [successes below 19](research/SmallRoot.md). The [remaining task](research/Encounter.md) is to force a divisor $D\mid K^2$ with $t^2<4D$, $D<K$ and $t\mid4D+1$ at some $t\equiv3\pmod4$, $19\le t$, $11t^2<p^2$, with $44z^2<p^2$ for every prime $z\mid K$.
+For the reciprocal row set $K=(pt+1)/4$. [Lean splits the open implication into classes 1 and 4 modulo 5](ESC/Frontier.lean). Remove [successes below 19](research/SmallRoot.md). The [remaining task](research/Encounter.md) is to force a divisor $D\mid K^2$ with $t^2<4D$, $D<K$ and $t\mid4D+1$ at some $t\equiv3\pmod4$, $19\le t$, $11t^2<p^2$, with $44(t+8)z^2<tp^2$ for every prime $z\mid K$.
 
-The OpenAI comparisons cover [tensor geometry and the marked residue](research/Tensor.md), [Schanuel and base-three lifting](research/Schanuel.md), and [abc and Jacobsthal](research/OpenAITransfer.md). The external hypotheses are separate from the unconditional reductions. [Complete coset checks](research/Cosets.md) show why even local density on every subgroup leaves a gap.
+The [norm divisor criterion](research/NormDivisor.md) avoids ordering the divisors. Under the same exclusions before removing small reciprocal offsets, it suffices and is necessary to find $d\ge11$ with Jacobi symbol $(d/p)=-1$ and $u>0$, $4du<p$, such that a divisor of $p^2+4du^2$ is $-p\bmod4du$. Both complementary divisors then work. [Lean](ESC/NormGrowth.lean) gives a sufficient criterion from independent divisor choices. The [safe prime test](research/SafePrime.md) classifies all failures for the restricted choice $d=11,u=1$ under its stated assumptions, on paper with finite checks.
+
+The [OpenAI review](research/OpenAIReview.md) covers all 18 math manuscripts released November 29 through December 12, 2026. The [inverse count](research/Dedekind.md) supplies many candidates for every sufficiently large Mordell prime, but at most a vanishing fraction can satisfy the sum. [Quantitative spacing](research/Periods.md) and [exclusive primes](research/Heights.md) illustrate how the external hypotheses enter. The [tensor comparison](research/ArithmeticTensor.md) shows why joint residue labels matter.
 
 The [inverse test](research/Inverse.md) gives a second exact formulation. At each prime in the six Mordell classes, the goal is to prove either Type II success or the existence of some $0<2g<p$ for which the least positive residues $r=-p\bmod4g$ and $t=r^{-1}\bmod4g$ give $c=(rt-1)/(4g)$ satisfying
 
@@ -46,7 +48,7 @@ The [inverse test](research/Inverse.md) gives a second exact formulation. At eac
 
 ## Reproduce
 
-Use the pinned Lean 4.36.0 toolchain, Mathlib revision in `lake-manifest.json` and Python 3.10 or later. The scripts below use Python's standard library.
+Use the pinned Lean 4.36.0 toolchain, Mathlib revision in `lake-manifest.json` and Python 3.10 or later. The commands below use Python's standard library. The separate safe-prime survey in [SafePrime](research/SafePrime.md) also needs SymPy.
 
 ```sh
 lake exe cache get
@@ -55,6 +57,7 @@ scripts/check.sh --replay
 python3 scripts/decide_prime.py --check 1201 729242089
 python3 scripts/inverse_probe.py --check --table --bound 100000000
 python3 scripts/probe.py
+python3 scripts/large_g.py
 python3 scripts/rank_probe.py 166184929 102298249
 python3 scripts/rotation.py
 python3 scripts/split_probe.py

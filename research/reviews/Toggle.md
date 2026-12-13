@@ -1,0 +1,13 @@
+# Review of independent residue selections
+
+**Pass.** I replayed [Toggle.lean](../../ESC/Toggle.lean) at SHA-256 prefix `c8af5d4c33ec` and checked all nine public declarations, including the four generated additive versions. Each of `prod_growth`, `sum_growth`, `extract_prod`, `extract_sum`, `cover_prod`, `cover_sum`, `select_prod`, `select_sum` and `zmod` printed only `propext`, `Classical.choice` and `Quot.sound`.
+
+* The prime order hypothesis bounds the minimum order of a nontrivial subgroup by Lagrange's theorem, so the imported Cauchy–Davenport bound gives the stated saturation threshold. The empty product has one element. Nonemptiness keeps every subtraction of one exact. Extraction uses `List.Forall₂`, preserving one choice at each position, including repeated pairs.
+* The threshold is tight. With $h-2$ copies of $(0,1)$ modulo prime $h$, the sum misses $h-1$. Dropping primality also fails. In the units modulo 7, arbitrarily many copies of $(1,2)$ reach only $1,2,4$. Separate coverage of prime projections does not ensure simultaneous coverage. Two copies of the alternatives $(0,0),(1,1)$ in $C_2\times C_3$ cover each coordinate and miss $(1,0)$.
+* For the [safe prime norm test](NormDivisor.md), the applicable group is the order-$h$ subgroup of squares. The two products in each pair agree modulo 4. After fixing the reserved factor, the target in that subgroup must be divided by the reserved multiplier. Repeated prime occurrences are valid only up to the available multiplicity. Constructing those choices and decoding their product into an actual divisor are separate steps.
+
+## A paper consequence for opposite divisors
+
+Let $t=2h+1$ with $t,h$ prime and $h$ odd. In a positive integer $b$ coprime to $t$, count prime factors with multiplicity. Let $m$ count nonidentity quadratic residues modulo $t$ and let $k$ count nonresidues. If $k\ge1$ and $2m+k\ge h$, there are opposite divisors of $b$ modulo $t$.
+
+A factor $-1\bmod t$ immediately suffices. Otherwise retain the largest odd number $k'$ of nonresidues, ignoring one if necessary. For every retained nonresidue $r$ use the two choices $-r,-r^{-1}$ in the square subgroup. For every counted residue $r$ use $1,r,r^{-1}$. The choices are distinct within each set since $r\ne\pm1$. Total excess is $2m+k'\ge h-1$. Apply `cover_prod` with target 1. Removing the odd number of minus signs gives a product of signed powers equal to $-1$, hence a ratio of divisors of $b$ congruent to $-1$. At $t=11,b=12$ the weight is $4=h-1$ and the divisor residues $1,2,3,4,6$ miss their negatives. This test does not force an offset with the required factor counts.

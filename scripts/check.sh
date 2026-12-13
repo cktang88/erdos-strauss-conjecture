@@ -71,6 +71,10 @@ if [[ ${1:-} == --replay ]]; then
     ESC.NormDivisor.of_hit ESC.NormDivisor.exact ESC.NormDivisor.conjecture_iff \
     ESC.Frontier.Cut.small ESC.Frontier.box ESC.Frontier.need_iff \
     ESC.Frontier.conjecture_iff \
+    ESC.Toggle.prod_growth ESC.Toggle.sum_growth ESC.Toggle.extract_prod \
+    ESC.Toggle.extract_sum ESC.Toggle.cover_prod ESC.Toggle.cover_sum \
+    ESC.Toggle.select_prod ESC.Toggle.select_sum ESC.Toggle.zmod \
+    ESC.NormGrowth.assemble ESC.NormGrowth.cover ESC.NormGrowth.opposite \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \

@@ -4,7 +4,7 @@
 
 ## Current result
 
-**The new [Lean reduction](ESC/PrimeBound.lean) is an equivalence.** The remaining obligation is existence at one arbitrary prime. The [full derivation](research/Encounter.md) and [ranked tests](WORKQUEUE.md) separate it from the finite evidence. No counterexample or proof of the universal statement was found.
+**[Frontier](ESC/Frontier.lean) and [NormDivisor](ESC/NormDivisor.lean) give two checked equivalences.** The [December OpenAI review](research/OpenAIReview.md) led to the second search. The remaining obligation is existence at one arbitrary prime. The [full derivation](research/Encounter.md) and [ranked tests](WORKQUEUE.md) separate it from the finite evidence. No counterexample or proof of the universal statement was found.
 
 1. Assume [Core](ESC/Leaves.lean). The prime $p$ survives the first four offsets and the divisor-count filters, with neither a Type II nor a unit-family solution. We have no example satisfying these hypotheses.
 2. A [short root](research/Leaves.md) has $d\ge11$, $J(d,p)=-1$, $a>1$, $2ad<p$, $t\equiv3\pmod4$, $t^2\le4da^2$ and $t\mid4da^2+1$. Assume no such root has $19\le t$ and $4da\mid p+t$.
@@ -12,11 +12,15 @@
 4. **Open in each class.** Prove that some $t\equiv3\pmod4$ and $D$ satisfy the following, with $K=(pt+1)/4$.
 
 $$
-19\le t,\qquad 11t^2<p^2,\qquad 44z^2<p^2\text{ for every prime }z\mid K,
+19\le t,\qquad 11t^2<p^2,\qquad 44(t+8)z^2<tp^2\text{ for every prime }z\mid K,
 $$
 $$
 D\mid K^2,\qquad t^2<4D,\qquad D<K,\qquad t\mid4D+1.
 $$
+
+The saving 8 is [sharp](ESC/Seven.lean) under Mordell plus a primitive hit at $t\ge19$. The example at 218761 fails an earlier filter. The [referee's improvement to 11](research/reviews/Seven.md) uses the stronger hypotheses and remains on paper. The candidate [inverse rectangle](research/Dedekind.md) already satisfies the stronger Lean cutoff. Its count does not force the sum congruence.
+
+**Second exact route.** After steps 1 and 2, keeping all reciprocal offsets, seek $d\ge11$ with Jacobi symbol $(d/p)=-1$ and $0<4du<p$ for which $p^2+4du^2$ has a divisor $s\equiv-p\bmod4du$. Its complement automatically has the same residue. [The norm proof](research/NormDivisor.md) decodes the pair and gives the reverse implication. The [prime-order criterion](ESC/NormGrowth.lean) uses bounded choices from disjoint allocations of factors. Under the [safe-prime hypotheses](research/SafePrime.md), the generated group is always large enough. Actual divisors can still miss. The sharpest current description of this failure is the list at $d=11,u=1$, verified on paper and by finite enumeration.
 
 The alternative [two-prime target](ESC/Encounter.lean) keeps two negative prime occurrences from different parts of $K$. They may be equal. The [Schanuel comparison](research/Schanuel.md) shows how to distinguish the ordered pairs in a signed sum given algebraic independence of prime logarithms. Neither representation forces the first pair.
 
@@ -34,7 +38,7 @@ satisfies $c\mid g$ or admits a divisor $a=c+kz$ of $g$ with $k\ge1$, $z\in\{r,t
 
 A count of available factors is insufficient. [Every 127 indices](research/Avoid.md) supply at least 27 distinct large negative primes, but 87,015 of 218,987 eligible rows in the [sample](research/Encounter.md) already violate the prime cutoff. [A second cutoff](ESC/DualFactor.lean) limits when a factor $z=4h-1\mid K$ can itself give a dual Type II hit at $h$ under the unit-family exclusion. It requires $12z\le(t-1)(t-9)$, with equality possible under the local assumptions. The [prime improvement and sharpness](research/reviews/DualFactor.md) beyond the local Lean result are paper arguments.
 
-A spectral comparison of [unmarked tensors](research/Tensor.md) can lose the only relevant output. Keeping that target gives a stronger CRT test and a [digit lift](ESC/ThreeLift.lean). At 2636929 all 34 retained successful reciprocal rows evade [every tested subgroup](research/Cosets.md), including all 13 short hits. Both this prime and 134401 admit Type II at index five. The next priority is to use **the consequences of complete Type II failure across different rows**. Extending the same density or fixed-length tests is low priority. The most recent [large-prime comparison](research/LargeG.md) reduces Adeel's family at a prime $q>6t$ dividing $K$ to five nonunit tests on the same row. On a marked progression their exact dependence on the smaller cofactor is explicit. This is a paper deduction. The [unconditional](research/FreshBarrier.md) and [conditional](research/reviews/Switch.md) obstructions have different quantifiers.
+A spectral comparison of [unmarked tensors](research/Tensor.md) can lose the only relevant output. Keeping that target gives a stronger CRT test and a [digit lift](ESC/ThreeLift.lean). At 2636929 all 34 retained successful reciprocal rows evade [every tested subgroup](research/Cosets.md), including all 13 short hits. Both this prime and 134401 admit Type II at index five. The next priority is to use **the consequences of complete Type II failure across different rows**. Extending the same density or fixed-length tests is low priority. The [large-prime comparison](research/GIndex.md) now has a Lean restriction to five pairs, the window $t(t+23)<p$ and exclusion of base index zero at four small marks. It works inside one family. The [survey](research/Sweep.md) found a match on 479 of 1,732 inputs. The [unconditional](research/FreshBarrier.md) and [conditional](research/reviews/Switch.md) obstructions have different quantifiers.
 
 ## Alternative proof target
 
@@ -58,6 +62,11 @@ $$
 | [Leaves](ESC/Leaves.lean), [Link](ESC/Link.lean), [DistinctRows](ESC/DistinctRows.lean) | Order the linked offsets, exclude equality and recover a solution from either shorter root test. |
 | [Negative](ESC/Negative.lean), [SecondPrime](ESC/SecondPrime.lean), [SmallK](ESC/SmallK.lean) | Exact opposite factors with a negative prime. Separate cofactor primes over a short interval. Restrict the first four reciprocal rows. |
 | [Unitary](ESC/Unitary.lean), [SmallRoot](ESC/SmallRoot.lean), [Encounter](ESC/Encounter.lean), [PrimeBound](ESC/PrimeBound.lean) | Exact opposite divisors, offset 11, two ordered negative prime occurrences and the equivalent short divisor target. |
+| [Periods](ESC/Periods.lean), [Seven](ESC/Seven.lean), [Frontier](ESC/Frontier.lean) | Bound each prime factor using the gap between offsets. Feed the sharp Mordell cutoff into both open prime classes. |
+| [Dedekind](ESC/Dedekind.lean), [NormDivisor](ESC/NormDivisor.lean) | From an inverse rectangle to a divisor, then an exact criterion with no order restriction. Analytic estimates stay outside Lean. |
+| [Toggle](ESC/Toggle.lean), [NormGrowth](ESC/NormGrowth.lean) | Growth of independent product choices in prime-order groups. Realization by factors of one norm, with multiplicities enforced. |
+| [LargeG](ESC/LargeG.lean), [GWindow](ESC/GWindow.lean), [GIndex](ESC/GIndex.lean) | Unique orientation for large factors, exact cofactor criterion and base-index exclusion. |
+| [ArithmeticTensor](ESC/ArithmeticTensor.lean), [Heights](ESC/Heights.lean) | Marked-table obstruction and conditional two-form escape using an explicit abc hypothesis. |
 | [Avoid](ESC/Avoid.lean), [DualFactor](ESC/DualFactor.lean) | Many distinct prime factors per block and a size restriction on transferring a reciprocal factor to its own Type II index. |
 | [Mixing](ESC/Mixing.lean), [Tensor](ESC/Tensor.lean), [Fiber](ESC/Fiber.lean), [ThreeLift](ESC/ThreeLift.lean) | Character test, explicit loss of the tensor label, exact CRT intersection, sufficient capacity bound and iterative lift at 3. |
 | [OpenAITransfer](ESC/OpenAITransfer.lean), [LogScore](ESC/LogScore.lean) | Conditional radical and Jacobsthal results and exact absence of cancellation for rational signed weights on ordered prime pairs under PrimeLogs. |
@@ -91,9 +100,9 @@ $$
 
 ## Verification record
 
-Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **1,995 theorem declarations across 79 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
+Lean 4.36.0 and pinned Mathlib. [The check script](scripts/check.sh) built the library, ran [Audit.lean](Audit.lean) over **2,283 theorem declarations across 91 local modules** including private and generated ones, and rechecked the numerical examples. Only `propext`, `Quot.sound` and `Classical.choice` were allowed. No GRH assumption was used.
 
-With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **75,184 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
+With `--replay`, Lean's kernel and Nanoda accepted the exported central results and their transitive dependencies. Nanoda reported **75,924 declarations** with no errors. This count includes library dependencies. The export list is explicit in the script. The two checkers read the same completed export in parallel, with either failure propagated. The standalone audit also checks that the stated joint independence of $\pi$ and the prime logs implies the local PrimeLogs hypothesis. An earlier parallel whole-directory replay crashed and another checker could not read this toolchain's headers. The successful runs used `leanchecker --from-export` and `nanoda_bin`. Replaying an equivalence checks the reduction, leaving its open proposition to be proved.
 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 

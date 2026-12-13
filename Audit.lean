@@ -24,6 +24,18 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.Toggle.prod_growth
+#print axioms ESC.Toggle.sum_growth
+#print axioms ESC.Toggle.extract_prod
+#print axioms ESC.Toggle.extract_sum
+#print axioms ESC.Toggle.cover_prod
+#print axioms ESC.Toggle.cover_sum
+#print axioms ESC.Toggle.select_prod
+#print axioms ESC.Toggle.select_sum
+#print axioms ESC.Toggle.zmod
+#print axioms ESC.NormGrowth.assemble
+#print axioms ESC.NormGrowth.cover
+#print axioms ESC.NormGrowth.opposite
 #print axioms ESC.NormDivisor.complement
 #print axioms ESC.NormDivisor.decode
 #print axioms ESC.NormDivisor.opposite

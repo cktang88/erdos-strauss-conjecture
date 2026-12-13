@@ -2,7 +2,7 @@
 
 [External enumeration](https://github.com/Adeel-19U/erdos-straus-lean/blob/104d1d86c80fabe5644eb4b34c292431d59daa9e/optimality/Optimality/GTable.lean) · [General theorem](https://github.com/Adeel-19U/erdos-straus-lean/blob/104d1d86c80fabe5644eb4b34c292431d59daa9e/optimality/Optimality/GGeneral.lean) · [Independent review](reviews/LargeG.md)
 
-This is a paper specialization of a December 12 update. Suppose $p\equiv1\pmod{24}$, $t>0$, $t\equiv3\pmod4$, and the prime $q>6t$ divides $K=(pt+1)/4$. In Adeel's family $G_q$ choose $k\mid6$, $a\mid k$, $b=kq/a$ and $e\mid a+b$ with $e\equiv-1\pmod{4k}$. The allowed residues for $p$ are $-e$ and $-e^{-1}$ modulo $q$.
+This paper specialization of a December 12 update now has a [Lean proof and sharper index restrictions](GIndex.md). Suppose $p\equiv1\pmod{24}$, $t>0$, $t\equiv3\pmod4$, and the prime $q>6t$ divides $K=(pt+1)/4$. In Adeel's family $G_q$ choose $k\mid6$, $a\mid k$, $b=kq/a$ and $e\mid a+b$ with $e\equiv-1\pmod{4k}$. The allowed residues for $p$ are $-e$ and $-e^{-1}$ modulo $q$.
 
 **Exactly the choices $e=t$ in the inverse orientation survive.** In particular the test becomes
 $$

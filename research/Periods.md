@@ -8,6 +8,8 @@ $$
 $$
 **For $p\equiv1\pmod8$ and $t\ge44$ one has $44(t+7)r^2<tp^2$.** Both results are unconditional Lean theorems. They preserve the limiting constant 44. For a progression $T=t_0+4qj$, $pt_0+1=4qm$, $m+pj=rh$, `cofactor` gives $44(T+3)j^2<Th^2$ at a hit with $T\ge19$.
 
+The subsequent [Seven proof](../ESC/Seven.lean) gives $44(t+8)r^2<tp^2$ for all six Mordell classes at $t\ge19$. The constant 8 is sharp on those hypotheses. The [review](reviews/Seven.md) strengthens it further under earlier offset exclusions, on paper. [Frontier](../ESC/Frontier.lean) incorporates 8 into the full equivalence.
+
 ## The gap calculation
 
 If $t+w+1\le s$ and $w\le t$, then
