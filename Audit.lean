@@ -45,6 +45,15 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.NegativeOffset.conjecture_iff
 #print axioms ESC.NegativeOffset.example1129
 #print axioms ESC.NegativeOffset.example2521
+#print axioms ESC.LongRemainder.unique
+#print axioms ESC.LongRemainder.test
+#print axioms ESC.LongRemainder.solve
+#print axioms ESC.LongRemainder.sol_iff
+#print axioms ESC.LongRemainder.conjecture_iff
+#print axioms ESC.TwoReturns.force
+#print axioms ESC.TwoReturns.bound
+#print axioms ESC.TwoReturns.second
+#print axioms ESC.TwoReturns.example69001
 #print axioms ESC.Reserve56.prime_of_neg
 #print axioms ESC.Reserve56.hit_iff
 #print axioms ESC.Reserve56.force
