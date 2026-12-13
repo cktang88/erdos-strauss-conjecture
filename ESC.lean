@@ -109,6 +109,7 @@ public import ESC.CarryPrime
 public import ESC.Numerator
 public import ESC.RemainderPair
 public import ESC.Ternary
+public import ESC.NegativeOffset
 public import ESC.Reserve56
 public import ESC.ReserveCover
 public import ESC.ReservePrime

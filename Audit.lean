@@ -41,6 +41,10 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.Ternary.average
 #print axioms ESC.Ternary.roots
 #print axioms ESC.Ternary.complete
+#print axioms ESC.NegativeOffset.sol_iff
+#print axioms ESC.NegativeOffset.conjecture_iff
+#print axioms ESC.NegativeOffset.example1129
+#print axioms ESC.NegativeOffset.example2521
 #print axioms ESC.Reserve56.prime_of_neg
 #print axioms ESC.Reserve56.hit_iff
 #print axioms ESC.Reserve56.force
