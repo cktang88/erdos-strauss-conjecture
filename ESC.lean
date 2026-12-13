@@ -67,3 +67,5 @@ public import ESC.Periods
 public import ESC.Dedekind
 public import ESC.GIndex
 public import ESC.Seven
+public import ESC.NormDivisor
+public import ESC.Frontier

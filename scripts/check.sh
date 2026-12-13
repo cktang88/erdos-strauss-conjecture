@@ -67,6 +67,10 @@ if [[ ${1:-} == --replay ]]; then
     ESC.GIndex.index ESC.GIndex.pair_iff ESC.GIndex.marked \
     ESC.GIndex.lower ESC.GIndex.positive ESC.Seven.multiplier \
     ESC.Seven.small8 ESC.Seven.sharp \
+    ESC.NormDivisor.complement ESC.NormDivisor.decode ESC.NormDivisor.opposite \
+    ESC.NormDivisor.of_hit ESC.NormDivisor.exact ESC.NormDivisor.conjecture_iff \
+    ESC.Frontier.Cut.small ESC.Frontier.box ESC.Frontier.need_iff \
+    ESC.Frontier.conjecture_iff \
     ESC.Inverse.conjecture_iff_mordell ESC.Inverse.mordell_iff ESC.Inverse.descend_upper \
     ESC.Inverse.ascend_direct ESC.One.iff_family ESC.One.iff_rows \
     ESC.One.UnitHit.sol \
