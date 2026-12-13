@@ -155,6 +155,13 @@ if [[ ${1:-} == --replay ]]; then
     ESC.Numerator.criterion ESC.Numerator.prescribed ESC.Numerator.Three.scale \
     ESC.Numerator.larger_iff ESC.Numerator.conjecture_iff \
     ESC.RemainderPair.expand ESC.RemainderPair.solve ESC.RemainderPair.of_tight ESC.RemainderPair.conjecture_iff \
+    ESC.ReservePrime.swap ESC.ReservePrime.signs ESC.ReservePrime.reserve \
+    ESC.ReservePrime.sol_iff ESC.ReservePrime.conjecture_iff ESC.ReservePrime.example8803369 \
+    ESC.NormOrientation.change ESC.NormOrientation.finish ESC.NormOrientation.force \
+    ESC.NormOrientation.five ESC.NormOrientation.six ESC.NormOrientation.example30241 \
+    ESC.NormOrientation.example171049 \
+    ESC.SeedMatch.extract ESC.SeedMatch.assemble ESC.SeedMatch.force \
+    ESC.SeedMatch.example21079081 \
     ESC.NormReroute.criterion ESC.NormReroute.solution ESC.NormReroute.reroute \
     ESC.NormReroute.single ESC.NormReroute.example2521 \
     ESC.RadixPair.first ESC.RadixPair.lift ESC.RadixPair.offset \
