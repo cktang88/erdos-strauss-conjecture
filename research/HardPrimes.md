@@ -33,6 +33,8 @@ $$
 $$
 The modulus $q$ may be composite here. If $x$ is even then $i\equiv M\equiv0\pmod2$, so $q\equiv7\pmod8$ and $(2/q)=1=(2/p)$. Hence every divisor $r$ of $x^2$ has $(r/q)=1$ under the hypothesis. The target has $(-x/q)=-(x/q)=-1$. So $r\not\equiv-x\pmod q$. $\square$
 
+**Prior use.** This is the mechanism [PrimeAutomata](PrimeAutomata.md#two-arithmetic-facts) uses to block a fixed row $t$, with the symbols taken modulo $t$, and the one [QuadraticMenus](QuadraticMenus.md) uses for $p+14$. The new points here are the formulation for every index at once, the observation that it accounts for most delayed indices at the hardest primes examined, and the Burgess bound below.
+
 The hypothesis forces $(q/p)=1$, because $4x\equiv q\pmod p$. For the splitting form, write $-q=f^2d_K$ with $d_K$ the field discriminant. An odd $\ell\mid x$ is coprime to $q$, so $(\ell/p)=(-q/\ell)=(d_K/\ell)$. For $\ell=2$ use $d_K\equiv-q\equiv1\pmod8$.
 
 **The hard primes consist mostly of such indices.** Write `R` for an index where every odd prime factor of $M+i$ is a residue, and otherwise the number of odd prime factors. The indices before the first hit are
