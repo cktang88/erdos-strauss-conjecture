@@ -24,6 +24,8 @@ python3 -B scripts/form_exchange.py
 python3 -B scripts/lattice_basis.py
 python3 -B scripts/directed_signs.py
 python3 -B scripts/scaled_frame.py
+python3 -B scripts/hard_primes.py baseline --bound 2000000
+python3 -B scripts/hard_primes.py signature 8803369 1001547692209 100001296903369
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT

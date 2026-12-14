@@ -1,8 +1,31 @@
 # Ranked work queue
 
-Updated December 13, 2026, Chicago. [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 14, 2026, Chicago. [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
-## Current strategy after the two norm tests
+## Reassessment on December 14
+
+**The test for every task.** At a prime given in advance, the task must use the failure of **all** Type II choices and choose its parameters from $p$ before any triple is known. A new identity, an equivalent reformulation or a check at a prime with an early Type II hit does not pass.
+
+**What the hard primes show.** [HardPrimes](research/HardPrimes.md) finds that at the three hardest primes examined, 52 of the 62 indices before the first Type II hit have $M+i$ built only from quadratic residues modulo $p$. A paper lemma shows that reciprocity then rules out the second test at that index. A large least nonresidue does not delay Type II. In three windows of width $2\cdot10^9$ near $10^{10}$, $10^{12}$ and $10^{14}$, every residual prime with least nonresidue above 47 hit by index 20. By Burgess's bound (paper argument, not in Lean) the lemma's obstruction applies to at most $(1/2+o(1))$ of the QuickII range for large $p$. Where the larger subgroup obstruction is absent, hits occur at 78–86% of a simple size model, and no other obstruction appeared in aggregate counts.
+
+**Consequence.** Our guaranteed inputs (negative primes, Jacobi symbols, norm forms, the Mordell classes) have so far decided only the character modulo $p$, which is the lemma's Jacobi condition. A proof must instead force a divisor into one **exact** residue class modulo $q$ for the given $p$. Averaged over $p$ the number of such hits is only polylogarithmic, while known pointwise methods have power-size errors. None of the reformulations in this repository addresses that step. That a further character result cannot close the gap is a heuristic, not a theorem.
+
+| December 13 assignment | Uses failure of all Type II? | Chooses from $p$? | Decision |
+|---|---|---|---|
+| 1. Two positions of a negative prime | Only through the positions and signs of $q$ | No | Retire: sign information only |
+| 2. Change $e$ by $4a$ or $4a^2$ | No | No | Retire unless it yields an explicit descent |
+| 3. Challenge the prime sources together | No; controls have Type II hits | No | Retire |
+| 4. Change the determinant | No | No | Retire: reparametrization |
+| 5. A different shortening operation | Not yet | Not yet | Park until it names an exact residue mechanism |
+| 6. Refresh and review | — | — | Keep, minimal |
+
+**Next steps that pass the test.**
+
+1. **Build harder test primes.** Impose the splitting condition of the [lemma](research/HardPrimes.md#the-obstruction-that-does-delay-type-ii) for many consecutive $q$ to get primes whose first Type II index exceeds 30. At each one, record the smallest Type I parameters. If Type I also first succeeds late at the same primes, the two branches fail for one shared reason and the Type I fallback offers no leverage.
+2. **Formalize the sign lemma.** It is a short consequence of Jacobi reciprocity and would put this barrier in Lean next to [GlobalII.negative_prime](ESC/GlobalII.lean).
+3. **Accept a new mechanism only if it controls an exact residue.** It must explain, for the given $p$, why some divisor of $(M+i)^2$ lies in the class $-(M+i)$ modulo $4i-1$, or why some divisor of $4a^2d+1$ is $-p$ modulo $4ad$, and survive the signature primes in [HardPrimes](research/HardPrimes.md). Until a proposal states such a mechanism, further broad six-agent rounds are not recommended.
+
+## Strategy after the two norm tests (December 13)
 
 **The pointwise question.** At $p=4M+1$ as in [PairedNorm.conjecture_iff](ESC/PairedNorm.lean), construct $s,a,d,A>0$ with $p+s=4Aad$ and $s\mid4a^2d+1$. We have two guaranteed inputs. [PrimeSeed.supply](ESC/PrimeSeed.lean) gives negative primes splitting a chosen determinant. [PairedNorm.split](ESC/PairedNorm.lean) gives $M=i+j$ and $c^2=p+12ij$ after the exits. The two inputs have yet to yield a compatible factorization.
 

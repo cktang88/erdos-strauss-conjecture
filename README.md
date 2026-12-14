@@ -6,7 +6,7 @@ $$\frac4n=\frac1x+\frac1y+\frac1z\;?$$
 
 This project proves reductions in both directions and checks proposed shortcuts. The universal existence step remains open. The Lean proofs use no GRH hypothesis.
 
-[Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
+[Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [Publication candidates](#publication-candidates-december-2026) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
 ## What a counterexample would imply
 
@@ -46,6 +46,8 @@ $$
 $$
 
 [`ESC.conjecture_iff_pointwise`](ESC/PairBound.lean) proves this is equivalent to Erdős–Straus. On [unit squares modulo 892371480](ESC/UnitSquare.lean) the coefficient 22 can be replaced by 58. A hit yields an explicit triple by taking $d=(s+p)/(4ua)$ and $v=(ap+u)/s$, then $(x,y,z)=(dau,duv,pdav)$.
+
+**Why this step resists the reductions.** At the hardest primes examined, Type II is delayed mainly at indices where $M+i$ is built only from quadratic residues modulo $p$. A paper lemma shows that reciprocity then excludes the second test there. The inputs guaranteed here have so far decided only those signs. A proof must place a divisor in one exact residue class for the given $p$. See [what delays Type II](research/HardPrimes.md).
 
 ## Current attack
 
@@ -107,6 +109,17 @@ The [inverse test](research/Inverse.md) gives a second exact formulation. At eac
 * $a\mid g$ with $11a\le g$ and $a=c+kr$ or $a=c+kt$ for some $k\ge1$.
 
 [Lean proves the equivalence](ESC/InverseMordell.lean). The [unit quotient](research/One.md) recovers a classical sufficient family. We still need to show that the two complete tests cannot fail together. [Four solvable primes](research/Blind.md) invalidate the earlier restricted search by exact divisors and two remainders.
+
+## Publication candidates (December 2026)
+
+None of these results settles Erdős–Straus. They are ranked by how likely each is to stand as a short paper or note. **Novelty is not established for any of them.** Each needs a literature search and an outside referee before submission.
+
+1. **Unit-fraction rewrite completeness.** Any two finite lists of positive unit fractions with the same sum are connected by the single reversible move $1/(an)\leftrightarrow1/((a+1)n)+1/(a(a+1)n)$. Erdős–Straus is equivalent to reaching three terms from four copies of $1/n$. *Status:* connectivity checked in Lean ([Refinement.complete](ESC/Refinement.lean)), bounds on intermediate length on paper ([notes](research/Refinement.md)). *Still needed:* check whether connectivity is folklore, and formalize the length bound.
+2. **A checked library of exact reductions.** 173 Lean modules with about 1,220 stated theorems and lemmas, including 36 equivalences with the conjecture, [equivalence with the formal Erdős Problem 242](ESC/Equivalence.lean) and a [terminating decision procedure for each prime](ESC/AttackTree.lean). *Status:* Lean, with axioms restricted by [Audit.lean](Audit.lean). *Still needed:* consolidation and documentation. Most statements are reformulations, so this is a formalization report rather than new number theory.
+3. **Limits of construction methods.** Fixed rational rules from a quadratic representation succeed on only $O(X^{1/2+\varepsilon})$ primes in unit-square classes ([QuadraticMenus](research/QuadraticMenus.md), paper). For every $m\ge2$ there are arbitrarily large primes $p\equiv1\bmod m$ where mixed signs reach length one while every conventional sign needs length at least $(4m+1)^2+1$ ([MixedFrame.separation](ESC/MixedFrame.lean), Lean). Adjacent fixed-sum pairs cannot both divide ([Neighbor.separate](ESC/Neighbor.lean), Lean). A reciprocity lemma explains most delayed indices at the hardest observed primes ([HardPrimes](research/HardPrimes.md), paper and computation). *Still needed:* a unifying theorem. Mordell's classical obstruction and Elsholtz–Tao already cover the general idea, so without one this is a survey.
+4. **One versus two copies of a prime factor.** At a prescribed moving offset, divisors of $K$ typically miss both targets while divisors of $\operatorname{rad}(K)^2$ reach every residue, with $o(X/(\log X)^{3/2})$ exceptions in a split family ([MovingOffset](research/MovingOffset.md)). *Status:* finite count in Lean ([Ternary](ESC/Ternary.lean)), sieve on paper. *Still needed:* its exceptional-set bound is weaker than those in the [literature](research/Literature.md), so the interest is the mechanism alone.
+
+**Not candidates.** Finite verifications (the literature reaches $10^{18}$), single-prime certificates and the claim audits. The audits are better filed as issues on the projects they concern.
 
 ## Proof map
 

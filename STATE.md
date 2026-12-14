@@ -1,8 +1,10 @@
 # Project state
 
-**Open as of December 13, 2026, Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 14, 2026, Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
+
+**Where the remaining step stands.** [HardPrimes](research/HardPrimes.md) identifies the main observed cause of delayed Type II hits. At three hard primes, 52 of 62 delayed indices have $M+i$ built only from quadratic residues modulo $p$. A reciprocity lemma then rules out the second test at that index (paper, not in Lean). Burgess's bound limits this obstruction to about half of the QuickII range for large $p$ (paper, from the published theorem). The guaranteed inputs here have so far decided only such quadratic signs. Closing the gap requires forcing a divisor into one exact residue class for the given $p$. See the [December 14 decision](WORKQUEUE.md#reassessment-on-december-14).
 
 **Neither proof nor counterexample.** The Lean reduction [RemainderPair.conjecture_iff](ESC/RemainderPair.lean) leaves one implication involving two Euclidean divisions. [Numerator.conjecture_iff](ESC/Numerator.lean) identifies the same gap as the existence of a larger representable numerator. A constructive proof of either implication would suffice.
 
