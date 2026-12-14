@@ -75,6 +75,8 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.MixedFrame.split_cost
 #print axioms ESC.MixedFrame.inverse_cost
 #print axioms ESC.MixedFrame.separation
+#print axioms ESC.MixedFrame.redundant
+#print axioms ESC.MixedFrame.at_225289
 #print axioms ESC.HalfPivot.peel
 #print axioms ESC.HalfPivot.pair_iff
 #print axioms ESC.HalfPivot.route

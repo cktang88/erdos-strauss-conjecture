@@ -1,5 +1,5 @@
 """Exact comparisons on specified inputs. A mixed row can be built without a solution search."""
-from math import gcd
+from math import gcd, isqrt
 
 from least_supplier import prime, square_divisors, triples
 
@@ -27,6 +27,24 @@ def products(p, x):
         pairs = {(D,n//D) for D in ds if n % D == 0 and (2*D+1) % s == 0}
         assert all((2*R-1) % s == 0 for _,R in pairs)
         yield n, pairs
+
+
+def small_lengths(p, x):
+    """Exhaust mixed and conventional choices at L from one through three."""
+    s = 4*x-p
+    # N = a²d divides x², and x = A a d forces a | x.
+    for n, _ in products(p, x):
+        for a in square_divisors(x):
+            if n % (a*a) or (x*a) % n:
+                continue
+            d = n//(a*a)
+            for length in range(1,4):
+                r = length*s-d
+                if r < 0 or isqrt(r)**2 != r:
+                    continue
+                b = isqrt(r)
+                assert ((2*a*b)**2-1) % s == 0
+                yield s,a,b,length,x//(a*d)
 
 
 def recover(p, x, D, R):
@@ -70,6 +88,26 @@ if __name__ == '__main__':
     assert min(c,75-c) == 29 and (29*29+59) == 12*75
     assert 2*53*4 % 75 == 49
     print('Mixed signs at 87481', xyz)
+    p = 225289
+    ts = list(triples(p,4))
+    xs = {x for t in ts for x in t}
+    assert len(ts) == 53 and len(xs) == 133
+    assert [w for x in xs for w in small_lengths(p,x)] == [(375,2,31,3,172)]
+    assert (2*2*31) % 375 not in (1,374)
+    assert output(375,2,31,3,172) == (p,(56416,33906016,88821539984))
+    print('Only mixed signs at lengths 1–3 for',p)
+    for p in (1201,2521,18481):
+        xs = {x for t in triples(p,4) for x in t}
+        starts = set()
+        for x in xs:
+            for s,a,b,length,A in small_lengths(p,x):
+                if length != 1 or a < 2 or b == 0:
+                    continue
+                r, rem = divmod(s,2*a*b-1)
+                if rem == 0 and r > 1:
+                    assert (2*a*b+1) % r == 0 and (r-p-2*a*(b%2)) % (4*a) == 0
+                    starts.add((s,a,b,r))
+        assert starts == ({(623,3,15,7)} if p == 18481 else set())
     for m in (2,3,11,840):
         b = 4*m+1
         s = 4*m*m*b*b-1

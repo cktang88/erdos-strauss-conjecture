@@ -202,4 +202,40 @@ theorem separation (hm : 2 ≤ m) (N : ℕ) :
   have := split_cost hs₀ hR hprod hneg hpos
   omega
 
+/-- A mixed witness with b² dividing A a L² already falls in the Type II branch. -/
+theorem redundant {M : ℕ} (hp : (4*M+1).Prime) (hm : M%3=0)
+    (hb : 0 < b) (hL : 0 < L) (row : 4*M+1+s=4*A*a*d)
+    (sum : d+b^2=L*s) (hd : b^2 ∣ A*a*L^2) : QuickII M := by
+  have hQ : 0 < 4*A*a := Nat.pos_of_mul_pos_right (show 0 < 4*A*a*d by omega)
+  obtain ⟨q,hq⟩ := Nat.exists_eq_add_of_le (Nat.mul_pos hQ hL)
+  have qeq : 4*A*a*L = 1+q := hq
+  have qprod : (4*M+1)*L+b^2=q*d := by
+    linear_combination L*row + sum + d*qeq
+  obtain ⟨g,u,w,hg,hc,hu,hw⟩ := Nat.exists_coprime' (Nat.gcd_pos_of_pos_right (b^2) hL)
+  have hu' := Nat.pos_of_mul_pos_right (show 0 < u*g by rw [←hu];positivity)
+  have hw' := Nat.pos_of_mul_pos_right (show 0 < w*g by omega)
+  have hdiv : u ∣ A*a*g := by
+    apply (hc.pow_right 2).dvd_of_dvd_mul_left
+    apply Nat.dvd_of_mul_dvd_mul_right hg
+    rwa [←hu,show w^2*(A*a*g)*g=A*a*L^2 by rw [hw];ring]
+  obtain ⟨k,hk⟩ := hdiv
+  have hco : q.Coprime g := by
+    apply Nat.coprime_iff_gcd_eq_one.mpr
+    apply Nat.dvd_one.mp
+    apply (Nat.dvd_add_left (Nat.gcd_dvd_left q g)).mp
+    rw [←qeq]
+    exact (Nat.gcd_dvd_right q g).trans (dvd_mul_of_dvd_right
+      ⟨w,hw.trans (mul_comm ..)⟩ _)
+  have hdiv' : q ∣ w*(4*M+1)+u := by
+    apply hco.dvd_of_dvd_mul_right
+    exact ⟨d,by rw [← qprod,hu,hw];ring⟩
+  obtain ⟨v,hv⟩ := hdiv'
+  apply quick_of_linear (d:=k) hp hm hu' hw' hv
+  calc
+    q+1 = 4*A*a*L := by omega
+    _ = 4*u*w*k := by rw [hw];linear_combination 4*w*hk
+
+theorem at_225289 : Sol 225289 :=
+  solve (L:=3) (by decide) ⟨375,2,31,164,172,by decide,by decide,by decide,by decide⟩
+
 end ESC.MixedFrame

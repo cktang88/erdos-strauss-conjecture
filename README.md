@@ -8,6 +8,14 @@ This project proves reductions in both directions and checks proposed shortcuts.
 
 [Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
+## Why allow different signs?
+
+The [new construction](research/MixedFrame.md) uses $(2ab)^2\equiv1\bmod s$. An earlier geometric construction required a single sign for the inverse. At $s=375$ the value $2ab=124$ is $+1$ modulo 3 and $-1$ modulo 125. This gives
+$$
+\frac4{225289}=\frac1{56416}+\frac1{33906016}+\frac1{88821539984}.
+$$
+[Lean](ESC/MixedFrame.lean) proves the construction and an infinite family in which the two signs save an arbitrarily large amount in the auxiliary squared length for fixed data. The [finite comparison](scripts/mixed_frame.py) across all triples at $225289$ is outside Lean. The [open step](WORKQUEUE.md) is choosing compatible data from an arbitrary input prime.
+
 ## Can four equal terms always be compressed to three?
 
 [Lean proves](ESC/Refinement.lean) that every equality between two finite lists of positive unit fractions can be realized using only the following reversible split, in any order and with repetitions allowed.

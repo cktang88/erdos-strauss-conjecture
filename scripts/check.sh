@@ -173,7 +173,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.HalfPivot.example_small ESC.HalfPivot.example_large ESC.HalfPivot.ordinary \
     ESC.MixedFrame.root_iff ESC.MixedFrame.solve ESC.MixedFrame.of_tight \
     ESC.MixedFrame.conjecture_iff ESC.MixedFrame.at_87481 ESC.MixedFrame.split_cost \
-    ESC.MixedFrame.inverse_cost ESC.MixedFrame.separation \
+    ESC.MixedFrame.inverse_cost ESC.MixedFrame.separation ESC.MixedFrame.redundant ESC.MixedFrame.at_225289 \
     ESC.Directed.Tree.dvd ESC.Directed.Tree.expand ESC.Directed.grow \
     ESC.Directed.criterion \
     ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.family ESC.RatioTransfer.escape \
