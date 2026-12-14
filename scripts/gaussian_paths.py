@@ -1,5 +1,5 @@
 """Compare Gaussian paths, a size-matched interval and the longest initial segment."""
-from math import gcd, isqrt
+from math import gcd, isqrt, lcm
 from probe import early, primes_below
 
 def reps(n):
@@ -60,7 +60,23 @@ def single(p,g):
     return g%c == 0 or any(g%a == 0 and ((a-c)%r == 0 or (a-c)%t == 0)
                            for a in range(c+1,g//11+1))
 
+def frames(p):
+    for e in (1, 2, 4):
+        norm = e*e*p+2
+        bound = isqrt(norm)
+        for t in range(11, bound+1, 12):
+            for E in range(1, bound+1):
+                for F in range(1, bound+1):
+                    q, rem = divmod(E*F-1, t)
+                    if not rem and E*E+F*F+t*t+q*q == norm:
+                        yield E, F, t, q
+
+
 if __name__ == '__main__':
+    assert not list(frames(1201))
+    matrices = list(frames(2521))
+    assert matrices == [(1,36,35,1), (36,1,35,1), (14,84,47,25), (84,14,47,25)]
+    assert all(2521*(2521+t) % lcm(3*E,4*F) for E,F,t,q in matrices)
     out = coordinates(2521)
     assert len(out) == 103 and not any(single(2521,g) for g in out)
     print('2521', pair(2521,out), flush=True)

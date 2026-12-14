@@ -8,6 +8,16 @@ This project proves reductions in both directions and checks proposed shortcuts.
 
 [Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
+## Can four equal terms always be compressed to three?
+
+[Lean proves](ESC/Refinement.lean) that every equality between two finite lists of positive unit fractions can be realized using only the following reversible split, in any order and with repetitions allowed.
+$$
+\frac1{ak}\ \longleftrightarrow\ \frac1{(a+1)k}+\frac1{a(a+1)k}.
+$$
+The challenge is to shorten four copies of $1/n$ without knowing the final list in advance.
+
+One [constructive identity](research/Thirds.md) starts with three copies, changes the ratio of two summands and lets a pair merge. [RatioTransfer.family](ESC/RatioTransfer.lean) constructs both endpoints in a family that includes $322030801$, where a previous search with four terms gets trapped. It remains open how to choose a successful transformation for an arbitrary prime. The [six investigations](research/reviews/Natural.md) include two further geometric approaches and the controls that changed the ranking.
+
 ## The remaining question
 
 For a prime $p=4M+1$ that passes the [four offset exclusions](research/Fifteen.md), fails both [complete Type II tests](research/Remaining.md) and satisfies the [divisor-count restrictions](research/Pointwise.md), must there exist positive $u,a,s$ with

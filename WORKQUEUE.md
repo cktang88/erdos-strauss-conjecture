@@ -1,8 +1,27 @@
 # Ranked work queue
 
-Updated December 13, 2026, Chicago. [State](STATE.md) · [Exact implication](ESC/LongRemainder.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 13, 2026, Chicago. [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
-## Strategy assessment
+## Current strategy after the direct construction review
+
+**Goal.** For every $n\ge2$, compress four copies of $1/n$ into three positive unit fractions. [Refinement.conjecture_iff](ESC/Refinement.lean) proves it suffices and is necessary to do this with the reversible rule
+$$
+\frac1{ak}=\frac1{(a+1)k}+\frac1{a(a+1)k}.
+$$
+Length can increase during a derivation. [Completeness](research/Refinement.md) lets us implement any known equality. A procedure for shortening without a prescribed endpoint is missing.
+
+**Best positive move.** The [change from numerator three](research/Thirds.md) modifies a ratio of two terms and lets a pair merge. [RatioTransfer.family](ESC/RatioTransfer.lean) supplies both the starting representation and a solution for $p=12LABD-t>0$ when $12L\equiv1$ and $B^2D\equiv-4\bmod t$. For a given $p$ it still requires choosing compatible data. The stronger claim that every residual prime belongs to this family is unproved.
+
+## Ranked next assignments
+
+1. **Use the change of numerator in a descent.** Seek a starting sum guaranteed for each $p$. At $\alpha=3$ the diagonal triple lacks an entry divisible by four. A triple with all entries divisible by four already represents $12/p$ upon rescaling. Separate these trivial cases. Try a change of offset between two transfers, with a decreasing integer quantity that forbids reversing the previous step. Fixed-offset moves are reversible. Require a rule for constructing the next state using only the current state and $p$. Test at 3361 and 322030801.
+2. **Find a shortening rule in the [refinement presentation](research/Refinement.md).** Analyze the first new merge after splitting a repeated input. Try changing one term at a time so that the unresolved sum decreases in a well-founded order. Check the [closed pool at 322030801](https://github.com/pasky/erdos-straus/blob/5ac2b318075612a3163cf7a7c0529281619fdb9a/notes/z85/DESCENT.md). Bounded-width recompletion from the canonical seeds is obstructed. Connecting to a known shorter list does not establish shortening.
+3. **Make the [orthogonal construction](research/Orthogonal.md) integral.** Starting with the explicit determinant-four frame, use all five residual coordinates. Vary the first vector as well, because 2521 forbids holding it fixed. Seek an operation preserving the pairwise scalar products and the norm congruences while decreasing the rank. Reject common rotations, which preserve the Gram determinant.
+4. **Choose a [balanced Vieta seed](research/VietaOrbits.md) before decoding.** Derive the negative valuations from an independent representation of $p$ and require control at all other primes. Balanced seeds with no $p$ in the denominators lead only to a classified Type II family. Mere success of the valuation test misses a denominator at 5.
+5. **Test a dependency between two different [forced matrices](research/GaussianPaths.md).** At 3361 all 137 eligible matrices obtained by decreasing row or column operations fail to give a transfer. Any new rule must use more than a single such path. Compare with unrelated matrices and the matched integer interval. Arbitrary unimodular transformations can move any matrix to any other one and would hide the choice.
+6. **Recheck sources and reassess.** Check the [revision log](research/Literature.md) and [six reviews](research/reviews/Natural.md) before extending a calculation. Verify the hypotheses and actual axiom dependencies. Give priority to an independently supplied starting configuration or an argument that forces shortening. Retire tests that reproduce the same information as an ordinary initial interval.
+
+## Previous strategy using a long offset
 
 **Open.** At a Mordell prime $p=4M+1$, assume [QuickII](research/Remaining.md) fails. The exact remaining implication is to supply some prime nonresidue $q$, $p+s=4qW$, $0<s<p$ and $r\mid W^2$ with $s\mid4qr+1$. This follows from [ReflectMark](ESC/ReflectMark.lean) because the direct alternative implies QuickII. Equivalently use the [remainder pair](research/RemainderPair.md) or [scaled identity](research/DyadicSupport.md).
 
@@ -14,7 +33,7 @@ There is no sign requirement. [NegativeOffset](ESC/NegativeOffset.lean) separate
 
 **What would change the assessment.** Produce an offset for the residual prime from data guaranteed before choosing any solution, or derive incompatible consequences from misses on different offsets. A new equivalent formula, a higher finite cutoff or a count that cannot see the specified residue would leave the bottleneck in place.
 
-## Ranked next assignments
+### Earlier proposed tests
 
 1. **Force a divisor while changing the sum.** When $K$ increases by one and $K'$ decreases by one, the two remainders [cannot both divide the same sum](research/Neighbor.md). Retire a one-step transfer at fixed sum. Instead take $N=p+n=K+K'$ odd, $n>0$ even. For odd $0<v=K-K'<N$ the target $H=nN-v^2>0$ dividing $N$ gives a solution with third denominator $p(pm+1)/4$ where $m=N/H$. Indeed $4KK'=H(pm+1)$, and $KK'$ is even. Thus $m\equiv7\bmod8$ automatically. This is a sufficient route. Keep even sums available if odd sums cannot be forced.
    * For $m\equiv7\bmod8$ dividing $N$ test whether $(N/m)(mn-1)$ is a square. Use variable $m$ beyond the [small reciprocal tests](research/SmallRoot.md). A single fixed $m$ returns to factoring $pm+1$.

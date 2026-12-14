@@ -119,6 +119,6 @@ This holds for every allocation of the factors, even when $A,B$ share primes. A 
 
 ## Sources and scope
 
-[Erdős (1965)](https://users.renyi.hu/~p_erdos/1965-10.pdf) and [Erdős–Hall (1976)](https://users.renyi.hu/~p_erdos/1976-40.pdf) studied coverage by divisors of ordinary integers. See also [their group problem](https://users.renyi.hu/~p_erdos/1976-34.pdf) and [Jiang on the two types](https://arxiv.org/abs/2609.09204v2). The comparison here keeps a prescribed growing offset in a thin family of shifted primes. We make no priority claim.
+[Erdős (1965)](https://users.renyi.hu/~p_erdos/1965-10.pdf) and [Erdős–Hall (1976)](https://users.renyi.hu/~p_erdos/1976-40.pdf) studied coverage by divisors of ordinary integers. See also [their group problem](https://users.renyi.hu/~p_erdos/1976-34.pdf) and [Jiang on the two types, withdrawn](https://arxiv.org/abs/2609.09204v2). The comparison here keeps a prescribed growing offset in a thin family of shifted primes. We make no priority claim.
 
 The [OpenAI ERH manuscript](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex#L497-L516) prompted us to track the common indices in a product before averaging. Here the only calculation needed is a finite second moment with five parity-compatible pairs per index. No tensor theorem, ERH, GRH or abc is assumed.

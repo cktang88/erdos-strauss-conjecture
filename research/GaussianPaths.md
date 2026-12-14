@@ -17,4 +17,24 @@ Taking absolute values of the entries preserves the absolute determinant since t
 
 [Lean](../ESC/GaussianPaths.lean) proves that an integral matrix of determinant one and squared norm $n+2$ exists exactly when both $n$ and $n+4$ are sums of two squares. For Mordell primes under QuickII failure it proves this for $n=p,4p,16p$. Primitivity of the sum-of-squares inputs and the selection of particular path coordinates are outside this theorem.
 
+## Can an automatic matrix perform the transfer?
+
+The [change from three terms](Thirds.md) calls for integers $E,F,t>0$ with $EF\equiv1\bmod t$. These give the actual matrix
+$$
+U=\begin{pmatrix}E&q\\t&F\end{pmatrix},\qquad EF-qt=1.
+$$
+Set $R=p(p+t)$. For $p\equiv1\bmod12$ we need $t\equiv11\bmod12$. The remaining test on $U$ is exact for the possibly unreduced data of **RatioTransfer.move**. Seek $A,b>0$ such that
+$$
+t\mid EA+b,\qquad \mathrm{lcm}(3E,4F)\,A b\mid R.
+$$
+Indeed put $r=(p+t)/3$, $k=(p+t)/4$, $s=R/(3EAb)$ and $w=R/(4FAb)$. Then $pr=(EA)bs$, $pk=A(bF)w$ and $3Es=4Fw$. The top equation also implies $t\mid A+bF$. Conversely the data of the transfer supply exactly these conditions. No search is needed to turn such a certificate into a triple.
+
+**The matrix itself cannot always be used unchanged.** At 2521 the only nonnegative matrices at the three specified norms with $E,F>0$ and $t\equiv11\bmod12$ give the following tuples $(E,F,t,q)$.
+$$
+(1,36,35,1),\quad(36,1,35,1),\quad(14,84,47,25),\quad(84,14,47,25).
+$$
+All four fail even $\mathrm{lcm}(3E,4F)\mid R$. At 1201 there are none. The [integer enumeration](../scripts/gaussian_paths.py) uses $q=(EF-1)/t$ and bounds each entry by the square root of the required squared norm. At both primes the [forward search](../scripts/thirds.py) gives working matrices at $t=23$ with $(E,F)=(8,3)$ and $(4,6)$ respectively. They have different norms. These primes have Type II solutions, so these controls concern direct use of the matrices under the sum-of-squares conditions alone.
+
+**Trying the whole reduction.** [The second check](../scripts/matrix_transfer.py) takes all nonnegative starting matrices, including those from imprimitive sums of squares. Close the set under any row or column subtraction keeping the entries nonnegative. At 2521 a successful matrix appears with $(E,F,t,q,A,b)=(8,3,23,1,2,53)$. At 3361 there are 36 starting matrices, 1,935 after closure and 137 with eligible $t$. Eighteen pass $\mathrm{lcm}(3E,4F)\mid R$ and **none** pass the full certificate, even with unreduced ratios allowed. The one-sided search succeeds outside this closure with $t=107$, giving $(867,27234,1556069058)$. This defeats the proposed rule on the sum-of-squares inputs alone. Requiring global Type II failure would be stronger.
+
 **Sources.** December 14 UTC. [Marín's December 9 Lean project](https://github.com/karlesmarin/zagier-windmill-lean/tree/269e9f453f26453df68dff83a2a81c4dc8c3e06c) and [Rickards on topographs](https://arxiv.org/abs/2408.14405v3) motivated the Farey viewpoint. The construction here uses only the displayed determinant and the two-squares theorem. I also checked [ceiling fractions](https://arxiv.org/abs/2605.04551v3), [Pasky](https://github.com/pasky/erdos-straus/tree/5ac2b318075612a3163cf7a7c0529281619fdb9a), [AI results](https://github.com/RakTikoo/erdos-straus-certified-results/tree/2baed8e2c80637dd1e0923cd9313e29e33e61bc9), [recent Lean work](https://github.com/derekblair/math-proofs/commit/210af353f3d165c5b15d45dde1bf2db48818f9df), [OpenAI](https://github.com/openai/math/pull/8) and [notebook listings](https://github.com/search?q=erdos-straus+language%3A%22Jupyter+Notebook%22&type=repositories). OpenAlex returned 503 and Problem 242 returned 403.
