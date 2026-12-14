@@ -23,6 +23,7 @@ python3 -B scripts/crt_shear.py
 python3 -B scripts/form_exchange.py
 python3 -B scripts/lattice_basis.py
 python3 -B scripts/directed_signs.py
+python3 -B scripts/scaled_frame.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -179,6 +180,12 @@ if [[ ${1:-} == --replay ]]; then
     ESC.MixedFrame.conjecture_iff ESC.MixedFrame.at_87481 ESC.MixedFrame.split_cost \
     ESC.MixedFrame.inverse_cost ESC.MixedFrame.separation ESC.MixedFrame.redundant ESC.MixedFrame.at_225289 \
     ESC.PrimeSeed.centered ESC.PrimeSeed.other ESC.PrimeSeed.supply \
+    ESC.ScaledFrame.root_iff ESC.ScaledFrame.solve ESC.ScaledFrame.fromProduct \
+    ESC.ScaledFrame.residue ESC.ScaledFrame.makeRow ESC.ScaledFrame.start \
+    ESC.ScaledFrame.finish ESC.ScaledFrame.first ESC.ScaledFrame.at_225289 \
+    ESC.ScaledFrame.at_2457529 ESC.ScaledFrame.at_124138249 ESC.PairedNorm.prime \
+    ESC.PairedNorm.mul ESC.PairedNorm.confined ESC.PairedNorm.frame \
+    ESC.PairedNorm.split ESC.PairedNorm.conjecture_iff ESC.PairedNorm.outside \
     ESC.Directed.Tree.dvd ESC.Directed.Tree.expand ESC.Directed.grow \
     ESC.Directed.criterion \
     ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.family ESC.RatioTransfer.escape \

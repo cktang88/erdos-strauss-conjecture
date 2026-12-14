@@ -12,3 +12,9 @@ All six authors first checked current sources and worked separately. Each comple
 | [Classify rows on primes](../PrimeAutomata.md) | The exchange reviewer checked the actual hypotheses of FHRSS Proposition 3.8 and Adamczewski–Drmota–Müllner Theorem 1.4 and the density transfer. | Limit the conclusion to the exact decisions studied. Choosing some solution remains possible. |
 
 The parent recompiled the C++17 scan with assertions, ran the four Python replays and incorporated the corrections above. The longer C++ scan runs separately from the Lean check.
+
+## Additional parent work
+
+* The shear author independently checked the [unbounded comparison](../ScaledFrame.md#unbounded-savings-for-a-fixed-unordered-triple), including the unit classes, the affine prime progression, rigidity of $d$ and reversal. The same $s$ permits a different solution at $a=1$. There is no claim that all triples at the prime are expensive.
+* The length author checked the hypotheses in both Lean modules and reran the [scaled tests](../../scripts/scaled_frame.py). An independent Cartesian enumeration of $X=Aad$ with reversal gave 17 normalized records and 20 decompositions at 9601, and 27 and 30 at 67369. Neither has a scaled hit at $(3,2)$. Scanning $c$ independently recovered both splits at 67369. All 15 proposed indices failed both tests. The two primes have QuickII witnesses at index 5.
+* The additional observation about primitive values of the discriminant-$p$ form is a direct paper calculation. Only the existence of the split and the exclusion for $12ij(i+j)$ are claimed in Lean for that argument.

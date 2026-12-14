@@ -117,6 +117,8 @@ public import ESC.RatioTransfer
 public import ESC.Directed
 public import ESC.MixedFrame
 public import ESC.PrimeSeed
+public import ESC.ScaledFrame
+public import ESC.PairedNorm
 public import ESC.HalfPivot
 public import ESC.GaussianPaths
 public import ESC.TwoReturns
