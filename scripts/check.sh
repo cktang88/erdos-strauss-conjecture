@@ -14,6 +14,7 @@ python3 -B scripts/ternary.py
 python3 -B scripts/negative_offset.py
 python3 -B scripts/quotient_checks.py
 python3 -B scripts/vieta_orbits.py
+python3 -B scripts/thirds.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -164,7 +165,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.NegativeOffset.sol_iff ESC.NegativeOffset.conjecture_iff ESC.NegativeOffset.example1129 ESC.NegativeOffset.example2521 \
     ESC.Refinement.Path.sound ESC.Refinement.equalParts ESC.Refinement.complete ESC.Refinement.four ESC.Refinement.conjecture_iff \
     ESC.GaussianPaths.frame_iff ESC.GaussianPaths.forced \
-    ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.escape \
+    ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.family ESC.RatioTransfer.escape \
     ESC.TwoReturns.force ESC.TwoReturns.bound ESC.TwoReturns.second ESC.TwoReturns.example69001 \
     ESC.LongRemainder.unique ESC.LongRemainder.test ESC.Neighbor.separate ESC.LongRemainder.solve ESC.LongRemainder.sol_iff ESC.LongRemainder.conjecture_iff \
     ESC.Reserve56.prime_of_neg ESC.Reserve56.hit_iff ESC.Reserve56.force \

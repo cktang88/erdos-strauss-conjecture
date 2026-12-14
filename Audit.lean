@@ -61,6 +61,7 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.RatioTransfer.read
 #print axioms ESC.RatioTransfer.move
 #print axioms ESC.RatioTransfer.solve
+#print axioms ESC.RatioTransfer.family
 #print axioms ESC.RatioTransfer.escape
 #print axioms ESC.TwoReturns.force
 #print axioms ESC.TwoReturns.bound
