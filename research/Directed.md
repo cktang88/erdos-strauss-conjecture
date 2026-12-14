@@ -69,3 +69,41 @@ assert a in T and tuple(d*c for d,c in zip(a,(5040144,14040,216))) == (325*L,)*3
 ~~~
 
 The distinction from the [Pasky obstruction](https://github.com/pasky/erdos-straus/blob/5ac2b318075612a3163cf7a7c0529281619fdb9a/notes/z85/DESCENT.md) is the unbounded number of live terms. The computations here concern the new directed stages. [Depth results](https://github.com/DiVitoTommaso/egyptian-fractions-depth), [Trybushnyi v2](https://arxiv.org/abs/2611.14167v2), [Lean searches](https://github.com/Adeel-19U/erdos-straus-lean/tree/e709fd6011fb184e9f31291c89cbc0d14bd67f64) and [Egyptian fraction notebooks](https://github.com/top400/egyptian-fractions-project/tree/d6e7417b741dd5dd6f6f2ceb6605bd9f24a9e689) supply no premises to this argument.
+
+## The first negative prime and the two possible changes
+
+This paper result restricts the [directed stages](Directed.md). Fix a prime $p\equiv1\bmod4$, write $\chi$ for the Legendre symbol modulo $p$, call a prime negative or positive according as $\chi$ is $-1$ or $+1$, and count negative prime factors of a stage $L=pF$ with multiplicity. Assume $p\nmid F$. A Type I triple in the stage requires **at least two** occurrences. A Type II triple requires **at least one**. In particular a stage with exactly one can only succeed through Type II. The location of the occurrences determines which of the two enlargement formulas is possible.
+
+### Extracting the signs
+
+For any triple supported on $L$, pass to its actual least common multiple $pH$. The three positive masses obtained by dividing $pH$ by the denominators have gcd one and sum $4H$. At least one denominator is divisible by $p$ by the cleared equation. Three multiples are impossible since their reciprocal sum is at most $3/p$. The masses therefore take one of two forms
+$$
+(pa,pv,A)\quad\text{or}\quad(pa,A,v).
+$$
+After removing the displayed factors of $p$, each of $a,v,A$ divides $H$. They are pairwise coprime. A common prime divisor of two divides $4H$, hence also the third mass, contradicting primitivity. Write $H=aAvd$.
+
+In Type I, $4aAvd=p(a+v)+A$. Thus $4dav\equiv1\bmod p$. Also $s=4Aad-p$ satisfies $sv=pa+A$ and $s\mid 4a^2d+1$ by multiplying by $4ad$. As $s\equiv3\bmod4$, we have $(d/s)=-1$ in Jacobi notation. This equals $\chi(d)$ by reciprocity since $s\equiv-p\bmod4d$. The odd part gives equality by the two sign reversals, and for even $d$ the residues $s,-p$ agree modulo eight. Therefore
+$$
+\chi(d)=\chi(av)=-1 .
+$$
+The negative occurrences in $d$ and $av$ are counted separately in $H$, even if they are the same prime.
+
+In Type II, $4aAvd=pa+A+v$. Put $s=4aAd-1$, so $sv=pa+A$. Then $\chi(Av)=\chi(s)=(p/s)=-(aA/s)=-(d/s)=-1$. Here $a,A,d$ are units modulo $s$, and $(d/s)=1$ follows from $s\equiv-1\bmod4d$ by reciprocity, including the factor two if present. This forces a negative occurrence in $Av$.
+
+### Exact first negative step
+
+Suppose the old closed stage $pF$ has no negative factors. Let $q$ be any negative prime with $q-1\mid pF$. Success at $qpF$ is equivalent to finding **old** positive factors $a,A,d,V$ such that
+$$
+aAdV\mid F,\qquad pa+A=qV(4aAd-1).
+$$
+In fact $q$ must divide exactly one of $A,v$ in Type II. Swap them to put $v=qV$. Conversely these factors give the denominators $AqVd,paqVd,paAd$, all divisors of the new stage. Thus only the first enlargement formula can work, with one old group kept whole. This rule still requires a compatible old factorization. The character test alone does not force the division.
+
+If two distinct negative primes are available and a Type I triple appears on adjoining both, the negative factor in $d$ enters all denominators. The other enters exactly two, since it occurs in $av$. Thus **the same triple realizes either enlargement formula by changing the order** whenever both intermediate stages fail. For $p=2521$, take $F=65520=26(p-1)$. Both 11 and 17 are available and negative. Neither alone succeeds. The triple $(748,4004,42899857)$ works with both. Its gcd is 11, and only the middle denominator is prime to 17.
+
+### Why a universal two-occurrence rule fails
+
+At $p=51769$ the least closed multiple of $p$ already contains two negative primes, 89 and 179. Even allowing arbitrary additional powers of **all positive primes** cannot give a successful closed stage with just these two negative occurrences. The minimum is three for each type. For the [exact replay](../scripts/directed_signs.py), enumerate all 48 sorted solutions, compute the least closed multiple of each lcm by adjoining prime predecessors, then count negative occurrences. Every closed stage supporting that triple must contain this closure. This disproves a cap of two on the total number of negative occurrences. It makes no such claim for the number added after the initial closure.
+
+### Source check
+
+December 13 Chicago evening. [Kalmynin](https://arxiv.org/abs/1706.07343) supplies the predecessor context. [Practical numbers](https://arxiv.org/abs/2612.01830v1) and [sums of distinct divisors](https://arxiv.org/abs/2609.25446v1) concern different additive restrictions. OpenAlex returned [Liu's inverse divisor-sum work](https://doi.org/10.5281/zenodo.24885065). Its abstract concerns a prescribed first term and stabilizer quotient. The [Trybushnyi revision](https://arxiv.org/abs/2611.14167v2), [Pasky](https://github.com/pasky/erdos-straus/commit/89752005d0c30e3515dbe4e49887d30711f3cc20), [Lean range](https://github.com/Adeel-19U/erdos-straus-lean/commit/e709fd6011fb184e9f31291c89cbc0d14bd67f64), [AI catalogue](https://github.com/RakTikoo/erdos-straus-certified-results/commit/2baed8e2c80637dd1e0923cd9313e29e33e61bc9), [OpenAI](https://github.com/openai/math/commit/0a7d702ba75db81ba09de7600adeefcd637588c1) and [notebook](https://github.com/top400/egyptian-fractions-project/commit/d6e7417b741dd5dd6f6f2ceb6605bd9f24a9e689) were checked for updates. No external code or new theorem is needed here. The Type I sign for $d$ already occurs in [Remaining](Remaining.md).

@@ -19,6 +19,10 @@ python3 -B scripts/frame_group.py
 python3 -B scripts/primitive_orbit.py
 python3 -B scripts/auxiliary_frame.py
 python3 -B scripts/mixed_frame.py
+python3 -B scripts/crt_shear.py
+python3 -B scripts/form_exchange.py
+python3 -B scripts/lattice_basis.py
+python3 -B scripts/directed_signs.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -174,6 +178,7 @@ if [[ ${1:-} == --replay ]]; then
     ESC.MixedFrame.root_iff ESC.MixedFrame.solve ESC.MixedFrame.of_tight \
     ESC.MixedFrame.conjecture_iff ESC.MixedFrame.at_87481 ESC.MixedFrame.split_cost \
     ESC.MixedFrame.inverse_cost ESC.MixedFrame.separation ESC.MixedFrame.redundant ESC.MixedFrame.at_225289 \
+    ESC.PrimeSeed.centered ESC.PrimeSeed.other ESC.PrimeSeed.supply \
     ESC.Directed.Tree.dvd ESC.Directed.Tree.expand ESC.Directed.grow \
     ESC.Directed.criterion \
     ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.family ESC.RatioTransfer.escape \

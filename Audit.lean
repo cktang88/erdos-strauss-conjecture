@@ -77,6 +77,9 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.MixedFrame.separation
 #print axioms ESC.MixedFrame.redundant
 #print axioms ESC.MixedFrame.at_225289
+#print axioms ESC.PrimeSeed.centered
+#print axioms ESC.PrimeSeed.other
+#print axioms ESC.PrimeSeed.supply
 #print axioms ESC.HalfPivot.peel
 #print axioms ESC.HalfPivot.pair_iff
 #print axioms ESC.HalfPivot.route
