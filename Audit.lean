@@ -51,6 +51,17 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.LongRemainder.sol_iff
 #print axioms ESC.LongRemainder.conjecture_iff
 #print axioms ESC.Neighbor.separate
+#print axioms ESC.Refinement.Path.sound
+#print axioms ESC.Refinement.equalParts
+#print axioms ESC.Refinement.complete
+#print axioms ESC.Refinement.four
+#print axioms ESC.Refinement.conjecture_iff
+#print axioms ESC.GaussianPaths.frame_iff
+#print axioms ESC.GaussianPaths.forced
+#print axioms ESC.RatioTransfer.read
+#print axioms ESC.RatioTransfer.move
+#print axioms ESC.RatioTransfer.solve
+#print axioms ESC.RatioTransfer.escape
 #print axioms ESC.TwoReturns.force
 #print axioms ESC.TwoReturns.bound
 #print axioms ESC.TwoReturns.second
