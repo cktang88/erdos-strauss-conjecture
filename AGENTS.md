@@ -23,6 +23,7 @@ A proposal that ends in "it remains to show that some divisor of $N$ lies in the
 * Test any claimed mechanism at the hard primes in [HardPrimes](research/HardPrimes.md) (8803369, 1001547692209, 100001296903369) and the program B suite, not at primes with early Type II hits.
 * Do not open a new file in `research/` unless the milestone calls for it. Put results in the program notebook.
 * Do not add equivalences of the form `conjecture_iff` unless a milestone asks for one.
+* Use computation only to suggest a statement to prove or to kill a lemma or milestone ([Computation](PROGRAM.md#computation)). Finite checks are never progress by themselves.
 
 ## After a round
 

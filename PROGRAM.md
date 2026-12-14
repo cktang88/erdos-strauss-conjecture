@@ -18,6 +18,10 @@ Examples are the second QuickII test (a divisor of $x^2$ in the class $-x$ modul
 
 The quadratic part of (D) is understood. By [HardPrimes](research/HardPrimes.md), reciprocity turns the quadratic character of the relevant divisors modulo $q$ into the character modulo $p$, and Burgess's bound controls that on long ranges. What remains is the exact class, with no known reciprocity and only a polylogarithmic count.
 
+**The sharpest form.** In the [forms picture](programs/C.md#december-14-2026--c3-set-up), the simplest Type I hits are representations $p=xy+yz+zx$ with $z$ even and $x\equiv z-1\pmod{2z}$, that is, binary forms with $AC-B^2=p$ plus one congruence. Reduction theory controls inequalities, and genus theory controls congruences with a fixed modulus. (D) is a congruence whose **modulus depends on the solution itself**, and no known tool controls that.
+
+**Status.** No known route leads to a full proof. The programs aim at what can be proved: barrier theorems (B), infinite families and formal proofs (A, C), and one long shot, a correspondence that removes the moving modulus (C3).
+
 ## The gate
 
 Before any work starts, the proposer writes **one sentence: what is left to prove at an arbitrary residual prime if the proposal succeeds?** A reviewer classifies the answer. The proposal is rejected if the answer is of type D, S, R, F, M, A or U. It is accepted only if it is of type G, B, X or P.
@@ -64,10 +68,12 @@ Notebook: [programs/B.md](programs/B.md). Goal: theorems that say which informat
 
 ### C. Search for a guarantee
 
-Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the full proof. It accepts only proposals of types G and X. Direction 2 was killed on December 14; direction 1 remains.
+Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the full proof. It accepts only proposals of types G and X. Direction 2 was killed on December 14; directions 1 and 3 remain.
 
 1. **Exact positivity (X).** Classical existence theorems for every prime, such as sums of two or three squares, come from exact formulas: representation numbers equal class numbers or divisor sums of a character, which are positive by identity. Find whether a natural weighted count of Type I or Type II solutions equals such a quantity. First milestone: compute the counts of each type for all residual primes below $10^6$ and test them against class numbers $h(-kp)$, $h(-4kp)$ and representation numbers of small forms. *Kill:* no exact relation among the natural candidates after that test.
 2. **Guarantee from primality (G).** *Killed December 14:* [B2](programs/B.md#december-14-2026--b2-first-milestone) found that below $10^7$ every non-square composite in the six classes has a coprime Type I or II hit from the same tests, and no odd square does, so success tracks non-squareness, not primality (finite evidence). Original text: program B.2 decides whether primality is essential. If it is, look for structure that exists only for primes, such as splitting in a fixed cyclotomic field, Gauss and Jacobi sums, and the explicit factorization of $p$ in $\mathbb Z[\zeta_{24}]$. The structure must give a **fully factored** integer $N$ with a divisor in the exact class required by (D). Representations used only for their signs are type S and are rejected. *Kill:* the first milestone of B.2 shows that composite inputs behave like primes, or a candidate only gives signs.
+
+3. **A correspondence without a moving modulus (G).** Find a correspondence in which the congruence of the forms picture becomes an inequality, so that reduction theory or a pigeonhole argument forces a solution, as in Fermat's two-square theorem. Paper mathematics. *Kill:* every candidate still leaves a congruence whose modulus depends on the solution.
 
 ## Round protocol
 
@@ -77,6 +83,15 @@ Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the 
 4. Have a different agent try to refute it.
 5. Update the program notebook, [DeadEnds](research/DeadEnds.md) if anything died, and the queue. Do not open a new research note unless the milestone asks for one.
 6. Every fifth round, write a retrospective in the notebook: which milestones moved, which were killed, and whether the program should continue.
+
+## Computation
+
+A finite check proves nothing about all primes; the conjecture has been verified by computer far beyond any range used here without being settled. Computation has two legitimate jobs only:
+
+1. suggest the exact statement to prove, as tables suggested the classical formulas for sums of squares;
+2. kill a false lemma or a milestone before anyone spends time proving it.
+
+A round that consists only of computation counts only if it kills a milestone or a candidate lemma. Results that rest on finite data are labeled as such, and a direction killed on finite data is a judgment, not a theorem.
 
 ## Measures of progress
 
