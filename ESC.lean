@@ -114,6 +114,9 @@ public import ESC.LongRemainder
 public import ESC.Neighbor
 public import ESC.Refinement
 public import ESC.RatioTransfer
+public import ESC.Directed
+public import ESC.MixedFrame
+public import ESC.HalfPivot
 public import ESC.GaussianPaths
 public import ESC.TwoReturns
 public import ESC.Reserve56

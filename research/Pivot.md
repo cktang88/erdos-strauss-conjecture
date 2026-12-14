@@ -72,3 +72,21 @@ assert check(2521) is None
 assert check(3361) == (1,1,58,1)
 assert check(322030801) == (3,127,8866,1651)
 ```
+
+## The two opposite inverses
+
+The following broader rule permits any positive $a$ in the intermediate ratio. It also removes the requirement that the intermediate triple be reached from the particular $1/p$ sources above. It characterizes this family of even multipliers, not every possible change of numerator.
+
+[HalfPivot.pair_iff and route](../ESC/HalfPivot.lean) start with $p+s=4X$, $p,s>0$. The following conditions on $D,R$ suffice to construct both a triple for $2/p$ and a triple for $4/p$,
+$$
+DR\mid X^2,\qquad 2D\equiv-1\bmod s,\qquad 2R\equiv1\bmod s.
+$$
+They are equivalent to the existence of a factorization
+$$
+X=am\ell A,\qquad m\ell=Fd,\qquad s\mid2a^2m+1,\qquad 2\ell F\equiv1\bmod s .
+$$
+Indeed, put $g=\gcd(D,X)$, $a=D/g$, $U=X/g$. Since $D\mid X^2$, coprimality gives $a\mid g$. Set $m=g/a$. Now $R\mid mU^2$. Take $\ell=\gcd(R,U)$, $F=R/\ell$, $A=U/\ell$. Then $F\mid m\ell$ by the same cancellation, so take $d=m\ell/F$. Conversely $D=a^2m$, $R=\ell F$ work and $X^2=DRdA^2$.
+
+At first denominator $2X$ for $2/p$, the other terms have denominator ratio $2\ell A:pa$ with multiplier $m(2\ell A+pa)/s$. The numerator change with $E=2\ell$ sends this to $A:paF$ with multiplier $d(A+paF)/s$, and changes $2X$ to $X$. Thus the [mixed construction](MixedFrame.md) has $N=(aF)^2d=DR$ here. If both $D,R$ already divide $X$, [HalfPivot.ordinary](../ESC/HalfPivot.lean) gives QuickII for primes $p\equiv1\bmod12$. Only a pair using at least one divisor outside $X$ can address the residual case.
+
+[Replay the checks](../scripts/mixed_frame.py). The two examples use $(D,R)=(1,29)$ and $(127,7318883)$. For $2521$ every first denominator from all nine triples fails the broader pair criterion. This is exhaustive because the constructed triple contains $X$. At that prime the [auxiliary construction](Auxiliary.md) succeeds instead.

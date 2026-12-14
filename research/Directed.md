@@ -1,6 +1,6 @@
 # Directed splitting and the first shortening
 
-Paper proof, December 13, 2026 Chicago. This extends [Refinement](Refinement.md). For an initial failure, the missing statement is that at some later stage one of two quotients below is an available prime.
+The criterion and forward construction are [proved in Lean](../ESC/Directed.lean). The recurrence and computations below are on paper and in Python. This extends [Refinement](Refinement.md). For an initial failure, the missing statement is that at some later stage one of two quotients below is an available prime.
 
 ## A directed normal form
 

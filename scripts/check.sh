@@ -15,6 +15,10 @@ python3 -B scripts/negative_offset.py
 python3 -B scripts/quotient_checks.py
 python3 -B scripts/vieta_orbits.py
 python3 -B scripts/thirds.py
+python3 -B scripts/frame_group.py
+python3 -B scripts/primitive_orbit.py
+python3 -B scripts/auxiliary_frame.py
+python3 -B scripts/mixed_frame.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
@@ -165,6 +169,13 @@ if [[ ${1:-} == --replay ]]; then
     ESC.NegativeOffset.sol_iff ESC.NegativeOffset.conjecture_iff ESC.NegativeOffset.example1129 ESC.NegativeOffset.example2521 \
     ESC.Refinement.Path.sound ESC.Refinement.equalParts ESC.Refinement.complete ESC.Refinement.four ESC.Refinement.conjecture_iff \
     ESC.GaussianPaths.frame_iff ESC.GaussianPaths.forced \
+    ESC.HalfPivot.peel ESC.HalfPivot.pair_iff ESC.HalfPivot.route \
+    ESC.HalfPivot.example_small ESC.HalfPivot.example_large ESC.HalfPivot.ordinary \
+    ESC.MixedFrame.root_iff ESC.MixedFrame.solve ESC.MixedFrame.of_tight \
+    ESC.MixedFrame.conjecture_iff ESC.MixedFrame.at_87481 ESC.MixedFrame.split_cost \
+    ESC.MixedFrame.inverse_cost ESC.MixedFrame.separation \
+    ESC.Directed.Tree.dvd ESC.Directed.Tree.expand ESC.Directed.grow \
+    ESC.Directed.criterion \
     ESC.RatioTransfer.read ESC.RatioTransfer.move ESC.RatioTransfer.solve ESC.RatioTransfer.family ESC.RatioTransfer.escape \
     ESC.TwoReturns.force ESC.TwoReturns.bound ESC.TwoReturns.second ESC.TwoReturns.example69001 \
     ESC.LongRemainder.unique ESC.LongRemainder.test ESC.Neighbor.separate ESC.LongRemainder.solve ESC.LongRemainder.sol_iff ESC.LongRemainder.conjecture_iff \
