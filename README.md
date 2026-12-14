@@ -8,9 +8,19 @@ This project proves reductions in both directions and checks proposed shortcuts.
 
 [Current state](STATE.md) · [Ranked work queue](WORKQUEUE.md) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
+## What a counterexample would imply
+
+[Lean now proves](ESC/PairedNorm.lean) that a counterexample would give a prime $p=4M+1$ with a positive split
+$$
+M=i+j,\qquad c^2=p+12ij.
+$$
+A [pair of norms](research/PairedNorm.md) forces the square. It also limits how the split can be used. Every prime factor of $12ij(i+j)$ is a quadratic residue modulo $p$. A Type I solution needs a common factor divisible by a nonresidue.
+
+[PrimeSeed.supply](ESC/PrimeSeed.lean) finds nonresidue primes from $p$ and a prescribed determinant. [ScaledFrame.start](ESC/ScaledFrame.lean) builds integral rows from these primes. The open question is how to choose a row with the required divisor. See the [ranked work queue](WORKQUEUE.md) and [controls for failed selection rules](research/PairedNorm.md).
+
 ## Why allow different signs?
 
-The [new construction](research/MixedFrame.md) uses $(2ab)^2\equiv1\bmod s$. An earlier geometric construction required a single sign for the inverse. At $s=375$ the value $2ab=124$ is $+1$ modulo 3 and $-1$ modulo 125. This gives
+The [mixed construction](research/MixedFrame.md) uses $(2ab)^2\equiv1\bmod s$. An earlier geometric construction required a single sign for the inverse. At $s=375$ the value $2ab=124$ is $+1$ modulo 3 and $-1$ modulo 125. This gives
 $$
 \frac4{225289}=\frac1{56416}+\frac1{33906016}+\frac1{88821539984}.
 $$

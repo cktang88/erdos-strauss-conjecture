@@ -55,3 +55,21 @@ Both primes have Type II hits at $h=5$. At $67369$ take $r=25$ in the dual test.
 ## Trying to build the denominator before looking for its divisors
 
 There is a direct way to use the square. Set $s=12ij-r^2>0$ for odd $r$. Then $p+s=c^2-r^2$, so $X=(p+s)/4=UV$ with $U+V=c$. The two factors come for free, and $r\equiv c\bmod 2q$ puts a chosen odd prime $q$ into $U=(c-r)/2$. At $9601$ this can give $i=4,j=2396,c=353$ and $X=7\cdot346=2422$. But at $67369$ **no denominator in any solution** even has $U+V=c$ for either split. For all 97 denominators the replay tests whether $c^2-4X$ is a nonnegative square. Direct divisor enumeration gives the same answer. Thus changing how the two known factors are used cannot rescue this particular restriction.
+
+## Two different ways the new factors can fail
+
+The common factor $d$ divides all three denominators in the Type I construction. For each input we therefore collected the negative primes dividing the gcd of some solution. This is a necessary test for using a proposed prime in $d$.
+
+* At 67369 the negative prime factors of $c(c-1)(c+1)$ over **all** splits are $73,199,1709,9533$. None divides the gcd of any solution. In contrast the norm matrix from $x=80,y=59,u=122,v=109$ contains $v-x=29$, which divides all three terms of $(16936,3042564,29926276140936)$.
+* At 695689 there are 88 triples and 222 distinct denominators. All three initial offsets and the scaled test at $(3,2)$ fail. The sole nonnegative norm choices are $x=416,y=17,u=10,v=417$. The possible absolute entries $|r|,|\ell|,|k|,|w|$ are $41,61,1,833$ up to swaps. None has a negative prime factor. Here the neighboring factors of $c$ do supply a negative prime, 13, dividing the gcd of a solution. QuickII succeeds with $h=18,r=81$.
+
+Run `python3 -B scripts/scaled_frame.py --extended` for both controls. They test the indicated choices in isolation. A general argument needs to explain why some source works under the complete hypotheses.
+
+The surviving primes in these two controls can actually serve as $d$, beyond the necessary gcd condition. Substitution in $4Aad=p+s$ and $4a^2d+1=se$ gives
+
+| $p$ | $s$ | $d$ | $a$ | $A$ | $e$ |
+|---:|---:|---:|---:|---:|---:|
+| 67369 | 375 | 29 | 292 | 2 | 26375 |
+| 695689 | 19 | 13 | 17 | 787 | 791 |
+
+At 695689 both $c$'s are $-1\bmod13$. At 67369 the prime 29 occurs in the matrix. The table verifies compatibility after the fact. Neither construction has yet predicted the other three parameters from that prime.
