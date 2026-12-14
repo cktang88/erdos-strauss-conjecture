@@ -64,10 +64,10 @@ Notebook: [programs/B.md](programs/B.md). Goal: theorems that say which informat
 
 ### C. Search for a guarantee
 
-Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the full proof. It accepts only proposals of types G and X. Two directions qualify today.
+Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the full proof. It accepts only proposals of types G and X. Direction 2 was killed on December 14; direction 1 remains.
 
 1. **Exact positivity (X).** Classical existence theorems for every prime, such as sums of two or three squares, come from exact formulas: representation numbers equal class numbers or divisor sums of a character, which are positive by identity. Find whether a natural weighted count of Type I or Type II solutions equals such a quantity. First milestone: compute the counts of each type for all residual primes below $10^6$ and test them against class numbers $h(-kp)$, $h(-4kp)$ and representation numbers of small forms. *Kill:* no exact relation among the natural candidates after that test.
-2. **Guarantee from primality (G).** Program B.2 decides whether primality is essential. If it is, look for structure that exists only for primes, such as splitting in a fixed cyclotomic field, Gauss and Jacobi sums, and the explicit factorization of $p$ in $\mathbb Z[\zeta_{24}]$. The structure must give a **fully factored** integer $N$ with a divisor in the exact class required by (D). Representations used only for their signs are type S and are rejected. *Kill:* the first milestone of B.2 shows that composite inputs behave like primes, or a candidate only gives signs.
+2. **Guarantee from primality (G).** *Killed December 14:* [B2](programs/B.md#december-14-2026--b2-first-milestone) found that below $10^7$ every non-square composite in the six classes has a coprime Type I or II hit from the same tests, and no odd square does, so success tracks non-squareness, not primality (finite evidence). Original text: program B.2 decides whether primality is essential. If it is, look for structure that exists only for primes, such as splitting in a fixed cyclotomic field, Gauss and Jacobi sums, and the explicit factorization of $p$ in $\mathbb Z[\zeta_{24}]$. The structure must give a **fully factored** integer $N$ with a divisor in the exact class required by (D). Representations used only for their signs are type S and are rejected. *Kill:* the first milestone of B.2 shows that composite inputs behave like primes, or a candidate only gives signs.
 
 ## Round protocol
 

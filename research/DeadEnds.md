@@ -19,3 +19,4 @@ One line per family of approaches. Each family either ends in statement (D) with
 | Small auxiliary length or fixed cutoffs | [LengthMiss](LengthMiss.md), [TwoReturns](TwoReturns.md) | Refuted at specific primes; uniform lower bounds would be (D) | F, D |
 | Decidability by finite automata | [PrimeAutomata](PrimeAutomata.md) | Concerns exact classification, not existence | — |
 | Pell equations and units | (none) | Exponential size violates fact 2 | U |
+| Structure that only primes have (cyclotomic splitting of $p$, Gauss sums modulo $p$) | [programs/B.md](../programs/B.md#december-14-2026--b2-first-milestone) | Below $10^7$ every non-square composite has a coprime hit from the same tests, so primality is not what makes them succeed (finite evidence) | Killed by B2 |
