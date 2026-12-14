@@ -1,8 +1,10 @@
 # Ranked work queue
 
-Updated December 14, 2026, Chicago. [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 14, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
 ## Reassessment on December 14
+
+**This queue is now driven by [PROGRAM.md](PROGRAM.md).** Work is chosen from the milestones of programs [A](programs/A.md), [B](programs/B.md) and [C](programs/C.md) after the gate check. The assignments below are kept for reference. Retired approaches are listed in [DeadEnds](research/DeadEnds.md).
 
 **The test for every task.** At a prime given in advance, the task must use the failure of **all** Type II choices and choose its parameters from $p$ before any triple is known. A new identity, an equivalent reformulation or a check at a prime with an early Type II hit does not pass.
 

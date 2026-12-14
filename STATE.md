@@ -1,6 +1,6 @@
 # Project state
 
-**Open as of December 14, 2026, Chicago.** [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 14, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
 
@@ -261,5 +261,7 @@ With `--replay`, Lean's kernel and Nanoda accepted the exported central results 
 Each of the six parallel lines of work received a separate [agent review](research/reviews). These are internal reviews. External projects are attributed individually, with inspection and local builds distinguished.
 
 ## Resume
+
+Follow [AGENTS.md](AGENTS.md) and [PROGRAM.md](PROGRAM.md). They replace the open-ended procedure below.
 
 Fetch the latest `main` and preserve local work. Compare new primary sources with the last scan before choosing tasks. For each proposed improvement identify the precise remaining implication and test its boundary cases. Keep separate reviews, run `scripts/check.sh` and use `scripts/check.sh --replay` after central changes. Update this state and the queue before pushing reviewed work.
