@@ -18,7 +18,7 @@ Examples are the second QuickII test (a divisor of $x^2$ in the class $-x$ modul
 
 The quadratic part of (D) is understood. By [HardPrimes](research/HardPrimes.md), reciprocity turns the quadratic character of the relevant divisors modulo $q$ into the character modulo $p$, and Burgess's bound controls that on long ranges. What remains is the exact class, with no known reciprocity and only a polylogarithmic count.
 
-**The sharpest form.** In the [forms picture](programs/C.md#december-14-2026--c3-set-up), the simplest Type I hits are representations $p=xy+yz+zx$ with $z$ even and $x\equiv z-1\pmod{2z}$, that is, binary forms with $AC-B^2=p$ plus one congruence. Reduction theory controls inequalities, and genus theory controls congruences with a fixed modulus. (D) is a congruence whose **modulus depends on the solution itself**, and no known tool controls that.
+**The sharpest form.** In the [forms picture](programs/C.md#december-14-2026--c3-set-up), one family of Type II hits comes from representations $p=xy+yz+zx$ with $z$ even and $x\equiv z-1\pmod{2z}$, that is, binary forms with $AC-B^2=p$ plus one congruence. Reduction theory controls inequalities, and genus theory controls congruences with a fixed modulus. (D) is a congruence whose **modulus depends on the solution itself**, and no known tool controls that.
 
 **Status.** No known route leads to a full proof. The programs aim at what can be proved: barrier theorems (B), infinite families and formal proofs (A, C), and one long shot, a correspondence that removes the moving modulus (C3).
 
