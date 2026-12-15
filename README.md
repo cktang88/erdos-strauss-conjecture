@@ -6,7 +6,7 @@ $$\frac4n=\frac1x+\frac1y+\frac1z\;?$$
 
 This project proves reductions in both directions and checks proposed shortcuts. The universal existence step remains open. The Lean proofs use no GRH hypothesis.
 
-[Current state](STATE.md) · [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Publication candidates](#publication-candidates-december-2026) · [All 18 December OpenAI papers](research/OpenAIReview.md) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
+[Current state](STATE.md) · [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Publication candidates](#publication-candidates-december-2026) · [OpenAI through December 12](research/OpenAIReview.md) · [Beal and family 385](programs/C.md#december-15-2026--c3-testing-family-385) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
 ## What a counterexample would imply
 

@@ -1,6 +1,14 @@
 # Ranked work queue
 
-Updated December 14, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 15, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+
+## December 15 decision
+
+**C3 remains open.** [Family 385](programs/C.md#december-15-2026--c3-testing-family-385) fails as a direct transfer. Common rescaling already forces the common prime that Beal would give. In each of the three hard cases the local and archimedean matrix measurements agree on two forms with opposite decisions. The powerful-shift implication also fails on an infinite square model satisfying the two bounded exclusion tests. See the [review](research/reviews/Family385.md).
+
+1. **C1, exact positivity.** This is the next open test with a clear rejection criterion. Specify the proposed count, symmetries, weights and comparison functions before computing. Require the same law at prime and composite nonsquare inputs and zero on the coprime square controls. If the natural candidates fail, close this test. A correlation would not give a proof.
+2. **C3, a different correspondence.** Reopen the height approach only with an explicit reason why failure of every choice implies additional conditions on the marked form. Verify that the proposed measurements separate the paired matrices and explain which hypothesis fails in the square model. Even separation alone would leave the existence step.
+3. **B1 and A1** remain independent deliverables. Neither closes the conjecture. Retain the [program gate](PROGRAM.md#the-gate) for all future rounds.
 
 ## Reassessment on December 14
 

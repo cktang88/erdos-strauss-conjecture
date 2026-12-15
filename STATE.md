@@ -1,8 +1,10 @@
 # Project state
 
-**Open as of December 14, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 15, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
+
+**December 15.** [OpenAI family 385](programs/C.md#december-15-2026--c3-testing-family-385) did not give a proof. The direct Beal argument already has a common prime whenever its power hypotheses hold. Matrices with opposite decisions agree on the data of the raw two-leg comparison at all three hard primes. The square obstruction to a powerful-progression argument is on paper. [Source audit and scope](research/reviews/Family385.md). The corrected forms construction is a sufficient Type II test. No change to the Lean proof dependencies.
 
 **Where the remaining step stands.** [HardPrimes](research/HardPrimes.md) identifies the main observed cause of delayed Type II hits. At three hard primes, 52 of 62 delayed indices have $M+i$ built only from quadratic residues modulo $p$. A reciprocity lemma then rules out the second test at that index (paper, not in Lean). Burgess's bound limits this obstruction to about half of the QuickII range for large $p$ (paper, from the published theorem). The guaranteed inputs here have so far decided only such quadratic signs. Closing the gap requires forcing a divisor into one exact residue class for the given $p$. See the [December 14 decision](WORKQUEUE.md#reassessment-on-december-14). Work now follows the [long-term program](PROGRAM.md). Its first round found that below $10^7$ every non-square composite in the six classes has a coprime Type I or II hit from the same tests, and no odd square does (computation, [B notebook](programs/B.md#december-14-2026--b2-first-milestone)).
 
