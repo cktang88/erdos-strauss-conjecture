@@ -1,6 +1,10 @@
 # Ranked work queue
 
-Updated December 20, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 21, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+
+## December 21 decision
+
+**Add a control to the gate.** Before any type G or X round, state where the mechanism uses a denominator prime to $j$, and check that it fails at the [numerator controls](programs/B.md#december-21-2026--b2-second-milestone-and-b4-numerator-models) $(8,241)$, $(12,1129)$, $(12,2521)$, $(16,83449)$, $(20,2763601)$. C1 candidates must vanish there. The B4 entry needs an independent review.
 
 ## December 20 decision
 

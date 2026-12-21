@@ -29,6 +29,7 @@ python3 -B scripts/hard_primes.py signature 8803369 1001547692209 10000129690336
 python3 -B scripts/pseudo_primes.py --bound 1000000
 python3 -B scripts/pseudo_primes.py --near 1009 1129 1201 1801 1969 2041 --kmax 3000
 python3 -B scripts/xy_forms.py
+python3 -B scripts/numerator_controls.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
