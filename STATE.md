@@ -1,8 +1,10 @@
 # Project state
 
-**Open as of December 15, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 20, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
+
+**December 20.** [OpenAI family 386](research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction) (the rank part of Birch and Swinnerton-Dyer, finiteness of Tate–Shafarevich groups, the elliptic Riemann hypothesis, the Tate conjecture for divisors) was screened and **rejected at the gate**. It concerns rational points and $L$-functions of abelian varieties. The equation has positive rational solutions at every $p$, and every use examined leaves (D). No round was opened and nothing in Lean changed. The screen turned up prior work the repository had not recorded: [Bright–Loughran](https://arxiv.org/abs/1908.02526) compute the Brauer–Manin obstruction for this surface. It is one Hilbert-symbol sign, of which the opposite-sign results proved here and the Elsholtz–Tao square obstruction are instances, and there is no Brauer–Manin obstruction to a solution at any $n\ge2$. This credits earlier work (Yamamoto 1965); it does not turn the remaining step into a theorem. [Dead ends](research/DeadEnds.md) · [review](research/reviews/Family386.md).
 
 **December 15.** [OpenAI family 385](programs/C.md#december-15-2026--c3-testing-family-385) did not give a proof. The direct Beal argument already has a common prime whenever its power hypotheses hold. Matrices with opposite decisions agree on the data of the raw two-leg comparison at all three hard primes. The square obstruction to a powerful-progression argument is on paper. [Source audit and scope](research/reviews/Family385.md). The corrected forms construction is a sufficient Type II test. No change to the Lean proof dependencies.
 

@@ -1,6 +1,10 @@
 # Ranked work queue
 
-Updated December 15, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 20, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+
+## December 20 decision
+
+**No change to the ranking.** [Family 386](research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction) was rejected at the gate (types D, U, S, A) and is recorded in [DeadEnds](research/DeadEnds.md). C1 and C3 stand as written below. One addition: the sign lemma in B1 is Bright–Loughran's Corollary 1.3 (Yamamoto 1965) and must be credited, and B4 should note that their theorems show the Brauer–Manin pairing cannot forbid a solution, which is the opposite direction to the barrier B4 asks for.
 
 ## December 15 decision
 
