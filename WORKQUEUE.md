@@ -1,6 +1,10 @@
 # Ranked work queue
 
-Updated December 21, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+Updated December 27, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
+
+## December 27 decision
+
+**No change to the ranking.** [Family 387](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) (full Birch and Swinnerton-Dyer, Artin holomorphy, synthetic arithmetic cohomology) was rejected at the gate (types D, U, S, A) and is recorded in [DeadEnds](research/DeadEnds.md). Counts of solutions are Dirichlet divisor sums, not $L$-values of abelian varieties, so C1 gains no candidate. Riemann–Roch type existence acts on fixed lattices, so C3 is unchanged.
 
 ## December 21 decision
 
