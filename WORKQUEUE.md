@@ -4,7 +4,7 @@ Updated December 27, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AG
 
 ## December 27 decision
 
-**No change to the ranking.** [Family 387](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) (full Birch and Swinnerton-Dyer, Artin holomorphy, synthetic arithmetic cohomology) was rejected at the gate (types D, U, S, A) and is recorded in [DeadEnds](research/DeadEnds.md). Counts of solutions are Dirichlet divisor sums, not $L$-values of abelian varieties, so C1 gains no candidate. Riemann–Roch type existence acts on fixed lattices, so C3 is unchanged.
+**No change to the ranking.** [Family 387](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) (full Birch and Swinnerton-Dyer, Artin holomorphy, synthetic arithmetic cohomology) was rejected at the gate (types D, U, S, A) and is recorded in [DeadEnds](research/DeadEnds.md). Counts of solutions are Dirichlet divisor sums, not $L$-values of abelian varieties, so C1 gains no candidate. Synthetic Riemann–Roch supplies no lattice in which the moving class becomes a size condition, so C3 is unchanged.
 
 ## December 21 decision
 
