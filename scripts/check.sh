@@ -33,13 +33,15 @@ python3 -B scripts/phase.py
 python3 -B scripts/phase_sparse.py
 python3 -B scripts/collective.py
 python3 -BI scripts/norm_target.py
+python3 -BI scripts/norm_packets.py
 python3 -BI scripts/norm_spectrum.py
 python3 -BI scripts/norm_filter.py
 python3 -B scripts/numerator_controls.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
-  lake env leanexport ESC -- ESC.NormSigns.signedHead ESC.NormSigns.translate ESC.NormSigns.normEquation ESC.NormSigns.triple \
+  lake env leanexport ESC -- ESC.NormSigns.massFloor ESC.NormSigns.gramDet ESC.NormSigns.gramSign ESC.NormSigns.oddPacket \
+    ESC.NormSigns.signedHead ESC.NormSigns.translate ESC.NormSigns.normEquation ESC.NormSigns.triple \
     ESC.OddCycle.parity ESC.OddCycle.atOffset ESC.Inverse.hit_iff_complement ESC.Inverse.complement_unique ESC.GlobalII.rescue_negative \
     ESC.Crossing.paired ESC.Crossing.rigid ESC.Crossing.progression \
     ESC.Link.join ESC.Link.short_edge ESC.Link.separated \

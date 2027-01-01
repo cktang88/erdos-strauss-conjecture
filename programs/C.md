@@ -6,7 +6,7 @@
 |---|---|---|---|
 | C1 | Exact positivity: compute the numbers of Type I and Type II solutions for every residual prime below $10^6$. Test them for exact relations with $h(-kp)$, $h(-4kp)$ for small $k$ and with representation numbers of small binary and ternary forms. After [B2](B.md#december-14-2026--b2-first-milestone), include non-square composites: coprime counts are positive at every non-square tested and vanish at every odd square by Elsholtz–Tao Prop. 1.6, so a candidate must behave the same way. Dirichlet's class number formula gives that kind of positivity for $L(1,\chi)$ with $\chi$ nonprincipal | Open. [Orbit test proved](#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit) | No exact relation among the natural candidates |
 | C2 | Primality structure: after B2, list the structures available only for primes (splitting in $\mathbb Q(\zeta_{24})$, Gauss and Jacobi sums, factorization in $\mathbb Z[\zeta_{24}]$). For each, state whether it yields a fully factored integer with a divisor in the exact class required by (D) | **Killed December 14** by [B2](B.md#december-14-2026--b2-first-milestone): below $10^7$ every non-square composite has a coprime Type I or II hit | B2 shows composites behave like primes, or every candidate only gives signs |
-| C3 | Forms correspondence: find a correspondence in which the congruence $x\equiv z-1\pmod{2z}$ of the [forms picture](#december-14-2026--c3-set-up) becomes an inequality, so that reduction theory or a pigeonhole argument forces a solution at every prime. Paper mathematics, no tables. Long shot | Open. [Norm inequality proved](#december-31-2026--c3-moving-type-i-norm) | Every candidate correspondence still leaves a congruence whose modulus depends on the solution (type D) |
+| C3 | Forms correspondence: find a correspondence in which the congruence $x\equiv z-1\pmod{2z}$ of the [forms picture](#december-14-2026--c3-set-up) becomes an inequality, so that reduction theory or a pigeonhole argument forces a solution at every prime. Paper mathematics, no tables. Long shot | Open. [Norm inequality](#december-31-2026--c3-moving-type-i-norm), [odd packet](#january-1-2027-utc--c3-positivity-of-an-odd-packet) and [many gcds for almost all inputs](#january-1-2027-utc--c3-sparse-signed-certificates-at-many-gcds) | Every candidate correspondence still leaves a congruence whose modulus depends on the solution (type D) |
 
 ## Log
 
@@ -918,3 +918,311 @@ $$
 For the $7/64$ comparison in [VII, lines 387–390](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L387-L390), this gives $10/37$ instead of $1/3$. These are exponents for this proof. At fixed prescribed $P$ even the main term per unit interval suggested by the total is only of order $q^{-3/2}$. The sieve cannot isolate primes, and the spectral error does not approach the precision of a single coefficient.
 
 **Outcome, January 1 UTC (C3, G).** The signed target guarantee passed its separation test. Independent agent reviews covered [the target and controls](../research/reviews/NormTarget.md), [both distribution arguments](../research/reviews/NormAnalytic.md) and [the first nonresidues](../research/reviews/NormFirst.md). The source comparisons do not certify the external manuscripts. Next seek a guarantee that uses the dependence between unexamined terms instead of bounding every omitted contribution separately.
+
+### January 1, 2027 UTC · C3 positivity of an odd packet
+
+**Gate G.** At an arbitrary residual prime one would still have to force a positive lower bound on the target after grouping related Fourier terms, or find another mechanism where this fails.
+
+**Expected outcome and kill criterion.** Seek a sufficient pointwise test with a provable saving over the individual absolute-tail bound on an infinite, nonperiodic family. Require savings even compared with optimal selection of individual signs at the same input and eligible offset. Stop if this only changes the enumeration order or requires full Fourier inversion. The norm decoder has gcd $q$, so the condition cannot certify the stronger numerator $4j$ by division unless $j\mid q$.
+
+**Pointwise paper result.** One aggregate sign can suffice with only fixed-precision bounds on the magnitudes, even if the [single-target inequality](#single-target-norm-test) must retain a power of $q$ individual terms at that same input and offset. A packet here means a sum over a specified set of frequencies. We use the odd frequencies together and need no signed contribution from the even ones.
+
+#### A determinant forces the next sign
+
+Take the same $p,q,G,n,g,b$ as in the single-target norm test. Group the occurrences of primes dividing $N=p^2+4q$ into $k$ blocks with labels $a_i$. Use all occurrences, grouping any leftover cofactor as a single block if desired. A product of blocks is a divisor. The labels sum to $2b\bmod n$. Write $C_j$ for the number of subproducts of blocks with label $b+j$, including the possible empty product and counting occurrences. Complementation gives $C_j=C_{-j}$. Thus, with $M=2^k$,
+$$
+ D_h=M^{-1}\sum_j C_j e^{2\pi ihj/n}
+ =\cos\left(\pi h(\sum_i a_i-2b)/n\right)\prod_i\cos(\pi h a_i/n)
+$$
+is real, $D_{-h}=D_h$, and $w_h=|D_h|$ is the product of the individual cosine magnitudes. The following certificate only uses bounds on the **aggregate** $w_h$ and some sampled signs of $D_h$.
+
+For frequencies $i,j$ the Gram matrix of the characters at $0,i,i+j$ under the probability weights $C_j/M$ is positive semidefinite. Consequently
+$$
+ D_i^2+D_j^2+D_{i+j}^2-2D_iD_jD_{i+j}\le1.
+$$
+If
+$$
+ w_i^2+w_j^2+w_{i+j}^2+2w_iw_jw_{i+j}>1,\tag{P}
+$$
+then all three signs exist and their product is positive. The check can use lower bounds throughout. Record any signs, close under (P) and conjugation, and let $A$ be any set of odd frequencies known to be positive. Then
+$$
+ 2\sum_{h\in A} w_h>\sum_{h\ {\rm odd}} w_h\tag{Q}
+$$
+suffices for a Type I triple of gcd exactly $q$. In fact
+$$
+ \sum_{h\ {\rm odd}} D_h=\frac{n}{2M}(C_0-C_{n/2}).
+$$
+This follows by subtracting the sum on the even subgroup from the complete sum. In (Q) one can compare the lower mass of $A$ with the upper mass of its odd complement. No sign of an even term is charged to the count, although such signs can help propagate (P). The strict comparison discards some actual hits, for example a list containing a block with label $n/2$ cancels all odd frequencies.
+
+**What is saved.** The comparison below is with a certificate that charges each omitted term of the original Fourier sum independently by its magnitude. It remains valid for an optimal choice of the retained terms. It is not an information lower bound for arbitrary algorithms. For instance, given every individual cosine magnitude at frequency one and one aggregate sign, Chebyshev polynomials recover the signs on the complete list when none of those magnitudes is zero. A zero makes odd terms vanish. Exact algebraic conjugation can also relate coefficients with a common character order. The determinant uses only inequalities in the aggregate magnitudes and remains valid with coarse bounds. We do not count the evaluations of those magnitude bounds as sign samples or claim an improvement in runtime.
+
+#### The number of sign samples for arbitrary blocks
+
+Here is a bound even without alignment of the labels. Put $\eta=1/(4M)$. In the system of sign equations (P), the signs at $w_h\ge\eta$ can be fixed with at most
+$$
+ 2^{k+1}+\left\lceil 10\sqrt k/\eta\right\rceil^k
+$$
+sign samples. In particular, for $k=o(\sqrt{\log n})$ this bound is $n^{o(1)}$. Whenever $C_0>C_{n/2}$, the omitted odd mass below $\eta$ is at most $n/(8M)$, so these samples suffice for (Q). The deterministic criterion itself requires no prior knowledge of the counts.
+
+To prove the bound put $\delta=\eta/(10\sqrt k)$ and consider the full-rank lattice in $\mathbb Z^{k+1}$ of vectors $(h,z_1,\ldots,z_k)$ with $z_i\equiv h a_i\bmod n$. In the box $|h|\le n/2$, $|z_i|\le\delta n$,
+$$
+ w_h^2\ge1-k\pi^2\delta^2>1-\eta^2.
+$$
+In each represented class modulo twice the lattice take a vector of least Euclidean norm inside the box. It costs at most one sign. For any other vector $u$ of that class and representative $v$ with $u\ne\pm v$, the two vectors $(u\pm v)/2$ are in the lattice and in the box. Both have strictly smaller norm than $u$ by the parallelogram law. Apply (P) to their sum and induct on norm. Opposite vectors have identical signs. This determines all signs in the box, including when the map from frequencies to label residues has a kernel.
+
+Partition the centered unit cube of the $k$ fractional coordinates $ha_i/n\bmod1$ into cells of side at most $\delta$. Any two frequencies in one cell differ by a frequency in the box, choosing the centered representative of the difference of their first coordinates. Among $w_h\ge\eta$ in each cell, one sign now gives all the others by (P). This proves the bound. Even the label geometry can be omitted in selecting samples. Write all available (P) relations and conjugation as linear equations over $\mathbf F_2$ on the sign bits of nonzero magnitudes. The argument proves an upper bound on the dimension of the projection of the solution space to the requested coordinates. A basis of coordinate functionals on that projection selects at most that many samples using the aggregate magnitudes alone. This argument for the sample bound assumes exact comparisons. The following family only needs fixed precision.
+
+#### One sign with both earlier searches missing
+
+Fix $\theta>\log 2$ and any sufficiently small $\xi>0$ with $(1+\xi)\log2<\theta$. Use natural logs, $L=\log X$, $H=\log L$. At each large dyadic $X$, take any prime $L^\theta<q<2L^\theta$ with $q\equiv3\bmod8$, $q\equiv1\bmod525$. Such a choice exists by the prime number theorem in a fixed progression. There are primes $X<p\le2X$, $p\equiv1\bmod840$, with all the following properties at this same $q$.
+
+* Neither a completion at $(p+q)/4$ nor the dual test at $(q+1)/4$ works.
+* A certificate by (P) and (Q) uses just the sign of $D_1$ and fixed-precision bounds on the aggregate magnitudes. It gives a Type I solution with gcd exactly $q$.
+* The old individual-tail criterion requires at least $q^{1-(1+\xi)\log 2/\theta-o(1)}$ retained terms, even allowing any sublist or grouping of prime occurrences of $N$. Even all divisors cannot give full coverage.
+
+The arithmetic construction prescribes a bounded number of factors and is a separation example. The packet theorem and sign-sample bound apply independently of these prescriptions.
+
+**Coarse certificate.** It suffices to have the following inequalities, which use constants independent of $p,q$.
+$$
+ D_1>0,\quad w_1^2>1-10^{-13},\quad
+ w_h\ge10^{-6}\quad(1\le h\le n/6),\quad
+ w_h\ge 1/2\quad(1\le h\le n/40),\quad
+ w_h\le1/200\quad(n/6<h\le n/2).
+$$
+Apply (P) with $i=1$ successively through $\lfloor n/6\rfloor$, then use conjugation. The odd positive mass from $0<|h|\le n/40$ alone is at least $n/80-O(1)$, while the remaining uncertified odd frequencies have mass at most $n/200$. Hence (Q).
+
+Take $b=23$ and require $-p=g^b$. Select 15 distinct prime factors with label 1 and 15 with label 2. Use the remaining cofactor as a block. Its label must be $2b-45=1\bmod n$. Consequently $D_h=\cos^{16}(\pi h/n)\cos^{15}(2\pi h/n)$. This verifies the bounds. Through $n/6$ use $(3/4)^8 2^{-15}>10^{-6}$, and through $n/40$ use $0.98^{31}>1/2$. Between $n/6$ and $n/4$ the second factor costs at most $2^{-15}$, and above $n/4$ the first costs at most $2^{-8}$. The selected labels also give direct subproducts in this example. The comparison is between sufficient inequalities.
+
+**Realization at primes.** Vary $g$ to avoid the dual hits and the constant-exponent completions at $x=(p+q)/4$. As in the [earlier construction](#an-unconditional-separation-with-vanishing-density-of-retained-phases), there are $q^{1-o(1)}$ generator projections modulo $q$ and each forbidden residue of $p$ eliminates at most 23. Dual hits cost $q^{o(1)}$ residues. The equations equating $1,x,x^{-1}$ with $-1$ or $-p$ cost $O(1)$ since $x\equiv p/4$. In each prescribed factor class choose distinct primes $r_j>q^3$ of size $q^{O(1)}$ by Linnik. To enforce the lower bound impose separate nonzero residues modulo an auxiliary prime between $q^4$ and $2q^4$, each chosen larger than $q^3$. Each $r_j$ gives two roots of $N$ by reciprocity. Choose one root per prime. These roots avoid $p=0,-q$ since $r_j>q(q+4)$.
+
+Require $p\equiv1\bmod4200$ and impose these roots and the chosen residue at $q$. The resulting reduced class modulo $F=4200q\prod_j r_j=L^{O_\theta(1)}$ has $\gcd(x,F)=1$ and exactly one factor 5 and no 2,3,7 or $q$ in $N$. In this class impose that $x$ have no prime factor below $z=X^{1/20}$. The same lower linear sieve as in [the one-offset argument](#lower-bound-and-missing-row), at level $X^{1/3}$ with Bombieri–Vinogradov and the fixed extra logarithmic cost of $F$, supplies $\gg B$, where $B=X/(\varphi(F)L^2)$. The sieve product outside $F$ is comparable to $1/L$ since only boundedly many primes are omitted and $x$ has one root of probability $1/(r-1)$ at each remaining prime $r$. The integer upper sieve on $p,x$ gives $O(B)$.
+
+Deleting completions at $x$ costs $O(B/q)$. Indeed the unequal-exponent argument in that same section writes $x=u r l$ with $r,l\ge z$ prime occurrences of distinct exponents. The rough part $u$ has only boundedly many exponent patterns. Eliminating $l$ restricts $r$ to boundedly many classes modulo $q$, with reciprocal sum $O(1/q)$ by Siegel–Walfisz. The last prime $l$ is in a single progression modulo $F/4$ for fixed $u,r$, since $ur$ is a unit. Its length parameter is $\gg z/F$ if viable. The two linear primes $l,4url-q$ cost $O(X/(urFL^2))$ by sieving to $X^{1/1000}$ since $ur$ is rough. The reciprocal sum of rough $u$ is bounded by Mertens.
+
+**Controlling unused factors.** We give details to ensure that the comparison holds even with the whole norm. For $V=X^{1/10}$, imposing a power $r^e\le V^2$ in $N$ for $r\nmid F$ costs $O(B/r^e)$ by the two lifted roots and the same upper sieve. For selected primes the cost is $O(B/r^{e-1})$. Other primes of $F$ have fixed multiplicities. By the first-power-above-$V$ argument in [the multiplicity calculation](#multiplicity-in-the-old-criterion), exceptional larger powers of primes through $V$ cost $o(B)$ and the extra copies through $V$ cost $O(B)$ in total multiplicity. Primes above $V$ contribute $O(1)$.
+
+For distinct unselected factors outside $[H^2,X^{1/(10H)}]$ up to $V$, the sum of these upper bounds is $O(B\log H)$ by Mertens. Inside this range put $\nu(r)=2$ if $(r/q)=1$ and 0 otherwise. For any fixed $0<\alpha<\xi/16$,
+$$
+ \lambda=\sum_{r\nmid F}\nu(r)/r\le (1+\alpha)H+O(1)
+$$
+where the sum is over the indicated range. Indeed use $2/r$ through $\exp(L^\alpha)$ and Siegel–Walfisz above that cutoff since $q\le(\log\exp(L^\alpha))^{O_\theta(1/\alpha)}$. Take $j=\lfloor\xi H/8\rfloor$, assuming $\xi<1$. A product $D$ of $j$ such primes is at most $X^{1/80}$ and $\sum_{r\mid D}1/r=o(1)$. Hence the upper sieve on $p,x$ in the root classes modulo $FD$ costs $O(B\prod_{r\mid D}\nu(r)/r)$ with uniform constant. Thus the number of inputs having at least $t=\lceil(1+\xi/2)H\rceil$ distinct unselected factors in this range is
+$$
+ \ll B\frac{\lambda^j}{j!\binom tj}\le B\,O\big((\lambda/(t-j))^j\big)=o(B).
+$$
+Markov for the other factors proves $\Omega(N)\le(1+\xi)H$ outside $o(B)$ more inputs.
+
+For any list of $k'\le\Omega(N)$ disjoint blocks, the probability distribution $\mu$ of the subproducts has at most $2^{k'}$ atoms. Parseval gives $\sum_h w_h\ge\sum_h w_h^2=n\sum_a\mu(a)^2\ge n/2^{k'}$. With the individual-tail rule, $1+|S|>\sum_h w_h-1-|S|$ is necessary. This proves the claimed lower bound, even if $S$ is chosen optimally. Finally $\tau(N)\le2^{\Omega(N)}=o(n)$. The primes in the construction, making one choice of the data per dyadic interval and retaining the roughness restriction, form an infinite set of relative prime density zero by the $O(B)$ estimate. No finite union of residue classes on primes has these properties.
+
+#### What exact aggregate magnitudes already determine
+
+This comparison concerns complete block lists, with the center fixed as in the odd-packet test. It explains why a claim about a number of sampled signs must specify the certificate and the precision allowed.
+
+**Proposition.** For $n=2m$ with $m$ odd, all the **exact aggregate** magnitudes $w_h$ of a complete list determine its centered probability function up to translation by $m$. If $w_1\ne0$, one sign, that of $D_1$, resolves the ambiguity. If $w_1=0$, every odd coefficient vanishes and no sign is required. The list length need not be known. This is a uniqueness assertion. It supplies neither an efficient inversion algorithm nor a guarantee of a hit from a few coarse magnitude bounds.
+
+Use the rational Laurent polynomial
+$$
+ P(z)=2^{-k}z^{-b}\prod_{i=1}^k(1+z^{a_i}).
+$$
+The evaluations on the $n$th roots are real by symmetry and equal to $D_h$. Suppose $P,Q$ are two such polynomials with identical magnitudes. At each order $d\mid n$, either both vanish at all primitive roots, or the two values agree up to a sign $\sigma_d$ common to all primitive roots, by cyclotomic conjugacy.
+
+We claim that if $d\mid n$, $D=d\ell\mid n$ for an odd prime $\ell$, and order $d$ is nonvanishing, then $D$ is nonvanishing and $\sigma_D=\sigma_d$. Nonvanishing follows by raising a possible equation $z^{a_i}=-1$ to the odd power $\ell$. The sign argument must also cover $\ell\mid d$, where reduction in the residue field alone can give zero on both sides.
+
+Write $d=t\ell^e$, $\ell\nmid t$. Work in a common local field containing a primitive $t$th root $\xi$ and compatible primitive $\ell^s$th roots $\zeta_s$ for $s=e,e+1$, with $\zeta_0=1$. Evaluate at $z_s=\xi\zeta_s$. The prime-to-$\ell$ roots retain their orders in the residue field, and each $\zeta_s$ reduces to one. Thus the monomial, power of two, and factors with $\xi^{a_i}\ne-1$ have the same nonzero reductions for both $s$.
+
+For $\xi^{a_i}=-1$, nonvanishing at order $d$ forces $e>0$ and $v_i=\operatorname{ord}_\ell(a_i)<e$. Take nonnegative representatives of all labels. Put $\rho_s=1-\zeta_s$ for positive $s$. Then
+$$
+ \frac{1-\zeta_s^{a_i}}{\rho_s^{\ell^{v_i}}}
+ \quad\text{reduces to}\quad a_i/\ell^{v_i}\pmod\ell
+$$
+in the residue field. Indeed $\operatorname{ord}_{\rho_s}(\ell)=\varphi(\ell^s)>\ell^{v_i}$ in the normalization $\operatorname{ord}_{\rho_s}(\rho_s)=1$, by the cyclotomic Eisenstein polynomial. The expansion of $1-(1-\rho_s)^{\ell^{v_i}}$ has leading residue coefficient one after division by $\rho_s^{\ell^{v_i}}$, since all intermediate binomial coefficients are multiples of $\ell$ and the exponent is odd. Raising the base to the remaining prime-to-$\ell$ power supplies the indicated unit.
+
+Consequently the valuation of $P(z_s)$ in that normalization is $\sum_{\xi^{a_i}=-1}\ell^{v_i}$, the same integer for both $s$, and its normalized unit has the same nonzero reduction for both. At $s=0$ all factors are already units. The same statement holds for $Q$, with identical total valuation by equality up to sign. Thus the two ratios $P(z_s)/Q(z_s)$ reduce to the same unit. The signs coincide because $\ell$ is odd.
+
+All odd **orders** (even frequencies) are linked to order one where the value is 1, since a root of odd order cannot have a power equal to $-1$. Every nonvanishing even order (odd frequency) connects upwards to $n$ by odd prime steps. The odd frequencies therefore have just one common sign ambiguity. Multiplication by $(-1)^h$ is precisely translation by $m$, proving the proposition.
+
+**The ambiguity can matter.** In the formal block model $n=6$, use labels $(1,2,5)$ with $b=1$, or $(5,2,5)$ with $b=3$. Both satisfy the centering condition and have odd target labels. Replacing 1 by $-1$ translates the uncentered distribution by $-1$ and the change of center translates it by $-2$ more. The two centered distributions have the same magnitudes. Direct expansion gives different counts at the center. This example is about formal labels and makes no claim that these exact two lists arise from arithmetic norms.
+
+#### Exact controls for the packet
+
+[Replay](../scripts/norm_packets.py) · [Independent review](../research/reviews/NormPackets.md)
+
+The script tests full lists of prime occurrences, using only rational bounds from [the target replay](../scripts/norm_target.py). It samples signs in decreasing order of the upper magnitude on odd frequencies and propagates (P). A frequency and its conjugate count as one sample on **both** sides. The last cost column is a rigorous lower bound for the original individual-tail inequality on this list, obtained by putting the largest possible upper weights first and even granting them positive signs. It need not be attained.
+
+| $p$ | $q$ | Samples used | Old samples necessary | A divisor $s$ |
+|---:|---:|---:|---:|---:|
+| 8803369 | 311 | 10 | $\ge14$ | 9127 |
+| 1001547692209 | 67 | 2 | $\ge9$ | 13883603 |
+| 100001296903369 | 3191 | 13 | $\ge136$ | 171 |
+| 100001296903369 | 6271 | 4 | $\ge368$ | 3897135763 |
+
+At $q=67$ and $q=6271$ both the completion at $(p+q)/4$ and the dual test at $(q+1)/4$ miss, as checked in the [target replay](../scripts/norm_target.py). At $q=311$ both succeed, and at $q=3191$ the first succeeds. The independent count of subset products gives $C_0=2,C_{n/2}=0$ on each row. In the scan through $q<200$ with a cap of 16 samples, only the middle hard input passes, at $q=67$. The script also checks the composite, square and numerator suite, including the gcd of the actual decoded triples. These are finite controls.
+
+**Outcome (C3, G).** A single sampled sign with fixed-precision aggregate bounds separates the packet from independent tail charges, even with both earlier misses at the same offset. This leaves a need to force the packet inequality from less restricted input data. An extension could use complements of other subgroups when $C_0=C_{n/2}$ or combine several norm rows, retaining the exact comparison against the old bound.
+
+**Review and Lean scope.** [Independent review](../research/reviews/NormPackets.md) covers the odd-packet argument, finite controls and exact-data comparison. The new lemmas in [NormSigns](../ESC/NormSigns.lean) prove the determinant inequality from a positive semidefinite form, the sign implication, and the positive count difference from the stated odd inversion identity and bounds. Fourier inversion and the proof of arithmetic supply are on paper.
+
+### January 1, 2027 UTC · C3 sparse signed certificates at many gcds
+
+**Gate G.** At an arbitrary residual prime one would need a positive signed margin for at least one eligible offset after keeping at most a power-saving fraction of frequencies, or a different argument when no such factors exist.
+
+**Expected outcome and kill criterion.** Seek a deterministic test certifying many completions at one target, with a proof that it succeeds at many different gcds on unprescribed prime inputs where both older searches fail at their respective offsets and the unsigned bound diverges. Stop if it only bounds an average number of divisors or relies on prescribing individual factors by CRT. The decoder gives gcd $q$, so when $j$ does not divide $q$ the constructed triples cannot certify $4j/p$ by scaling.
+
+#### Pointwise test and non-vacuity theorem
+
+**Unconditional paper result.** Use natural logs, $L=\log X$, $H=\log L$. Fix $\epsilon>0$ and any fixed reduced class $p\equiv a_0\bmod M$ with $4\mid M$ and $a_0\equiv1\bmod4$. Thus one can use any of the six Mordell classes. For all but $o(X/L)$ primes of this class in $(X,2X]$, at least
+$$
+ L^{4-3\log3-\epsilon}
+$$
+different primes $q\equiv3\bmod4$ in $(L^2,2L^2]$ have **all** the following properties.
+
+1. $(p/q)=-1$. Neither the dual test at $(q+1)/4$ nor any completion at $x=(p+q)/4$ works.
+2. For $N=p^2+4q$, the earlier C3 majorant $R$ on the **entire** norm exceeds $L^{0.06}$.
+3. The single-target signed test using at most $(q-1)L^{-c}$ signed frequencies for an absolute $c>0$ certifies at least $L^{0.07}$ different Type I solutions of gcd exactly $q$. They use a selected product of $k=\lceil3H\rceil$ distinct norm primes at most $\exp(L/H^3)$ each. No prime factor is prescribed in advance.
+
+The exponent $4-3\log3$ is about $0.704$. The small factor sets used in this statement are unusual for a single $q$. The point of the proof is to find many such $q$ on the **same** input. The result does not say that a prime which has missed all earlier offsets is typical among the primes of its progression.
+
+**The deterministic rule.** Use $G,n=q-1,w_h,d_h$ from the single-target test, with target $-p$ and the $k$ selected distinct primes. For $S=\{1\le h<n:w_h\ge1/(4n)\}$ require
+$$
+ |S|\le nL^{-c},\qquad 1+\sum_{h\in S}d_h\ge1/2.\tag{A}
+$$
+The omitted mass is at most $1/4$. At least $2^k/(4n)$ subproducts therefore hit the target, exceeding $L^{0.07}$ eventually since $3\log2-2>0.079$. They are distinct divisors below $\exp(kL/H^3)=X^{o(1)}$. Each complement is larger than $X$, so none of these hits are paired with one another. The norm decoder gives the asserted solutions. This step is valid prime by prime. Only the proof of supply below uses a distribution over inputs. The [quantitative proof](../research/reviews/NormAbundance.md) sharpens the exceptional count to $O_{M,\epsilon}(X/L^{1+0.0001})$ and permits $c=0.0001$. The lemma `massFloor` in [NormSigns](../ESC/NormSigns.lean) checks the deterministic mass bound from the inversion formula.
+
+#### Counting the candidate offsets
+
+Take a small fixed $0<\alpha<1/10$ and use the interval
+$$
+ I=[\exp(L^\alpha),\exp(L^{1-\alpha})],\qquad \lambda=(1-2\alpha)H .
+$$
+For fixed $q$, let $E_q$ require $(p/q)=-1$ and **exactly** $k$ distinct primes of $I$ dividing $N$. Write $P_X$ for the number of input primes and take probabilities uniformly among them. Put $\pi_k=e^{-\lambda}\lambda^k/k!$. Then uniformly for the allowed $q\ne q'$,
+$$
+ \Pr(E_q)=(1+o(1))\pi_k/2,\qquad
+ \Pr(E_q\cap E_{q'})=(1+o(1))\pi_k^2/4.\tag{B}
+$$
+Here and below all limits in $X$ are for fixed $\alpha$.
+
+To see the degree of uniformity needed, condition first on one or two reduced residues for $p$ at $q,q'$. At a prime $r\in I$ there are $\nu_q(r)=2$ roots for $p^2=-4q$ if $(r/q)=1$ and zero otherwise, by reciprocity. The two norms have disjoint roots because $r>4|q-q'|$. If also tracking $x$, the single class $p=-q$ is disjoint from these roots as $r>q^2+4q' +4q$. All are units. Model one independent choice at each $r$ among these classes, each with probability $1/(r-1)$, or none. In any row the sum of its probabilities is $\lambda+o(1)$, even with error $O_A(L^{-A})$ for any fixed $A$, by Siegel–Walfisz and partial summation with $q\ll(\log\min I)^{2/\alpha}$.
+
+Here are details justifying this model for rare events. For any subfamily of exact lists of total length at most $20H$, sum over the specified primes and use Bonferroni through the next even integer above $200H$ to exclude additional marked primes. Use also the adjacent odd truncation for lower bounds. All moduli are $M$ times the specified $q$ or $qq'$ times a squarefree product of $O(H)$ primes from $I$, hence $X^{o(1)}$. For each product, assigning the roles (specified row or exclusion) and the roots costs at most $C^{O(H)}=L^{O(1)}$ for an absolute $C$. We use unordered sets here. The initial reduced residues cost at most $O(L^4)$ more. Conditioning on one or two fixed residues instead of summing over them also loses at most $O(L^4)$ on normalization, absorbed by the same arbitrary saving. Therefore Bombieri–Vinogradov with an arbitrary fixed log saving bounds the total normalized discrepancy by $O_A(L^{-A})$ for every fixed $A$. Equivalently use the prime-count version with main term $\int_X^{2X}dt/\log t$ and divide by $P_X$, using the fixed-progression prime number theorem. This argument permits arbitrary restrictions on the selected lists and the initial residues. For the model, the truncation error summed over those lists is bounded by $\exp(4H)(4H)^j/j!$ for the next omitted order $j\ge200H$, by the elementary symmetric sum bound. This is $O(L^{-100})$.
+
+In the model any prescribed disjoint lists of primes in the rows have probability
+$$
+ (1+o(1))\prod_{\rm rows}\left(e^{-\lambda}\prod_{r\text{ in row}}\frac{\nu(r)}{r-1}\right)
+$$
+uniformly up to that length, with $\nu(r)=1$ for the optional $x$ row. Indeed, the sum of squared local probabilities and the cost of skipping the specified primes in the avoidance product are $o(1)$. Summing a row of length $j$ now gives $e^{-\lambda}\lambda^j/j!$ times $1+o(1)$. This follows by ordering the draws, dividing by $j!$ and sampling with weights proportional to $\nu(r)/(r-1)$. Repetitions across or within lists have probability $o(1)$ by the maximum atom. This proves (B), since precisely half the nonzero residues at each $q$ are allowed. It also shows that, relative to $E_q$, the $x$ row has at most $1.1H$ entries outside probability $o(1)$, by summing the joint formula through $\lfloor1.1H\rfloor$ and using the Poisson tail.
+
+Let $Z=\sum_q 1_{E_q}$. By Stirling,
+$$
+ \pi_k=L^{-I_\alpha+o(1)},\qquad
+ I_\alpha=3\log(3/(1-2\alpha))-3+1-2\alpha.
+$$
+Consequently $\mu=\mathbf E Z=L^{2-I_\alpha+o(1)}$ by the prime number theorem modulo 4. For sufficiently small $\alpha$, $\mu\to\infty$, and (B) gives $\mathrm{Var}(Z)=o(\mu^2)$. In particular $Z\ge\mu/2$ outside probability $o(1)$.
+
+#### Certifying one target without translating the list
+
+In the list law for $E_q$, the labels of the selected primes are independent uniform elements of $G$ up to a relative factor $1+o(1)$ on the corresponding sampling-with-replacement model. Indeed Siegel–Walfisz modulo $4q$ gives relative error $o(1/H)$ per label. To upper-bound failure probabilities one may include repeated slots. Condition on the initial residue of $p$, so the target is fixed.
+
+Let $D$ count the subproducts at that target. Any nonempty subset has uniform product. Products from any two different nonempty subsets are independent. For disjoint subsets this is immediate. For nested ones use the smaller subset and the difference, and otherwise use two private entries. The empty subset contributes a constant. Thus
+$$
+ \mathbf E D\ge(2^k-1)/n,\qquad \mathrm{Var}(D)\le 2^k/n .
+$$
+Chebyshev gives $nD/2^k\ge3/4$ outside probability $O(n/2^k)=o(1)$. This implies the second inequality in (A).
+
+For the first inequality choose $s>0$ small with
+$$
+ 2s+3\log\int_0^1 |\cos(\pi u)|^s\,du<0 .
+$$
+The derivative at zero is $2-3\log2<0$. Riemann sums retain a fixed negative margin for all sufficiently large character orders. For each such character Markov applied to $w_h^s$ gives probability $O(L^{-2c})$ of retention, for some absolute small $0<c<1$. Only boundedly many characters of the cyclic group have smaller order. Another Markov bound proves the desired size cutoff outside probability $o(1)$. The estimates are uniform in the target, so failures cost $o(\mu)$ in the expected number of candidates.
+
+#### Preventing extra factors from swamping the comparison
+
+Write $B_X=X/L$. For one norm row fix its exact medium set with product $D_0$ and one root per selected prime. Regardless of the sign constraint an upper bound for this configuration is
+$$
+ \ll B_X e^{-\lambda}/D_0.\tag{C}
+$$
+In the resulting progression modulo $D_0$, sieve primality of $p$ up to $X^{1/1000}$ and forbid all additional norm roots in $I$. The selected prime reciprocals sum to $o(1)$. This gives (C) by the upper sieve of dimension at most three. For instance the arithmetic large sieve to the square root of the progression length retains a fixed fraction of its denominator Euler product, since the mean log of the unrestricted squarefree index is $\le(3/1000)L+O(1)$ by Mertens. All constants here and in the estimates charged to (C) can be taken independent of small fixed $\alpha$ once $X$ is sufficiently large depending on it.
+
+Let $V=X^{1/10}$. With an added condition $r^j\mid N$ or $r^j\mid x$ at $r\nmid D_0$, $r^j\le V^2$, (C) costs an extra factor $O(1/r^j)$. Indeed there are at most two lifted norm roots or one affine root for odd $r$ coprime to $q$, and the upper sieve omits only $r$. At $r=q$ neither divisibility is possible. At 2 use $p=-q\bmod 2^{j+2}$ for $x$, and $N$ is odd. At $r\mid D_0$ the affine condition is impossible, while $r^j\mid N$ costs $O(1/r^{j-1})$ for the one lift of the chosen root.
+
+For $r\le V$ the first power above $V$ is at most $V^2$. Such divisibility events altogether cost $o(1)$ of (C), by splitting unselected primes at $\sqrt V$ and using $\sum_{r\mid D_0}1/r=o(1)$ for the selected ones. For powers through $V$ the extra copies cost $O(1)$ in total multiplicity relative to (C), by summing $1/r^j$ for $j\ge2$ or $1/r^{j-1}$ at selected primes. Distinct prime divisors outside $I$ through $V$ cost $O(2\alpha H+1)$ by Mertens. Above $V$ only $O(1)$ occurrences are possible. Finally the sum of (C) over all sets and roots is $O(B_X\pi_k)$ by the same elementary symmetric sum estimate as in (B). Markov, together with the medium $x$ count above, now shows that the expected number of candidates violating
+$$
+ \Omega(N)\le3.15H,\qquad \Omega(x)\le1.3H
+$$
+is $O_M(\alpha\mu)+o(\mu)$. By the midpoint inequality in the correlation argument, the retained candidates satisfy
+$$
+ R+1\ge(n/2)\exp(-(2-2\log2)\Omega(N))\gg L^{2-3.15(2-2\log2)} .
+$$
+The exponent exceeds $0.066$, as required.
+
+#### Deleting completions at the same offset
+
+A dual hit deletes only $q^{o(1)}$ residues of $p$ modulo $q$. Its total cost is $o(\mu)$ by the initial-residue version of (B). Any completion at $x$ requires a prime-occurrence ratio $\prod_{r\mid x} r^{e_r}$ equal to $-1$ or $-p$ modulo $q$, using one exponent in $\{-1,0,1\}$ per occurrence. This follows from the norm note's factorization of the two remaining fractions. Work with $\Omega(x)\le1.3H$. There is a largest prime occurrence $l\ge X^{1/(2H)}$ in $x$. Fix $T=L^6$. There are two cases.
+
+**Different exponents among primes above $T$.** Pick a prime occurrence $r>T$ whose exponent differs from that on $l$ and write $x=url$. Fix a reduced residue for $p$ modulo $q$. For given $u$ there are at most $9\cdot3^{1.3H}$ choices of exponents. Eliminating $l$ using $url\equiv p/4\bmod q$ puts $r$ in at most two classes modulo $q$ per pattern, since the exponent difference is $\pm1$ or $\pm2$. By Brun–Titchmarsh and partial summation the reciprocal sum of primes $T<r\le X$ in each class is $O(H/q)$, as $T\gg q^{2.5}$. For fixed $u,r$, the medium norm roots and the initial residue put $l$ into one progression modulo $D_0 q$, since $\gcd(x,D_0 q)=1$.
+
+The simultaneous primality of $l$ and $p=4url-q$ and avoidance of other medium roots give the upper bound
+$$
+ \ll \frac{X}{urD_0q}\frac{H^{O(1)}}{L^2}e^{-\lambda}.\tag{D}
+$$
+Indeed the length parameter is $\gg X^{1/(2H)}/(D_0q)$ for a viable pair. Sieve to $X^{1/(1000H)}$, which contains $I$ eventually. Off primes dividing $2urD_0 q$ the two linear roots are distinct and the norm exclusions add exactly the usual two roots at eligible medium primes, since $q(q+4)$ has no such divisor. Omitting the primes dividing $ur$ costs at worst $H^{O(1)}$ by Mertens (the maximal product is bounded by taking the first $O(L)$ primes). The same large sieve proof as for (C) works with dimension four and the shorter length. This upper bound is valid also with repeated prime occurrences, since we may discard all further equalities between variables.
+
+Summing $1/u$ costs $O(L)$. Summing over all initial residues, exponents, and the indicated classes of $r$ thus costs a fraction
+$$
+ \ll H^{O(1)}L^{1.3\log 3}/q=o(1)
+$$
+of (C) per fixed norm configuration. The strict margin $1.3\log3<2$ is useful here.
+
+**All primes above $T$ carry one exponent $e$.** Let $t$ be the part of $x$ supported on primes at most $T$. Then $t\le T^{1.3H}=\exp(O(H^2))$. The tested product has the form $(p/4)^e R_t$, where $R_t$ is a positive rational supported on $t$, with numerator and denominator at most $t^2$. For each $t,e$ there are at most $\tau(t^2)$ possibilities. Write the target as $-p^b$ with $b=0$ or 1. When $e\ne b$ the equation determines at most two reduced residues of $p$ modulo $q$. When $e=b$, $q$ must divide the numerator of $R_t+4^e$, a nonzero integer with $O(1+\log t)$ log size. For fixed $t,e,R_t$ this allows $O(1+H^2)$ primes $q$ in the entire interval.
+
+For each fixed configuration the condition $t\mid x$ multiplies (C) by $O((t/\varphi(t))/t)$ using the progression $p=-q\bmod 4t$ and omitting primes of $t$ in the base sieve. Here $q\nmid t$ is necessary and $t$ has no medium prime factors. Prescribing $p\bmod q$ costs a further $O(1/q)$. The sum of $\tau(t^2)/\varphi(t)$ over $T$-smooth $t$ is $H^{O(1)}$, by the Euler product with local factor $1+3/r+O(1/r^2)$. In the equal-exponent case sum over the allowed $q$ for each $t,R_t$ after bounding the sum of configurations by $O(B_X\pi_k)$ uniformly per $q$. Both costs are $o(\mu)$ in expectation, using $\gg L^2/H$ available primes $q$.
+
+#### Finishing the quantifiers
+
+Outside a relative $O_M(\alpha)+o(1)$ of input primes at least $\mu/4$ candidates survive all deletions, by (B) and Markov. For every sufficiently small fixed $\alpha$ this exceeds $L^{4-3\log3-\epsilon}$ eventually, since $2-I_\alpha\to4-3\log3$. The conclusion in the statement imposes no $\alpha$-dependent condition on the selected lists, because the upper endpoint of $I$ is below $\exp(L/H^3)$ eventually. The constants in the retained-spectrum and multiplicity requirements do not vary with $\alpha$. The upper limit of the exceptional proportion is therefore bounded by $O_M(\alpha)$ for every sufficiently small $\alpha$, proving the assertion.
+
+#### Combining the odd packet and the arithmetic count
+
+**Unconditional separation without prescribed factors.** In the notation of the abundance theorem set $s=\lfloor H^{1/3}\rfloor$, now using the fixed $\alpha=10^{-10}$ in $I$. For all but $o(X/L)$ primes of the same progression, at least
+$$
+ \frac{2^s}{100H}
+$$
+primes $L^2<q\le 2L^2$, $q\equiv3\bmod4$, have the following properties simultaneously.
+
+* $(p/q)=-1$, there is no completion at $(p+q)/4$, and the dual test at $(q+1)/4$ misses.
+* Use the **first $s$ distinct norm primes in $I$ in increasing numerical order**, each once, and put the entire remaining cofactor in one block. The odd-packet test certifies a Type I triple of gcd $q$ with $\exp(O(H^{2/3}))=L^{o(1)}$ directly sampled signs.
+* Even allowing the best grouping or sublist of prime occurrences of the same norm, the individual absolute-tail test needs at least $L^{1.09}$ retained nontrivial terms. The divisors of the entire norm reach a vanishing fraction of the group.
+
+This statement uses a different set of offsets from the preceding many-solutions result. Here we exploit rare alignment of a predetermined short list, with ordinary total factor counts. In the preceding result the list was unusually long. Both assertions hold simultaneously for almost all input primes since the union of the exceptional sets is still negligible.
+
+**First and second moments.** Consider candidates with $(p/q)=-1$ and $b\ne n/2$. Conditional on the negative symbol, the target $-p$ is uniform on the $n/2$ elements of $G$ equal to 3 modulo 4 in the independent model. Omitting $b=n/2$ and all dual hits costs $O(q^{-1+o(1)})$ of these choices. Require between $0.8H$ and $1.1H$ distinct norm factors in $I$. Of the subproducts of the first $s$ of them, require exactly one at $b$ and none at $b+n/2$, all labels modulo $n$. These requirements are used in the proof of supply. The sign procedure itself takes the predetermined blocks and can stop as soon as (Q) holds.
+
+For independent uniform labels and each of the remaining target residues, the probability of the subproduct event is
+$$
+ (2^s-1)/n+O(4^s/n^2).
+$$
+Neither target is zero, so the empty subset does not contribute. Each nonempty subset hits $b$ with probability $1/n$. The total overcount and the loss to an opposite hit are bounded by the pairwise independence for distinct nonempty subsets used above. A single subset cannot hit both. The medium-count restriction has probability $1-o(1)$ by the Poisson estimate.
+
+The ordering of the primes needs care. In the independent-list comparison for (B), partition $I$ into $\lceil L^{12}\rceil$ intervals of equal $\log\log$ length. For a single row each interval has drawing probability $(1+O(L^{-20}))/\lceil L^{12}\rceil$, and, given the interval, each accessible label has conditional probability $(1+O(L^{-20}))/n$. This follows by applying Siegel–Walfisz with an arbitrary fixed log saving at both endpoints and partial summation, even after dividing by the interval mass and individual label mass. The probability that two of $O(H)$ draws in either row occupy the same interval is $O(H^2L^{-12})$. Off this event ordering is determined by the intervals alone. Conditional on those intervals the label-law comparison is multiplicative. This additive error and the errors in the proof of (B) are negligible even against the **two-row** probability of order $4^s/L^4$. Consequently, uniformly in the permitted initial residues, the candidate probabilities are $(1+o(1))2^s/n$ conditional on one residue, and $(1+o(1))4^s/(nn')$ for two rows conditional on both residues.
+
+It follows that the number of candidates has mean
+$$
+ \mu_s\sim\frac{\log2}{8}\frac{2^s}{H}
+$$
+since $\sum_{q\equiv3\bmod4,\ L^2<q\le2L^2}1/(q-1)\sim(\log2)/(4H)$. Its variance is $o(\mu_s^2)$ by the two-row comparison and $\mu_s\to\infty$. The optional affine row in (B) likewise shows that more than $1.1H$ medium factors of $x$ cost $o(\mu_s)$ in expectation, using the ordered-label comparison conditional on the same initial residues.
+
+**Preserving the rare event under deletions.** Fix $q$, an allowed initial residue modulo $q$, a medium set of the indicated size satisfying the subproduct event, and one root per selected prime. All upper weights (C) now carry an extra factor $1/q$ for this residue. Summed over the allowed sets and roots for each fixed residue, they are
+$$
+ \ll \frac{B_X}{q}\frac{2^s}{n}.\tag{E}
+$$
+Indeed $1/D_0\le 1/\varphi(D_0)$, and after summing over root choices the same ordered-list probability bounds apply with Poisson weights. The comparison is uniform in the residue. No additional log loss is incurred.
+
+Use the extra-factor proof in [the quantitative review](../research/reviews/NormAbundance.md#3-replacing-the-first-moment-bound-on-extra-factors) with these weights. The fixed $q$-class is coprime to the auxiliary moduli since neither integer is divisible by $q$. All progression lengths still suffice. With expected loss $o(\mu_s)$ both $\Omega(N)$ and $\Omega(x)$ are at most $1.3H$, using the medium cutoffs $1.1H$ and the extra budget $0.121H$. For mixed exponents (D) already includes the initial congruence. For each such configuration the loss relative to its weight **including** $1/q$ is $O(H^{O(1)} L^{1.3\log3}/q)$ after summing over $u,r$ and patterns. Sum only over the successful configurations as in (E).
+
+For the remaining case of equal exponents on large primes, fix $t,R_t,e$ as above, writing $-p^j$ for the earlier target with $j=0,1$ to avoid confusing this exponent with the label $b$. The condition $t\mid x$ still costs $O(1/\varphi(t))$ in (E). If $e\ne j$ only two initial residues per $q$ are possible. If $e=j$, only $O(1+H^2)$ primes $q$ are possible, even before imposing the subproduct condition. The bound (E) is uniform over all these choices and $n\asymp L^2$. Summing the same smooth-part Euler product as before makes both losses $o(\mu_s)$. This argument preserves the factor $2^s/n$ even where it is much smaller than an unrestricted deletion estimate.
+
+**Certificates.** For each surviving row, complementation across the last block doubles the count at each of the self-opposite centered labels. Hence $C_0=2$, $C_{n/2}=0$. The sign-propagation bound applied with $k=s+1$ proves the upper bound for (Q). For any list having at most $\Omega(N)$ blocks, the necessary individual-tail budget is greater than $n/2^{\Omega(N)+1}-1$, by Parseval as above. Since $2-1.3\log2>1.098$, this exceeds $L^{1.09}$ eventually. Even $2^{\Omega(N)}=o(n)$ bounds the number of available divisors. Chebyshev and Markov leave at least $\mu_s/4$ rows outside an exceptional proportion tending to zero, proving the stated count.
+
+The comparison concerns sign samples under the two specified rules. It makes no assertion that sampling signs is computationally cheaper than enumerating these short subproducts, or that an arbitrary prime must have a suitable short list.
+
+**Finite controls.** Run `python3 -BI scripts/norm_ordered.py`. These primes are too small to test the limiting medium interval meaningfully. The replay instead takes all nonempty prefixes of the distinct primes of each norm in numerical order for eligible $q<200$. It rounds outward, retaining a frequency in case of doubt at the cutoff. It checks the retained-sum condition alone, omitting the asymptotic cardinality cutoff in (A). It tests the packet using the complementary block and verifies the subproducts independently. The middle hard prime passes the retained-sum test at 67 and 131, and the packet with a 16-sample cap at 67. The other two have no such hits below 200. The composite, square and numerator controls are included. It also checks exact aggregate ambiguity by circular autocorrelation at group orders 6, 10, 18 and 30. These tests do not estimate the number of asymptotic exceptions.
+
+**Outcome, January 1 UTC (C3, G).** The pointwise certificates have unconditional families with many different successful gcds per input, and a second separation using a numerically ordered prefix. [Two-row proof and quantitative refinements](../research/reviews/NormAbundance.md) · [Independent finite checks](../research/reviews/NormPackets.md). Two additional readers checked the two-row argument independently. An arbitrary residual input is still uncontrolled. A next test is to seek a deterministic lower bound for the sum of positive odd margins over eligible offsets of one fixed input.

@@ -2,6 +2,10 @@
 
 Updated December 31, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
+## January 1 UTC · After the signed-packet result
+
+[Sign propagation](programs/C.md#january-1-2027-utc--c3-positivity-of-an-odd-packet) and [many eligible offsets](programs/C.md#january-1-2027-utc--c3-sparse-signed-certificates-at-many-gcds) pass the separation tests. The next unresolved question is how to force a positive margin at some offset for an arbitrary prime. Compare a proposed rule with the exact aggregate ambiguity and the two hard inputs where the ordered-prefix checks found no certificates below 200. A signed average over primes does not settle the fixed-input question.
+
 ## January 1 UTC decision
 
 The [single-target C3 test](programs/C.md#single-target-norm-test) separates the target from full coverage. Next exploit relations among omitted terms. A useful result must give a pointwise inequality on an infinite family and identify what is gained over charging every omitted frequency at its worst sign.

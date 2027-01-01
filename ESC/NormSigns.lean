@@ -1,8 +1,9 @@
 module
 
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.LinearCombination
 
@@ -70,5 +71,69 @@ theorem triple {p q a v : ℤ} (h : 4*q*a*v = p*(a+v)+1) :
     4*x*y*z = p*(x*y+x*z+y*z) := by
   dsimp only
   linear_combination p*q^2*a*v*h
+
+/-- The normalized mass at one target is at least 1/4 if the retained part is
+at least 1/2 and at most n terms of magnitude at most 1/(4*n) are omitted.
+We use a non-strict comparison and allow equality throughout. -/
+theorem massFloor {I : Type} (B : Finset I) (f : I → ℝ) (head mass bound : ℝ)
+    (inv : mass = head + ∑ h ∈ B, f h) (hh : 1/2 ≤ head)
+    (tail : ∀ h ∈ B, |f h| ≤ bound)
+    (budget : B.card * bound ≤ (1:ℝ)/4) : 1/4 ≤ mass := by
+  have lb : (∑ _h ∈ B, -bound) ≤ ∑ h ∈ B, f h :=
+    Finset.sum_le_sum (fun h hh' => (abs_le.mp (tail h hh')).1)
+  rw [Finset.sum_const, nsmul_eq_mul] at lb
+  linarith
+
+/-- A positive semidefinite real form on the three frequencies 0, i, i+j
+gives the determinant inequality, including the singular case. -/
+theorem gramDet {a b c : ℝ}
+    (psd : ∀ x y z : ℝ, 0 ≤ x^2 + y^2 + z^2 + 2*a*x*y + 2*b*y*z + 2*c*x*z) :
+    a^2+b^2+c^2-2*a*b*c ≤ 1 := by
+  have reduced (y z : ℝ) :
+      0 ≤ (1-a^2)*y^2 + 2*(b-a*c)*y*z + (1-c^2)*z^2 := by
+    convert psd (-(a*y+c*z)) y z using 1
+    ring
+  have ha : 0 ≤ 1-a^2 := by simpa using reduced 1 0
+  rcases ha.eq_or_lt with h | h
+  · have hr := reduced 1 (a*c-b)
+    rw [← h] at hr
+    have he : (b-a*c)^2 ≤ 0 := by
+      nlinarith [sq_nonneg (c*(b-a*c))]
+    nlinarith [show (1-a^2)*(1-c^2) = 0 by rw [← h, zero_mul]]
+  · apply le_of_sub_nonneg
+    apply nonneg_of_mul_nonneg_right _ h
+    convert reduced (b-a*c) (a^2-1) using 1
+    ring
+
+/-- For three real Gram entries, (P) forces the signs to multiply to +1.
+The input inequality is the nonnegative determinant of the Gram matrix. -/
+theorem gramSign {a b c : ℝ}
+    (gram : a^2+b^2+c^2-2*a*b*c ≤ 1)
+    (strict : 1 < |a|^2+|b|^2+|c|^2+2 * |a| * |b| * |c|) : 0 < a*b*c := by
+  by_contra! neg
+  have eq : 2 * |a| * |b| * |c| = -2*a*b*c := by
+    calc
+      _ = 2 * |a*b*c| := by rw [abs_mul, abs_mul]; ring
+      _ = _ := by rw [abs_of_nonpos neg]; ring
+  rw [sq_abs, sq_abs, sq_abs, eq] at strict
+  linarith
+
+/-- Odd Fourier inversion is the hypothesis (inv). A positive mass larger
+than the entire omitted odd mass certifies a hit, even in the presence
+of an unknown antipodal count. -/
+theorem oddPacket {I : Type} (A B : Finset I) (d : I → ℝ)
+    {scale : ℝ} (hs : 0 < scale) (hit opposite : ℕ)
+    (inv : scale * ((hit:ℝ)-opposite) = (∑ h ∈ A, d h) + (∑ h ∈ B, d h))
+    (known : ∀ h ∈ A, 0 ≤ d h)
+    (win : (∑ h ∈ B, |d h|) < ∑ h ∈ A, |d h|) : opposite < hit := by
+  have lower : (∑ h ∈ B, -|d h|) ≤ ∑ h ∈ B, d h :=
+    Finset.sum_le_sum (fun h _ => neg_abs_le _)
+  rw [Finset.sum_neg_distrib] at lower
+  have ha : (∑ h ∈ A, |d h|) = ∑ h ∈ A, d h :=
+    Finset.sum_congr rfl (fun h hh => abs_of_nonneg (known h hh))
+  rw [ha] at win
+  by_contra! h
+  have he : (hit:ℝ) ≤ opposite := by exact_mod_cast h
+  linarith [mul_nonpos_of_nonneg_of_nonpos hs.le (sub_nonpos.mpr he)]
 
 end ESC.NormSigns
