@@ -1,6 +1,6 @@
 # What delays Type II, and what that leaves for a proof
 
-[Script](../scripts/hard_primes.py) · [Review](reviews/HardPrimes.md) · [Complete Type II test](Remaining.md) · [Queue decision](../WORKQUEUE.md#reassessment-on-december-14)
+[Script](../scripts/hard_primes.py) · [Review](reviews/HardPrimes.md) · [Complete Type II test](Remaining.md) · [Queue decision](../archive/2027-01-01/WORKQUEUE.md#reassessment-on-december-14)
 
 The previous round tested every proposed construction at primes that already had Type II hits, such as 67369 (first index 5) and 695689 (first index 10). Such primes cannot show whether failure of **all** Type II choices forces a Type I triple. This note asks which primes actually delay Type II, and why.
 
@@ -68,4 +68,4 @@ Run `python3 -B scripts/hard_primes.py calibrate` and add `--scale 1000000000 --
 
 ## Better test primes
 
-Any future rule should be tested at the primes in the signature list above, not at primes with Type II hits by index 10. Constructing primes with first index above 30 by imposing the splitting condition for many consecutive $q$ is a direct next step. Such primes would also tell whether a proposed Type I rule fails at the same indices as Type II.
+The [current plan](../WORKQUEUE.md) uses delayed hits to challenge a proposed deduction from a finite prefix. These examples each have a Type II solution. The [four-row comparison](../programs/C.md#direct-checks-on-the-four-reported-rows) records the first successful indices. A later first hit alone cannot test a claim conditional on failure throughout the range. The previous search for larger delays is parked.

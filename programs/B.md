@@ -2,11 +2,13 @@
 
 [Program](../PROGRAM.md#b-map-the-barrier) · [Hard primes](../research/HardPrimes.md) · [Dead ends](../research/DeadEnds.md)
 
+**Current role.** Test the hypotheses of [Program C](C.md#the-next-proof-obligation). Identify the exact information a proposed lemma uses. Check whether an apparent counterexample merely has a late Type II hit. The [queue](../WORKQUEUE.md) parks stand-alone census extensions.
+
 | # | Milestone | Status | Kill criterion |
 |---|---|---|---|
-| B1 | Lean: the two-term divisor criterion, the polynomial bounds $x\le3p/4$, $y\le3p^2/2$, $z\le9p^4/8$, and the sign lemma of [HardPrimes](../research/HardPrimes.md). Prior work to credit: the lemma is Bright–Loughran, Corollary 1.3, which goes back to Yamamoto 1965 ([Literature, December 20](../research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction)) | Open | — |
+| B1 | Lean: the two-term divisor criterion, the polynomial bounds $x\le3p/4$, $y\le3p^2/2$, $z\le9p^4/8$, and the sign lemma of [HardPrimes](../research/HardPrimes.md). Prior work to credit: the lemma is Bright–Loughran, Corollary 1.3, which goes back to Yamamoto 1965 ([Literature, December 20](../research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction)) | Parked | — |
 | B2 | Pseudo-primes: run the Type I and Type II tests, with $n$ in place of $p$, on non-square composite $n$ in the six Mordell classes below $10^7$. Report those with no coprime solution of either type, and what information distinguishes them from primes | First milestone done (finite). Second milestone, December 21: numerator models with no solution; see the log | — |
-| B3 | Hard-prime suite: extend [hard_primes.py](../scripts/hard_primes.py) to search for the latest first Type II index in windows up to $10^{14}$; keep the 20 hardest primes in a table here | Open | — |
+| B3 | Hard-prime suite: extend [hard_primes.py](../scripts/hard_primes.py) to search for the latest first Type II index in windows up to $10^{14}$; keep the 20 hardest primes in a table here | Parked | — |
 | B4 | From B2: state and prove a barrier theorem of the form "no argument using only X can force a solution". For X = local conditions plus the Brauer–Manin pairing, Bright–Loughran show X cannot *forbid* a solution; a barrier of this form needs an instance, from a model outside the family, where X holds and no solution exists ([Literature, December 20](../research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction)) | December 21 instances unreviewed. [December 31 character test](#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) reviewed. | — |
 
 ## Log

@@ -86,7 +86,8 @@ def certify(p, q):
     direct = any((t+d) % q == 0 or (4*d+1) % q == 0 for d in divisors(t*t))
     dual = any((p+4*d) % q == 0 for d in divisors(i*i))
     print(p, q, 'signed', used, 'of', n-1, 'support', support, 'of', n,
-          's', s, 'direct', direct, 'dual', dual, 'triple', (x, y, z))
+          's', s, 'direct', direct, 'dual', dual, 'triple', (x, y, z),
+          'offset index', i, 'norm divisors', len(ds), 's prime', isprime(s))
 
 
 if __name__ == '__main__':

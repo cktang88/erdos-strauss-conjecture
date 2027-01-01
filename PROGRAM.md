@@ -1,8 +1,8 @@
 # Long-term program
 
-Adopted December 14, 2026. [Agent protocol](AGENTS.md) · [Dead ends](research/DeadEnds.md) · [Queue](WORKQUEUE.md) · [State](STATE.md)
+**Current priority, January 1 UTC.** Prove the [remaining implication](research/Remaining.md) for a single prime under simultaneous failure of both Type II tests throughout their allowed range. [Program C](programs/C.md#the-next-proof-obligation) leads. [Program B](programs/B.md) checks proposed mechanisms. [Program A](programs/A.md) is parked.
 
-The rounds of December 11–13 produced many correct statements and almost no movement on the open step. Each round rewrote the same divisibility condition in new coordinates. This file replaces open-ended rounds with a fixed statement of the obstacle, a gate that every proposal must pass first, and a few long-running programs with milestones and kill criteria.
+[Work queue](WORKQUEUE.md) · [Agent protocol](AGENTS.md) · [Dead ends](research/DeadEnds.md) · [State](STATE.md) · [Previous program](archive/2027-01-01/PROGRAM.md)
 
 ## The obstacle, stated once
 
@@ -20,7 +20,7 @@ The quadratic part of (D) is understood. By [HardPrimes](research/HardPrimes.md)
 
 **The sharpest form.** In the [forms picture](programs/C.md#december-14-2026--c3-set-up), one family of Type II hits comes from representations $p=xy+yz+zx$ with $z$ even and $x\equiv z-1\pmod{2z}$, that is, binary forms with $AC-B^2=p$ plus one congruence. Reduction theory controls inequalities, and genus theory controls congruences with a fixed modulus. (D) is a congruence whose **modulus depends on the solution itself**, and no known tool controls that.
 
-**Status.** No known route leads to a full proof. The programs aim at what can be proved: barrier theorems (B), infinite families and formal proofs (A, C), and one long shot, a correspondence that removes the moving modulus (C3).
+**Status.** No known route leads to a full proof. The immediate goal is to exploit complete failure across indices. A proof for a specified subclass must identify the remaining inputs.
 
 ## The gate
 
@@ -44,36 +44,23 @@ Proposals of types D through U are recorded in [DeadEnds](research/DeadEnds.md) 
 
 ## Programs
 
-Each program keeps one notebook file and advances by milestones. A round must either complete a milestone, record a failed milestone with its reason, or trigger a kill criterion. A round that only adds new notes does not count.
+The [work queue](WORKQUEUE.md) sets the order. Keep one log per program. A round must move a milestone or meet a stated stopping condition.
 
 ### A. Deliver what is already done
 
-Notebook: [programs/A.md](programs/A.md).
-
-1. Literature check for the [rewrite completeness theorem](ESC/Refinement.lean). Decide whether it is folklore.
-2. Formalize the paper bound on intermediate lengths, then write a short note.
-3. Draft a formalization report on the library of reductions.
-
-*Kill:* if the completeness theorem is found in the literature, drop item 2 and keep item 3.
+**Parked.** The [publication notebook](programs/A.md) retains the literature check, intermediate length bound and formalization report. These are independent deliverables. The [publication list](README.md#publication-candidates-december-2026) describes the original scope.
 
 ### B. Map the barrier
 
-Notebook: [programs/B.md](programs/B.md). Goal: theorems that say which information cannot force a solution, so that no further time is spent on it.
-
-1. Prove facts 1 and 2 above and the [sign lemma](research/HardPrimes.md) in Lean.
-2. **Pseudo-prime models.** Construct data that satisfy every local condition, every sign condition and the full exclusion up to index $T$, but contain no solution. Start with odd squares ([Elsholtz–Tao, Prop. 1.6](https://arxiv.org/abs/1107.1010)), then non-square composites in the six Mordell classes, treated as if prime. If non-square composites without solutions of Type I or II exist, any proof must use the primality of $p$ beyond local and sign data. Record exactly what extra information they lack.
-3. **Hard-prime suite.** Maintain primes with the latest first Type II index ([hard_primes.py](scripts/hard_primes.py)). Every proposal of types G or X is tested there first.
-
-*Kill:* none. This program produces results whether or not the conjecture is proved.
+Use [the controls](programs/B.md) to challenge a specific proposed implication. An index with the right signs can still lack the exact target. A prime with a late Type II solution can test deductions from a short failed prefix. It cannot test the hypothesis of complete failure. Treat [B2](programs/B.md#december-14-2026--b2-first-milestone) as finite evidence and [B4](programs/B.md#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) as a restriction on the stated class of tests.
 
 ### C. Search for a guarantee
 
-Notebook: [programs/C.md](programs/C.md). This is the only program aimed at the full proof. It accepts only proposals of types G and X. Direction 2 was killed on December 14; directions 1 and 3 remain.
+[Current milestone](programs/C.md#the-next-proof-obligation) · [Fourier assessment](programs/C.md#what-the-fourier-tests-settle)
 
-1. **Exact positivity (X).** Classical existence theorems for every prime, such as sums of two or three squares, come from exact formulas: representation numbers equal class numbers or divisor sums of a character, which are positive by identity. Find whether a natural weighted count of Type I or Type II solutions equals such a quantity. First milestone: compute the counts of each type for all residual primes below $10^6$ and test them against class numbers $h(-kp)$, $h(-4kp)$ and representation numbers of small forms. *Kill:* no exact relation among the natural candidates after that test.
-2. **Guarantee from primality (G).** *Killed December 14:* [B2](programs/B.md#december-14-2026--b2-first-milestone) found that below $10^7$ every non-square composite in the six classes has a coprime Type I or II hit from the same tests, and no odd square does, so success tracks non-squareness, not primality (finite evidence). Original text: program B.2 decides whether primality is essential. If it is, look for structure that exists only for primes, such as splitting in a fixed cyclotomic field, Gauss and Jacobi sums, and the explicit factorization of $p$ in $\mathbb Z[\zeta_{24}]$. The structure must give a **fully factored** integer $N$ with a divisor in the exact class required by (D). Representations used only for their signs are type S and are rejected. *Kill:* the first milestone of B.2 shows that composite inputs behave like primes, or a candidate only gives signs.
+Seek a guaranteed hit or a positive identity (G or X) at a fixed input. Derive a constraint from complete Type II failure and use it to force a Type I hit or preclude joint failure. Name where the failures enter and what input class, if any, remains. A direct theorem guaranteeing a solution for every residual prime also closes this step.
 
-3. **A correspondence without a moving modulus (G).** Find a correspondence in which the congruence of the forms picture becomes an inequality, so that reduction theory or a pigeonhole argument forces a solution, as in Fermat's two-square theorem. Paper mathematics. *Kill:* every candidate still leaves a congruence whose modulus depends on the solution.
+C1 identities and C3 inequalities remain possible tools. C2's original primality search was retired after B2. The Fourier examples and arithmetic supply proofs are retained for their precise conclusions. Sign counts by themselves leave the fixed input untreated.
 
 ## Round protocol
 
@@ -95,11 +82,6 @@ A round that consists only of computation counts only if it kills a milestone or
 
 ## Measures of progress
 
-Count only these:
+For the universal conjecture report the exact input class eliminated, the missing implication weakened or the proposed implication refuted. A finite counterexample can retire a lemma. Another equivalent test, a larger census, an improved constant or an average alone leaves the universal step open.
 
-* milestones completed or killed with a recorded reason,
-* new theorems of types G, B or X,
-* an infinite set of primes proved, not defined by residue classes and not already in the literature,
-* deliverables from program A.
-
-Do not count declarations, notes, equivalences, finite checks or controls.
+Record publication deliverables (P), barriers (B) and guarantees or identities (G, X) with their actual scope. Keep Lean checks, paper arguments and finite controls separate.

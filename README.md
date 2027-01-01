@@ -8,6 +8,8 @@ This project proves reductions in both directions and checks proposed shortcuts.
 
 [Current state](STATE.md) · [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Publication candidates](#publication-candidates-december-2026) · [OpenAI through December 12](research/OpenAIReview.md) · [Beal and family 385](programs/C.md#december-15-2026--c3-testing-family-385) · [Prior work on the sign results (Bright–Loughran, Yamamoto)](research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction) · [Family 387 screen](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
+**January 1 UTC · [What the Fourier tests settle](programs/C.md#what-the-fourier-tests-settle).** All three benchmark primes already have Type II solutions. At the offset with four sign samples the norm has only 32 divisors, including a prime factor that gives the answer directly. The certificates and multiplicity results leave [the decisive case](research/Remaining.md) open. If both Type II tests fail at **every** allowed index for one prime, what forces a Type I solution?
+
 **January 1 UTC · [Single-target Fourier tests](programs/C.md#january-1-2027-utc--c3-positivity-of-an-odd-packet).** A Gram determinant propagates signs and certifies all three hard primes at selected offsets. For almost all primes in each fixed Mordell progression, [the arithmetic argument](programs/C.md#january-1-2027-utc--c3-sparse-signed-certificates-at-many-gcds) supplies many different gcds near $(\log p)^2$ where the usual first denominator and the dual test both miss. A [short ordered list](programs/C.md#combining-the-odd-packet-and-the-arithmetic-count) can also certify hits with far fewer signed terms than the individual absolute-tail inequality requires. These are unconditional paper results. [Lean](ESC/NormSigns.lean) checks selected finite implications. The exceptional inputs remain open.
 
 **December 31 · Two sufficient conditions.** A [signed cycle](programs/C.md#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit) forces exact hits on selected rows, including examples at all three hard primes. A [norm inequality](programs/C.md#december-31-2026--c3-moving-type-i-norm) gives an infinite family for every fixed $K$ where the first $K$ nonresidue offsets miss, yet the corresponding norms yield $K$ distinct Type I solutions. The [Lean proof](ESC/OddCycle.lean) covers the signed orbit implication. The [reviewed infinite-family arguments](research/reviews/Dec31Positive.md) are on paper. The general implication from complete Type II failure remains open.
@@ -56,6 +58,12 @@ $$
 **Why this step resists the reductions.** At the hardest primes examined, Type II is delayed mainly at indices where $M+i$ is built only from quadratic residues modulo $p$. A paper lemma shows that reciprocity then excludes the second test there. The inputs guaranteed here have so far decided only those signs. A proof must place a divisor in one exact residue class for the given $p$. See [what delays Type II](research/HardPrimes.md).
 
 ## Current attack
+
+Use [both Type II failures across all allowed indices](research/Remaining.md) for one fixed prime. The [work queue](WORKQUEUE.md) asks for a constraint linking indices that forces a Type I hit or eliminates a specified class of residual inputs. The [Fourier assessment](programs/C.md#what-the-fourier-tests-settle) explains why the earlier certificate comparisons leave this implication open.
+
+## Earlier exact formulations
+
+The following reductions are reference material. The [archive](archive/2027-01-01/README.md) preserves the old plans and their outcomes.
 
 At each Mordell prime where both Type II tests fail, write $p=F_a a+r_a$ with $0\le r_a<a$ for each positive index $a$. [Lean proves](ESC/RemainderPair.lean) that the remaining task is exactly to find $a,b$ with
 $$
@@ -118,7 +126,7 @@ The [inverse test](research/Inverse.md) gives a second exact formulation. At eac
 
 ## Publication candidates (December 2026)
 
-None of these results settles Erdős–Straus. They are ranked by how likely each is to stand as a short paper or note. **Novelty is not established for any of them.** Each needs a literature search and an outside referee before submission.
+This historical list is parked. None of these results settles Erdős–Straus. They are ranked by how likely each is to stand as a short paper or note. **Novelty is not established for any of them.** Each needs a literature search and an outside referee before submission.
 
 1. **Unit-fraction rewrite completeness.** Any two finite lists of positive unit fractions with the same sum are connected by the single reversible move $1/(an)\leftrightarrow1/((a+1)n)+1/(a(a+1)n)$. Erdős–Straus is equivalent to reaching three terms from four copies of $1/n$. *Status:* connectivity checked in Lean ([Refinement.complete](ESC/Refinement.lean)), bounds on intermediate length on paper ([notes](research/Refinement.md)). *Still needed:* check whether connectivity is folklore, and formalize the length bound.
 2. **A checked library of exact reductions.** 174 Lean modules with about 1,220 stated theorems and lemmas, including 36 equivalences with the conjecture, [equivalence with the formal Erdős Problem 242](ESC/Equivalence.lean) and a [terminating decision procedure for each prime](ESC/AttackTree.lean). *Status:* Lean, with axioms restricted by [Audit.lean](Audit.lean). *Still needed:* consolidation and documentation. Most statements are reformulations, so this is a formalization report rather than new number theory.

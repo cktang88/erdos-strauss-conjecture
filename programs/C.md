@@ -1,12 +1,18 @@
 # Program C · Search for a guarantee
 
-[Program](../PROGRAM.md#c-search-for-a-guarantee) · Accepts only gate types G and X.
+[Program](../PROGRAM.md#c-search-for-a-guarantee) · [Assessment of the Fourier tests](#what-the-fourier-tests-settle) · Accepts only gate types G and X.
+
+## The next proof obligation
+
+**First priority, C3.** Work at one [residual prime](../research/Remaining.md) where both Type II tests fail at every allowed index. Derive a constraint linking indices and use it to force an exact Type I hit or exclude a defined subclass. An exact positive identity under C1 remains another possible route. See the [ranked queue](../WORKQUEUE.md) and the [benchmark comparison](#what-the-fourier-tests-settle).
+
+**Stopping test.** A proposed implication must specify the input class it removes and the remaining exceptions. Stop if the proof assumes the hit it certifies, leaves an unrestricted divisor test, or gives only an average over inputs. The earlier logs record results and proposals in chronological order. Their next steps are superseded by this priority.
 
 | # | Milestone | Status | Kill criterion |
 |---|---|---|---|
-| C1 | Exact positivity: compute the numbers of Type I and Type II solutions for every residual prime below $10^6$. Test them for exact relations with $h(-kp)$, $h(-4kp)$ for small $k$ and with representation numbers of small binary and ternary forms. After [B2](B.md#december-14-2026--b2-first-milestone), include non-square composites: coprime counts are positive at every non-square tested and vanish at every odd square by Elsholtz–Tao Prop. 1.6, so a candidate must behave the same way. Dirichlet's class number formula gives that kind of positivity for $L(1,\chi)$ with $\chi$ nonprincipal | Open. [Orbit test proved](#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit) | No exact relation among the natural candidates |
+| C1 | Exact positivity: compute the numbers of Type I and Type II solutions for every residual prime below $10^6$. Test them for exact relations with $h(-kp)$, $h(-4kp)$ for small $k$ and with representation numbers of small binary and ternary forms. After [B2](B.md#december-14-2026--b2-first-milestone), include non-square composites: coprime counts are positive at every non-square tested and vanish at every odd square by Elsholtz–Tao Prop. 1.6, so a candidate must behave the same way. Dirichlet's class number formula gives that kind of positivity for $L(1,\chi)$ with $\chi$ nonprincipal | Secondary. [Orbit test proved](#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit) | No exact relation among the natural candidates |
 | C2 | Primality structure: after B2, list the structures available only for primes (splitting in $\mathbb Q(\zeta_{24})$, Gauss and Jacobi sums, factorization in $\mathbb Z[\zeta_{24}]$). For each, state whether it yields a fully factored integer with a divisor in the exact class required by (D) | **Killed December 14** by [B2](B.md#december-14-2026--b2-first-milestone): below $10^7$ every non-square composite has a coprime Type I or II hit | B2 shows composites behave like primes, or every candidate only gives signs |
-| C3 | Forms correspondence: find a correspondence in which the congruence $x\equiv z-1\pmod{2z}$ of the [forms picture](#december-14-2026--c3-set-up) becomes an inequality, so that reduction theory or a pigeonhole argument forces a solution at every prime. Paper mathematics, no tables. Long shot | Open. [Norm inequality](#december-31-2026--c3-moving-type-i-norm), [odd packet](#january-1-2027-utc--c3-positivity-of-an-odd-packet) and [many gcds for almost all inputs](#january-1-2027-utc--c3-sparse-signed-certificates-at-many-gcds) | Every candidate correspondence still leaves a congruence whose modulus depends on the solution (type D) |
+| C3 | Use simultaneous Type II failure to force a Type I hit. A correspondence removing the [moving modulus](#december-14-2026--c3-set-up) is one possible tool. | Priority. [Norm inequality](#december-31-2026--c3-moving-type-i-norm), [odd packet](#january-1-2027-utc--c3-positivity-of-an-odd-packet) and [many gcds for almost all inputs](#january-1-2027-utc--c3-sparse-signed-certificates-at-many-gcds) | The guarantee still requires a divisor in a prescribed class or an exceptional input can satisfy all the hypotheses without the conclusion. |
 
 ## Log
 
@@ -1044,7 +1050,7 @@ All odd **orders** (even frequencies) are linked to order one where the value is
 
 #### Exact controls for the packet
 
-[Replay](../scripts/norm_packets.py) · [Independent review](../research/reviews/NormPackets.md)
+[Replay](../scripts/norm_packets.py) · [Independent review](../research/reviews/NormPackets.md) · [Comparison with direct search and Type II](#what-the-fourier-tests-settle)
 
 The script tests full lists of prime occurrences, using only rational bounds from [the target replay](../scripts/norm_target.py). It samples signs in decreasing order of the upper magnitude on odd frequencies and propagates (P). A frequency and its conjugate count as one sample on **both** sides. The last cost column is a rigorous lower bound for the original individual-tail inequality on this list, obtained by putting the largest possible upper weights first and even granting them positive signs. It need not be attained.
 
@@ -1226,3 +1232,44 @@ The comparison concerns sign samples under the two specified rules. It makes no 
 **Finite controls.** Run `python3 -BI scripts/norm_ordered.py`. These primes are too small to test the limiting medium interval meaningfully. The replay instead takes all nonempty prefixes of the distinct primes of each norm in numerical order for eligible $q<200$. It rounds outward, retaining a frequency in case of doubt at the cutoff. It checks the retained-sum condition alone, omitting the asymptotic cardinality cutoff in (A). It tests the packet using the complementary block and verifies the subproducts independently. The middle hard prime passes the retained-sum test at 67 and 131, and the packet with a 16-sample cap at 67. The other two have no such hits below 200. The composite, square and numerator controls are included. It also checks exact aggregate ambiguity by circular autocorrelation at group orders 6, 10, 18 and 30. These tests do not estimate the number of asymptotic exceptions.
 
 **Outcome, January 1 UTC (C3, G).** The pointwise certificates have unconditional families with many different successful gcds per input, and a second separation using a numerically ordered prefix. [Two-row proof and quantitative refinements](../research/reviews/NormAbundance.md) · [Independent finite checks](../research/reviews/NormPackets.md). Two additional readers checked the two-row argument independently. An arbitrary residual input is still uncontrolled. A next test is to seek a deterministic lower bound for the sum of positive odd margins over eligible offsets of one fixed input.
+
+### What the Fourier tests settle
+
+**January 1, 2027 UTC · C3 retrospective.** The [odd packet](#a-determinant-forces-the-next-sign) is a sufficient pointwise certificate. The [arithmetic result](#pointwise-test-and-non-vacuity-theorem) gives many different gcds and many triples per gcd on almost all inputs in the stated progressions. The outstanding issue is the quantifier in the [remaining implication](../research/Remaining.md).
+
+For a residual prime $p=4M+1$, put $q_i=4i-1$ and $x_i=M+i$. One must handle the case where, for **every** $1\le i\le\lfloor\sqrt{M/3}\rfloor$, both of the following sets are empty.
+$$
+ \{r\in\mathbb Z_{>0}: r\mid i^2,\ q_i\mid p+4r\},\qquad
+ \{r\in\mathbb Z_{>0}: r\mid x_i^2,\ q_i\mid x_i+r\}.
+$$
+A Type I hit at any admissible parameters would then suffice. The two misses at a selected offset in the abundance theorem say nothing about earlier or later successes on that same input.
+
+#### Direct checks on the four reported rows
+
+| Prime $p$ | Offset $q$ | Index $(q+1)/4$ | First Type II index | Divisors of $p^2+4q$ | Smallest target divisor $s$ |
+|---:|---:|---:|---:|---:|---:|
+| 8803369 | 311 | 78 | 27 | 64 | 9127 |
+| 1001547692209 | 67 | 17 | 20 | 4 | 13883603 |
+| 100001296903369 | 3191 | 798 | 18 | 72 | 171 |
+| 100001296903369 | 6271 | 1568 | 18 | 32 | 3897135763 |
+
+These are the [reported packet offsets](#exact-controls-for-the-packet). There is no assertion of minimality for $q$. At $q=67$ the reported offset even precedes the first Type II hit, but every benchmark prime eventually passes Type II. None exercises the full failure hypothesis.
+
+At $q=6271$ the norm factors as $5\cdot101\cdot487\cdot3897135763\cdot10433869245329$. Its prime factor $3897135763$ already satisfies $s\equiv-p\pmod{4q}$. The **4 versus at least 368** comparison counts sampled signs for two Fourier inequalities on the same list, with a conjugate pair costing one sample. It omits magnitude evaluations. Once the list is factored, direct search has only 32 divisors to check. No runtime advantage follows.
+
+Run the following from the repository root. The first command checks both Type II tests up to the first success. The second enumerates the divisors after computing its certificate and checks the decoded triple. The third checks the sign comparison.
+
+~~~sh
+python3 -B scripts/hard_primes.py signature 8803369 1001547692209 100001296903369
+python3 -BI scripts/norm_target.py
+python3 -BI scripts/norm_packets.py
+~~~
+
+#### Where existence enters the proof
+
+* In [the long-list argument](#certifying-one-target-without-translating-the-list), pairwise independence and a variance estimate already give a large actual target count with high probability. The retained sum then certifies a lower bound on this count.
+* In [the ordered-list argument](#combining-the-odd-packet-and-the-arithmetic-count), the event being counted already requires exactly one target hit and no opposite hit in a prefix. Sign propagation certifies the resulting positive difference.
+
+Removing sign reconstruction therefore leaves the existence arguments on those families intact. The [quantitative review](../research/reviews/NormAbundance.md) proves a more specific multiplicity statement with a logarithmic saving in the exceptional count. For existence alone the [literature log](../research/Literature.md) reports a stronger exceptional-set bound. Neither estimate precludes a single exceptional prime. The [Lean lemmas](../ESC/NormSigns.lean) check finite implications given the stated hypotheses. The distributional arguments remain on paper.
+
+**Decision.** Keep the certificates and the arithmetic theorems as separate results. For C3, pursue a consequence of full Type II failure that forces a hit or excludes a class of possible exceptions. Merely reducing the sign budget or translating the same missing divisor into new coordinates leaves the open step unchanged. See the [program gate](../PROGRAM.md#the-gate) and [work queue](../WORKQUEUE.md).

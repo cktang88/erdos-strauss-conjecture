@@ -1,12 +1,14 @@
 # Instructions for agents
 
-These rules bind every agent that works in this repository, including Codex and Claude. They take precedence over the older resume notes in [STATE](STATE.md#resume) and over any open-ended assignment in the [queue](WORKQUEUE.md).
+These rules bind every agent that works in this repository, including Codex and Claude. Use the [current queue](WORKQUEUE.md) and [resume notes](STATE.md#resume). Historical assignments in the [archive](archive/2027-01-01/README.md) are inactive.
 
 ## Read first
 
 1. [PROGRAM.md](PROGRAM.md): the obstacle (D), the three facts, the gate and the programs.
 2. The notebook of the program you will work on: [A](programs/A.md), [B](programs/B.md) or [C](programs/C.md).
 3. [research/DeadEnds.md](research/DeadEnds.md). Do not reopen a family listed there without a proposal of type G, B or X that names what is new.
+
+For a proof of existence, start with [complete Type II failure](research/Remaining.md) and [the current milestone](programs/C.md#the-next-proof-obligation). Distinguish the consequences of failure at every index from the checks at individual offsets. Record what new class or proof obligation the proposal would settle.
 
 ## Before you start
 
