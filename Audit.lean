@@ -761,6 +761,8 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
 #print axioms ESC.Claims.missed_primes
 #print axioms ESC.Transfer.residual_shortII_iff
 #print axioms ESC.Transfer.sol_iff_hybrid
+#print axioms ESC.OddCycle.parity
+#print axioms ESC.OddCycle.atOffset
 
 -- Iterate over the declarations of local modules, including private theorems.
 run_cmd do

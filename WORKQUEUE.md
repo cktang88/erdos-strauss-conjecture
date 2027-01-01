@@ -4,6 +4,8 @@ Updated December 31, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AG
 
 ## December 31 decision
 
+**Follow-up on [C1 and C3](programs/C.md#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit).** Test whether a pointwise bound can keep the largest signed terms of the norm count at its prescribed target. Full support is unnecessary and the current absolute bound misses all three hard primes at $q<200$. The signed walk does succeed on selected rows of all three. The open step concerns inputs where neither guarantee works.
+
 **Keep C1 and C3 in their current order.** [B4](programs/B.md#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) rules out certifying an individual QuickII row solely by simultaneous agreement with the target under all characters of order at most $p^{1/15}$. Many rows give false positives for almost all primes, and for every sufficiently large prime assuming Dedekind GRH. The [three hard-prime checks](programs/B.md#finite-controls) give concrete examples. A proposed selector can still use additional information to exclude such rows. No pointwise existence argument emerged from family 389.
 
 ## December 27 decision

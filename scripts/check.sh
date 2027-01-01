@@ -29,11 +29,14 @@ python3 -B scripts/hard_primes.py signature 8803369 1001547692209 10000129690336
 python3 -B scripts/pseudo_primes.py --bound 1000000
 python3 -B scripts/pseudo_primes.py --near 1009 1129 1201 1801 1969 2041 --kmax 3000
 python3 -B scripts/xy_forms.py
+python3 -B scripts/phase.py
+python3 -B scripts/phase_sparse.py
+python3 -B scripts/collective.py
 python3 -B scripts/numerator_controls.py
 if [[ ${1:-} == --replay ]]; then
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/proofs.jsonl"; rmdir "$tmp"' EXIT
-  lake env leanexport ESC -- ESC.Inverse.hit_iff_complement ESC.Inverse.complement_unique ESC.GlobalII.rescue_negative \
+  lake env leanexport ESC -- ESC.OddCycle.parity ESC.OddCycle.atOffset ESC.Inverse.hit_iff_complement ESC.Inverse.complement_unique ESC.GlobalII.rescue_negative \
     ESC.Crossing.paired ESC.Crossing.rigid ESC.Crossing.progression \
     ESC.Link.join ESC.Link.short_edge ESC.Link.separated \
     ESC.Link.three ESC.Link.example_944329 ESC.Link.example_171292489 \
