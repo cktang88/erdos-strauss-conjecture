@@ -1,8 +1,10 @@
 # Project state
 
-**Open as of December 21, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
+**Open as of December 31, 2026, Chicago.** [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Exact inverse test](research/Inverse.md) · [Literature and scan history](research/Literature.md) · [Reviews](research/reviews)
 
 ## Current result
+
+**December 31.** [B4, bounded character orders](programs/B.md#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) gives many QuickII rows in which the divisor 1 matches the target under all characters of order at most $p^{1/15}$, yet both exact tests fail. The result holds for almost all primes $p\equiv1\bmod4$ unconditionally and for every sufficiently large such prime assuming Dedekind GRH, the rank-one input in family 389. This [reviewed paper argument](research/reviews/B4Characters.md) limits individual-row certificates. It leaves the simultaneous failure problem open. No change to Lean.
 
 **December 27.** [OpenAI family 387](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) (the full Birch and Swinnerton-Dyer formula for abelian varieties, Artin holomorphy and positive interpolation, synthetic arithmetic cohomology) was screened and **rejected at the gate**. No count of solutions is known to be an $L$-value of an abelian variety; the counts here are Dirichlet divisor sums. Nothing supplies an existence theorem for a congruence whose modulus moves with the solution.
 

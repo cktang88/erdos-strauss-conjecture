@@ -8,6 +8,8 @@ This project proves reductions in both directions and checks proposed shortcuts.
 
 [Current state](STATE.md) · [Long-term program](PROGRAM.md) · [Ranked work queue](WORKQUEUE.md) · [Publication candidates](#publication-candidates-december-2026) · [OpenAI through December 12](research/OpenAIReview.md) · [Beal and family 385](programs/C.md#december-15-2026--c3-testing-family-385) · [Prior work on the sign results (Bright–Loughran, Yamamoto)](research/Literature.md#december-20--family-386-rational-points-and-the-brauermanin-obstruction) · [Family 387 screen](research/Literature.md#december-27--family-387-leading-coefficients-artin-holomorphy-and-synthetic-cohomology) · [Literature and revision checks](research/Literature.md) · [Independent agent reviews](research/reviews)
 
+**December 31.** The [new row test](programs/B.md#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) shows that a divisor can agree with the target under every character through order $p^{1/15}$ even when both exact searches at that index fail. This holds in many rows for almost all primes $p\equiv1\bmod4$, and for every sufficiently large such prime assuming Dedekind GRH. The argument is on paper. See the [source review](research/Literature.md#december-31--gln-and-families-388391).
+
 ## What a counterexample would imply
 
 [Lean now proves](ESC/PairedNorm.lean) that a counterexample would give a prime $p=4M+1$ with a positive split
