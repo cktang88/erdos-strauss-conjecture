@@ -4,6 +4,8 @@
 
 ## Current result
 
+**January 1 UTC · [Signed norm terms](programs/C.md#single-target-norm-test).** The target test works with a vanishing fraction of phases in an infinite family where even all divisors occupy only $q^{o(1)}$ classes. It certifies solutions at all three hard primes. The distributions and the conditional [first nonresidues](programs/C.md#first-nonresidues) result still leave the arbitrary prime open.
+
 **December 31 · Two sufficient conditions.** A [signed cycle](programs/C.md#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit) forces exact hits on selected rows, including examples at all three hard primes. A [norm inequality](programs/C.md#december-31-2026--c3-moving-type-i-norm) gives an infinite family for every fixed $K$ where the first $K$ nonresidue offsets miss, yet the corresponding norms yield $K$ distinct Type I solutions. The [Lean proof](ESC/OddCycle.lean) covers the signed orbit implication. The [reviewed infinite-family arguments](research/reviews/Dec31Positive.md) are on paper. The general implication from complete Type II failure remains open.
 
 **December 31.** [B4, bounded character orders](programs/B.md#december-31-2026--b4-bounded-character-orders-in-a-quickii-row) gives many QuickII rows in which the divisor 1 matches the target under all characters of order at most $p^{1/15}$, yet both exact tests fail. The result holds for almost all primes $p\equiv1\bmod4$ unconditionally and for every sufficiently large such prime assuming Dedekind GRH, the rank-one input in family 389. This [reviewed paper argument](research/reviews/B4Characters.md) limits individual-row certificates. It leaves the simultaneous failure problem open. No change to Lean.

@@ -24,6 +24,10 @@ example (h : AlgebraicIndependent (algebraicClosure ℚ ℂ) (fun i : Option Nat
   apply AlgebraicIndependent.of_comp (IsScalarTower.toAlgHom ℚ ℝ ℂ)
   exact hs.restrictScalars (algebraMap ℚ (algebraicClosure ℚ ℂ)).injective
 
+#print axioms ESC.NormSigns.signedHead
+#print axioms ESC.NormSigns.translate
+#print axioms ESC.NormSigns.normEquation
+#print axioms ESC.NormSigns.triple
 #print axioms ESC.Numerator.read
 #print axioms ESC.Numerator.write
 #print axioms ESC.Numerator.Three.multiple

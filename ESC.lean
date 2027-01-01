@@ -6,6 +6,7 @@ public import ESC.CrossShift
 public import ESC.Examples
 public import ESC.ElevenExamples
 public import ESC.Transfer
+public import ESC.NormSigns
 public import ESC.OddCycle
 public import ESC.Least
 public import ESC.Windows

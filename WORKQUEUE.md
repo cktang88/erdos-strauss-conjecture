@@ -2,6 +2,10 @@
 
 Updated December 31, 2026, Chicago. [Program](PROGRAM.md) · [Agent protocol](AGENTS.md) · [State](STATE.md) · [Exact rewrite goal](ESC/Refinement.lean) · [Sources](research/Literature.md) · [Reviews](research/reviews)
 
+## January 1 UTC decision
+
+The [single-target C3 test](programs/C.md#single-target-norm-test) separates the target from full coverage. Next exploit relations among omitted terms. A useful result must give a pointwise inequality on an infinite family and identify what is gained over charging every omitted frequency at its worst sign.
+
 ## December 31 decision
 
 **Follow-up on [C1 and C3](programs/C.md#december-31-2026--c1-exact-positivity-from-sign-changes-on-an-orbit).** Test whether a pointwise bound can keep the largest signed terms of the norm count at its prescribed target. Full support is unnecessary and the current absolute bound misses all three hard primes at $q<200$. The signed walk does succeed on selected rows of all three. The open step concerns inputs where neither guarantee works.
